@@ -6,8 +6,8 @@
     "year": 2026,
     "url": "https://docs.google.com/spreadsheets/d/1ku1vk57fU0_wHChmXObUaUpvw4KARMj6T1vqLpp5YBo/edit"
   },
-  "classificationVersion": "campaign-name/v3",
-  "extractedAt": "2026-11-30T21:24:56.311Z",
+  "classificationVersion": "commercial-location/v4",
+  "extractedAt": "2026-11-30T21:49:25.068Z",
   "dateMin": "2026-01-01",
   "dateMax": "2026-11-30",
   "rows": 33014,
@@ -121,6 +121,117 @@
       5296810
     ]
   },
-  "classification": "Modelo y etiqueta extraídos exclusivamente de Campaign name; concatenación como Query 2025 U:X. Posventa Takata, Taller Express y pruebas WhatsApp se identifican por su nombre y se mantienen separadas de los vehículos. Sin ciudad inferida de conjuntos ni anuncios.",
-  "media": "URLs previamente verificadas conservadas por identidad exacta."
+  "classification": "Modelo del nombre de campaña. Grupos comerciales según tabla entregada el 30/11/2026. Solo los conjuntos CONCESIONARIO_CALLE13/26/72 o AIR_Calle_13/26/72, con modelo coincidente y campaña de vitrinas Bogotá, desglosan sedes. No se infieren ciudades de otros conjuntos o anuncios. Posventa y pruebas permanecen separadas de vehículos.",
+  "media": "URLs previamente verificadas conservadas por identidad exacta.",
+  "novemberLocations": {
+    "Calle 72 Bogotá": [
+      2891464,
+      36,
+      662,
+      245231,
+      5244,
+      6648,
+      204835
+    ],
+    "AON": [
+      16006857,
+      153,
+      4128,
+      900474,
+      38941,
+      41163,
+      640091
+    ],
+    "Autoeuropa": [
+      3077321,
+      45,
+      687,
+      236975,
+      3224,
+      5573,
+      214242
+    ],
+    "País WSP": [
+      22270374,
+      177,
+      5222,
+      2257660,
+      32708,
+      46180,
+      1912172
+    ],
+    "Calle 26 Bogotá": [
+      2883976,
+      43,
+      643,
+      244639,
+      4664,
+      6231,
+      208399
+    ],
+    "Fersautos": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "Calle 13 Bogotá": [
+      2884318,
+      35,
+      680,
+      258189,
+      4859,
+      6179,
+      220046
+    ],
+    "Bogotá": [
+      14333377,
+      2376,
+      13,
+      725919,
+      29587,
+      38217,
+      540150
+    ],
+    "Cali": [
+      8006346,
+      1459,
+      3,
+      375911,
+      16440,
+      21157,
+      288891
+    ],
+    "Medellín": [
+      9576449,
+      1359,
+      2,
+      485994,
+      19771,
+      24891,
+      358408
+    ],
+    "DG Andina": [
+      1966709,
+      21,
+      406,
+      157407,
+      4224,
+      4630,
+      109592
+    ],
+    "Colombia": [
+      1867723,
+      0,
+      3,
+      648928,
+      18895,
+      21786,
+      599984
+    ]
+  },
+  "locationReference": "data/commercial-location-reference.json"
 }

@@ -11,14 +11,14 @@ async function api(action){
 let reviewed=false;
 async function annualSnapshot(){
  const docs=await Promise.all(['daily','detail'].map(async part=>{
-  const response=await fetch('./data/meta_2026_'+part+'.json?v=20261130-name3',{cache:'no-store'});
+  const response=await fetch('./data/meta_2026_'+part+'.json?v=20261130-location4',{cache:'no-store'});
   if(!response.ok)throw Error('No se pudo cargar el corte anual verificado.');
   return response.json();
  }));
  return {daily:docs[0],detail:docs[1]};
 }
 async function selectSnapshot(remote){
- const compatible=remote?.daily?.classification_version==='campaign-name/v3'&&remote?.detail?.classification_version==='campaign-name/v3'&&Array.isArray(remote?.detail?.daily_campaigns);
+ const compatible=remote?.daily?.classification_version==='commercial-location/v4'&&remote?.detail?.classification_version==='commercial-location/v4'&&Array.isArray(remote?.detail?.daily_campaigns);
  let saved;
  try{saved=await annualSnapshot();}catch(error){if(compatible){reviewed=false;return remote;}throw error;}
  const newer=compatible&&(remote.daily.date_max>saved.daily.date_max||(remote.daily.date_max===saved.daily.date_max&&Date.parse(state.syncedAt)>Date.parse(saved.daily.extracted_at)));
@@ -58,7 +58,11 @@ function badge(){
  if(context.nextElementSibling!==el)context.after(el);
  const when=state.syncedAt?new Date(state.syncedAt).toLocaleString('es-CO',{timeZone:'America/Bogota'}):'';
  const cutoff=cached?.daily.date_max||state.dateMax||'—';
- el.textContent='Google Sheets · DATA CITROEN AÑO · Datos hasta '+cutoff+(state.reviewedSnapshot?' · Corte verificado '+new Date(state.reviewedAt).toLocaleDateString('es-CO',{timeZone:'America/Bogota'}):' · Sincronizado: '+when)+' · Clasificación por nombre de campaña.'+(state.connected&&state.stale?' Sincronización automática sin actualización reciente.':'')+(state.error?' '+state.error:'');
+ el.textContent='DATA CITROEN AÑO · Datos al '+cutoff+' · Sedes y grupos comerciales verificados.';
+ el.title=(state.reviewedSnapshot?'Corte revisado: '+new Date(state.reviewedAt).toLocaleDateString('es-CO',{timeZone:'America/Bogota'}):'Sincronizado: '+when)+(state.connected&&state.stale?' · Sincronización automática sin actualización reciente.':'')+(state.error?' '+state.error:'');
+ let note=document.getElementById('campaignSyncNote');if(!note){note=document.createElement('small');note.id='campaignSyncNote';el.after(note);}
+ note.textContent=state.connected&&state.stale?'Última actualización manual verificada; la conexión automática está pendiente de actualizar.':state.error||'';
+ note.hidden=!note.textContent;
 }
 document.addEventListener('citroen:campaign-status',badge);
 document.addEventListener('citroen:summary-rendered',badge);

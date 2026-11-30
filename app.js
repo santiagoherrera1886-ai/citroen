@@ -122,6 +122,7 @@
     return state.rows.filter(r=>(!model||r.modelo===model)&&(!platform||r.plataforma===platform)&&(!city||r.ciudad===city)&&(!from||(r.fecha&&r.fecha>=from))&&(!to||(r.fecha&&r.fecha<=to)));
   }
   function nav(id){
+    if(document.body.classList.contains('summary-only'))id='resumen';
     const section=$(id);
     if(!section)return;
     if(!document.querySelector('.nav-link[data-target="'+id+'"]'))id="resumen";

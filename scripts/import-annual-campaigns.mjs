@@ -26,9 +26,14 @@ for(const row of rows)metricColumns.forEach((col,i)=>sourceTotals[i]+=Number(row
 assert.deepEqual(checked.daily.totals,sourceTotals);
 assert.equal(checked.daily.rows_source,rows.length);
 const monthTotals={};
+const novemberLocations={};
 for(const row of checked.detail.daily_campaigns){
  const month=d.dates[row[0]].slice(0,7),total=monthTotals[month]??=Array(7).fill(0);
  row.slice(5).forEach((n,i)=>total[i]+=n);
+ if(month==='2026-11'){
+  const location=d.territories[row[4]],sum=novemberLocations[location]??=Array(7).fill(0);
+  row.slice(5).forEach((n,i)=>sum[i]+=n);
+ }
 }
 for(const part of ['daily','detail']){
  Object.assign(checked[part],{extracted_at:extractedAt,source_range:`A1:R${rows.length+1}`,latest_day_partial:true});
@@ -36,6 +41,8 @@ for(const part of ['daily','detail']){
 }
 const archive={schema:'citroen-meta-campaign-day/2026-v1',classification_version:checked.daily.classification_version,source:checked.daily.source,sheet_gid:CAMPAIGN_SOURCE.sheetId,extracted_at:extractedAt,date_min:checked.daily.date_min,date_max:checked.daily.date_max,rows_source:rows.length,dictionaries:d,totals:sourceTotals,daily:checked.detail.daily_campaigns};
 fs.writeFileSync('data/meta_campaign_daily_2026.json',JSON.stringify(archive));
-const audit={source:CAMPAIGN_SOURCE,classificationVersion:checked.daily.classification_version,extractedAt,dateMin:checked.daily.date_min,dateMax:checked.daily.date_max,rows:rows.length,totals:sourceTotals,monthTotals,classification:'Modelo y etiqueta extraídos exclusivamente de Campaign name; concatenación como Query 2025 U:X. Posventa Takata, Taller Express y pruebas WhatsApp se identifican por su nombre y se mantienen separadas de los vehículos. Sin ciudad inferida de conjuntos ni anuncios.',media:'URLs previamente verificadas conservadas por identidad exacta.'};
+const audit={source:CAMPAIGN_SOURCE,classificationVersion:checked.daily.classification_version,extractedAt,dateMin:checked.daily.date_min,dateMax:checked.daily.date_max,rows:rows.length,totals:sourceTotals,monthTotals,classification:'Modelo del nombre de campaña. Grupos comerciales según tabla entregada el 30/11/2026. Solo los conjuntos CONCESIONARIO_CALLE13/26/72 o AIR_Calle_13/26/72, con modelo coincidente y campaña de vitrinas Bogotá, desglosan sedes. No se infieren ciudades de otros conjuntos o anuncios. Posventa y pruebas permanecen separadas de vehículos.',media:'URLs previamente verificadas conservadas por identidad exacta.'};
+audit.novemberLocations=novemberLocations;
+audit.locationReference='data/commercial-location-reference.json';
 fs.writeFileSync('data/annual-source-audit.json',JSON.stringify(audit,null,2)+'\n');
 console.log(JSON.stringify({rows:rows.length,dateMax:audit.dateMax,totals:sourceTotals,november:monthTotals['2026-11'],sizeBytes:JSON.stringify(checked).length}));

@@ -53,6 +53,7 @@ function watchSummary(){
 function cleanURL(s){if(window.CITROEN_SHARED_MEDIA?.isManaged(s))return s;try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch{return typeof s==='string'&&/^data:image\/(?:jpeg|png|webp);base64,/.test(s)&&s.length<120000?s:'';}}
 function make(id,title,edit=false){const section=mk('section',{id,class:'page-section builder-page'});section.innerHTML='<div class="builder-section-head"><div><span class="builder-eyebrow">CITROËN · WORKSPACE</span><h2>'+esc(title)+'</h2></div><div class="builder-head-actions" id="'+id+'Actions"></div></div><div id="'+id+'Body"></div>';return section;}
 function navTo(id){
+ if(document.body.classList.contains('summary-only'))id='resumen';
  if(['auditoria','meta'].includes(id))id='resumen';
  if(!$(id))return;
  current=id;
@@ -71,13 +72,13 @@ function initSections(){
  const nav=$('sidebar').querySelector('.nav'),main=document.querySelector('.content');
  for(const [id,label] of [['citroen-compare','Comparador avanzado'],['citroen-alerts','Centro de alertas'],['citroen-insights','Insights'],['citroen-sources','Conexiones de datos']]){
   if(!$(id))main.insertBefore(make(id,label),main.querySelector(':scope > footer'));
-  if(!nav.querySelector('[data-target="'+id+'"]'))nav.appendChild(pageNav(id,label));
+  if(!document.body.classList.contains('summary-only')&&!nav.querySelector('[data-target="'+id+'"]'))nav.appendChild(pageNav(id,label));
  }
  const creatives=make('citroen-creatives','Anuncios reales');
  creatives.classList.add('campaign-gallery-page');
  creatives.setAttribute('aria-label','Biblioteca de anuncios reales de Citroën');
  main.insertBefore(creatives,main.querySelector(':scope > footer'));
- if(!nav.querySelector('[data-target="citroen-creatives"]')){
+ if(!document.body.classList.contains('summary-only')&&!nav.querySelector('[data-target="citroen-creatives"]')){
    const target=nav.querySelector('[data-target="citroen-compare"]');
    nav.insertBefore(pageNav('citroen-creatives','Anuncios reales'),target||null);
  }
@@ -121,12 +122,14 @@ function initSections(){
 }
 function applyFilters(){
  for(const [field,id] of [['month','c3Month'],['territory','c3Territory'],['model','c3Model']]){
-  const select=$(id),label=select?.closest('label');if(label)label.hidden=state.filters?.[field]===false;
+  const select=$(id),label=id==='c3Month'?select?.closest('.c3-date-control'):select?.closest('label');
+  if(label)label.hidden=state.filters?.[field]===false||label.dataset.replacedByAdvanced==='true';
  }
 }
 function drawPageNav(){
  const list=$('builderPageLinks');if(!list)return;
  list.replaceChildren();
+ if(document.body.classList.contains('summary-only'))return;
  for(const p of state.pages){
   if(!p||!p.id)continue;
   const id='report-'+p.id;

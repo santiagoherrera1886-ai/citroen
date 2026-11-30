@@ -1,5 +1,5 @@
 /* Final viewer layout: one filter row, six vehicle cards and readable charts. */
-#c3Dashboard #c3FiltersBar[hidden],#c3Dashboard #c3NativeFilters [hidden]{display:none!important}
+#c3Dashboard #c3FiltersBar[hidden],#c3Dashboard #c3NativeFilters [hidden],#c3Dashboard #c3NativeFilters [data-replaced-by-advanced="true"]{display:none!important}
 #c3Dashboard #c3FilterDock{padding:14px 0 4px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;margin:8px 0 20px!important;overflow:visible!important}
 #c3Dashboard .c3-filter-dock-title{margin:0 0 12px;justify-content:space-between}
 #c3Dashboard .c3-filter-dock-title strong{font-size:13px;color:#173b56}

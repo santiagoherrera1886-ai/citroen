@@ -1,0 +1,787 @@
+{
+  "source": "Tabla comercial suministrada por el usuario el 30/11/2026",
+  "date": "2026-11-30",
+  "notes": "Los grupos describen asignación comercial. Las sedes Calle 13/26/72 se relacionan por conjunto bajo campañas de vitrinas Bogotá y modelo coincidente. Los renglones sin nombre no se usan para asignar resultados.",
+  "entries": [
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-max_always-on_c3-colombia_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "AON"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_aircross-max_always-on_aircross-colombia_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "AON"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-cc21_always-on_c3-colombia_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3",
+      "group": "AON"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_basalt-cc22_always-on_basalt-colombia_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "AON"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-aircross-cc24_always-on_air-colombia_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "AON"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_berlingo-k9-vu-euro_seasonal-campaign_berlingo-wsp_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "BERLINGO",
+      "group": "País WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-max_always-on_c3-colombia_wsp_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "País WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_aircross-max_seasonal-campaign_colombia_wsp_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "País WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-cc21_always-on_c3-colombia-wsp_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3",
+      "group": "País WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_basalt-cc22_always-on_basalt-colombia_wsp_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "País WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-aircross-cc24_seasonal-campaign_colombia_wsp_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "País WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-max_seasonal-campaign_c3-bogota_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "Bogotá"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_aircross-max_seasonal-campaign_aircross-bogota_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "Bogotá"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-cc21_seasonal-campaign_c3-bogota_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "C3",
+      "group": "Bogotá"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_basalt-cc22_seasonal-campaign_basalt-bogota_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "Bogotá"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-aircross-cc24_seasonal-campaign_air-bogota_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "Bogotá"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-max_seasonal-campaign_c3-antioquia_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "Medellín"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_aircross-max_seasonal-campaign_aircross-antioquia_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "Medellín"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-cc21_seasonal-campaign_c3-antioquia_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "C3",
+      "group": "Medellín"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_basalt-cc22_seasonal-campaign_basalt-antioquia_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "Medellín"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-aircross-cc24_seasonal-campaign_air-antioquia_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "Medellín"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-max_seasonal-campaign_c3-cali_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "Cali"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_aircross-max_seasonal-campaign_aircross-cali_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "Cali"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-cc21_seasonal-campaign_c3-cali_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "C3",
+      "group": "Cali"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_basalt-cc22_seasonal-campaign_basalt-cali_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "Cali"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-aircross-cc24_seasonal-campaign_air-cali_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "Cali"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-max_always-on_c3-vitrina-bogota_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "Bogotá WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_aircross-max_always-on_aircross-vitrina-bogota_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "Bogotá WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-cc21_always-on_c3-vitrina-bogota_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3",
+      "group": "Bogotá WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_basalt-cc22_always-on_basalt-vitrina-bogota_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "Bogotá WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-aircross-cc24_seasonal-campaign_air-vitrina-bogota_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "Bogotá WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-max_always-on_c3-vitrina-boyaca_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "Boyacá WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_aircross-max_always-on_aircross-vitrina-boyaca_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "Boyacá WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-cc21_always-on_c3-vitrina-boyaca_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3",
+      "group": "Boyacá WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_basalt-cc22_always-on_basalt-vitrina-boyaca_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "Boyacá WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-aircross-cc24_seasonal-campaign_air-vitrina-boyaca_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "Boyacá WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-max_always-on_c3-villavicencio_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "Villavicencio WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_aircross-max_seasonal-campaign_villavicencio_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "Villavicencio WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-cc21_always-on_c3-villavicencio_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3",
+      "group": "Villavicencio WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_basalt-cc22_always-on_basalt-villavicencio-vitrinas_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "Villavicencio WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-aircross-cc24_seasonal-campaign_villavicencio_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "Villavicencio WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-max_always-on_c3-cordoba-vitrina_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "Córdoba WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_aircross-max_always-on_aircross-cordoba-vitrinas_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "Córdoba WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-cc21_always-on_c3-cordoba-vitrina_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3",
+      "group": "Córdoba WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_basalt-cc22_always-on_basalt-cordoba-vitrinas_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "Córdoba WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-aircross-cc24_seasonal-campaign_air-cordoba-vitrina_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "Córdoba WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-max_always-on_c3-rionegro-vitrina_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "Eje Cafetero"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_aircross-max_always-on_aircross-rionegro-vitrinas_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "Eje Cafetero"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-cc21_always-on_c3-rionegro-vitrina_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3",
+      "group": "Eje Cafetero"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_basalt-cc22_always-on_basalt-rionegro-vitrinas_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "Eje Cafetero"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-aircross-cc24_seasonal-campaign_air-rionegro-vitrina_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "Eje Cafetero"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-max_always-on_c3-paloquemao-vitrina_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "Paloquemao WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_aircross-max_seasonal-campaign_paloquemao_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "Paloquemao WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-cc21_always-on_c3-paloquemao_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3",
+      "group": "Paloquemao WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_basalt-cc22_always-on_basalt-paloquemao-vitrinas_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "Paloquemao WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-aircross-cc24_seasonal-campaign_paloquemao_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "Paloquemao WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-max_always-on_c3-bulevar-vitrina_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "Bulevar WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_aircross-max_seasonal-campaign_bulevar_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "Bulevar WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-cc21_always-on_c3-bulevar_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3",
+      "group": "Bulevar WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_basalt-cc22_always-on_basalt-bulevar-vitrinas_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "Bulevar WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-aircross-cc24_seasonal-campaign_bulevar_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "Bulevar WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-max_always-on_c3-ayura-motor_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "Ayura WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_aircross-max_seasonal-campaign_ayura_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "Ayura WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-cc21_always-on_c3-ayura_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3",
+      "group": "Ayura WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_basalt-cc22_always-on_basalt-ayura-vitrinas_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "Ayura WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-aircross-cc24_seasonal-campaign_ayura-motor_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "Ayura WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-max_always-on_c3-autozen-medellin_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "Autozen WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_aircross-max_seasonal-campaign_autozen_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "Autozen WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_basalt-cc22_always-on_basalt-autozen-vitrinas_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "Autozen WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-aircross-cc24_seasonal-campaign_autozen-medellin_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "Autozen WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-max_always-on_c3-autamas-cali_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "Autamas WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_aircross-max_seasonal-campaign_autamas_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "Autamas WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-cc21_always-on_c3-autamas_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3",
+      "group": "Autamas WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_basalt-cc22_always-on_basalt-autamas-vitrinas_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "Autamas WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-aircross-cc24_seasonal-campaign_autamas-calisur_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "Autamas WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-max_seasonal-campaign_c3-cali-autopacifico_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "Autopacífico WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_aircross-max_seasonal-campaign_aircross-cali-autopacifico_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "Autopacífico WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-cc21_seasonal-campaign_c3-cali-autopacifico_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "C3",
+      "group": "Autopacífico WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_basalt-cc22_seasonal-campaign_basalt-cali-autopacifico_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "Autopacífico WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-aircross-cc24_seasonal-campaign_air-cali-autopacifico_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "Autopacífico WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-max_seasonal-campaign_c3-florida_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "Florida WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_aircross-max_seasonal-campaign_aircross-florida_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "Florida WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-cc21_seasonal-campaign_c3-florida_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "C3",
+      "group": "Florida WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_basalt-cc22_seasonal-campaign_basalt-florida_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "Florida WSP"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-aircross-cc24_seasonal-campaign_air-florida_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "Florida WSP"
+    },
+    {
+      "field": "adset",
+      "name": "CONCESIONARIO_CALLE13_C3MAX_NOV_26",
+      "model": "C3 MAX",
+      "group": "Calle 13 Bogotá"
+    },
+    {
+      "field": "adset",
+      "name": "CONCESIONARIO_CALLE13_AIRCROSSMAX_NOV_26",
+      "model": "AIRCROSS MAX",
+      "group": "Calle 13 Bogotá"
+    },
+    {
+      "field": "adset",
+      "name": "CONCESIONARIO_CALLE13_C3_NOV_26",
+      "model": "C3",
+      "group": "Calle 13 Bogotá"
+    },
+    {
+      "field": "adset",
+      "name": "CONCESIONARIO_CALLE13_BASALT_NOV_26",
+      "model": "Basalt",
+      "group": "Calle 13 Bogotá"
+    },
+    {
+      "field": "adset",
+      "name": "AIR_Calle_13_NOV",
+      "model": "Aircross",
+      "group": "Calle 13 Bogotá"
+    },
+    {
+      "field": "adset",
+      "name": "CONCESIONARIO_CALLE26_C3MAX_NOV_26",
+      "model": "C3 MAX",
+      "group": "Calle 26 Bogotá"
+    },
+    {
+      "field": "adset",
+      "name": "CONCESIONARIO_CALLE26_AIRCROSSMAX_NOV_26",
+      "model": "AIRCROSS MAX",
+      "group": "Calle 26 Bogotá"
+    },
+    {
+      "field": "adset",
+      "name": "CONCESIONARIO_CALLE26_C3_NOV_26",
+      "model": "C3",
+      "group": "Calle 26 Bogotá"
+    },
+    {
+      "field": "adset",
+      "name": "CONCESIONARIO_CALLE26_BASALT_NOV_26",
+      "model": "Basalt",
+      "group": "Calle 26 Bogotá"
+    },
+    {
+      "field": "adset",
+      "name": "AIR_Calle_26_NOV",
+      "model": "Aircross",
+      "group": "Calle 26 Bogotá"
+    },
+    {
+      "field": "adset",
+      "name": "CONCESIONARIO_CALLE72_C3MAX_NOV_26",
+      "model": "C3 MAX",
+      "group": "Calle 72 Bogotá"
+    },
+    {
+      "field": "adset",
+      "name": "CONCESIONARIO_CALLE72_AIRCROSSMAX_NOV_26",
+      "model": "AIRCROSS MAX",
+      "group": "Calle 72 Bogotá"
+    },
+    {
+      "field": "adset",
+      "name": "CONCESIONARIO_CALLE72_C3_NOV_26",
+      "model": "C3",
+      "group": "Calle 72 Bogotá"
+    },
+    {
+      "field": "adset",
+      "name": "CONCESIONARIO_CALLE72_BASALT_NOV_26",
+      "model": "Basalt",
+      "group": "Calle 72 Bogotá"
+    },
+    {
+      "field": "adset",
+      "name": "AIR_Calle_72_NOV",
+      "model": "Aircross",
+      "group": "Calle 72 Bogotá"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-max_seasonal-campaign_c3-centromayor_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "Centro Mayor"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_aircross-max_seasonal-campaign_aircross-centromayor_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "Centro Mayor"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-cc21_seasonal-campaign_c3-centromayor_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "C3",
+      "group": "Centro Mayor"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_basalt-cc22_seasonal-campaign_basalt-centromayor_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "Centro Mayor"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-aircross-cc24_seasonal-campaign_air-centromayor_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "Centro Mayor"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-max_always-on_c3-autoeuropa_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "Autoeuropa"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_aircross-max_always-on_air-autoeuropa_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "Autoeuropa"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-cc21_always-on_c3-autoeuropa_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3",
+      "group": "Autoeuropa"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_basalt_always-on_basalt-autoeuropa_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "Autoeuropa"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-aircross-cc24_seasonal-campaign_air-autoeuropa_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "Autoeuropa"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-max_always-on_c3-paloquemado_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "Paloquemao"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_aircross-max_seasonal-campaign_paloquemado_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "Paloquemao"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-cc21_always-on_c3-paloquemado_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "C3",
+      "group": "Paloquemao"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_basalt-cc22_always-on_basalt-paloquemado-vitrinas_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "Paloquemao"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-aircross-cc24_seasonal-campaign_paloquemado_on_conversion_paid-social_paidsocial-prosp_metaads_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "Paloquemao"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-max_seasonal-campaign_c3-comagro_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "Comagro 30"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_aircross-max_seasonal-campaign_aircross-comagro_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "Comagro 30"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-cc21_seasonal-campaign_c3-comagro_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3",
+      "group": "Comagro 30"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_basalt-cc22_seasonal-campaign_basalt-comagro_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "Comagro 30"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-aircross-cc24_seasonal-campaign_air-comagro_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "Comagro 30"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-max_always-on_c3-fersautos_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "Fersautos"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_aircross-max_always-on_air-fersautos_on_conversion_paid-social_paidsocial-prosp_whatsapp-lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "Fersautos"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-cc21_always-on_c3-fersautos_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3",
+      "group": "Fersautos"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_basalt_always-on_basalt-fersautos_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "Fersautos"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-aircross-cc24_seasonal-campaign_air-fersautos_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "Fersautos"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-max_always-on_c3-dgandino_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3 MAX",
+      "group": "DG Andina"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_aircross-max_always-on_air-dgandino_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "AIRCROSS MAX",
+      "group": "DG Andina"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_c3-cc21_always-on_c3-dgandino_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "C3",
+      "group": "DG Andina"
+    },
+    {
+      "field": "campaign",
+      "name": "2026_colombia_citroen_basalt_always-on_basalt-dgandina_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Basalt",
+      "group": "DG Andina"
+    },
+    {
+      "field": "campaign",
+      "name": "2025_colombia_citroen_c3-aircross-cc24_seasonal-campaign_air-dgandina_on_conversion_paid-social_paidsocial-prosp_whatsapp_lead-ads_cpl_es",
+      "model": "Aircross",
+      "group": "DG Andina"
+    }
+  ]
+}

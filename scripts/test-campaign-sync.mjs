@@ -12,6 +12,24 @@ const row=(date='2026-10-28',cost=100)=>['Cuenta',date,'2026_colombia_citroen_ba
 const liveHeaders=[...headers.slice(0,5),'Promoted post thumbnail URL','Promoted post image URL',...headers.slice(5)];
 const liveRow=()=>[...row().slice(0,5),'https://scontent.xx.fbcdn.net/thumb.jpg','https://scontent.xx.fbcdn.net/image.jpg',...row().slice(5)];
 
+test('commercial classification matches every named client reference, including the 15 branch ad sets',()=>{
+ const naming=globalThis.CITROEN_CAMPAIGN_NAMING.campaignDimensions;
+ const reference=JSON.parse(readFileSync(new URL('../data/commercial-location-reference.json',import.meta.url),'utf8'));
+ const detail=JSON.parse(readFileSync(new URL('../data/meta_2026_detail.json',import.meta.url),'utf8')),d=detail.dictionaries;
+ for(const expected of reference.entries){
+  const actual=expected.field==='campaign'?naming(expected.name):(()=>{
+   const source=detail.creatives.find(r=>d.adsets[r[2]]===expected.name);
+   assert.ok(source,'Exact ad set in the source: '+expected.name);
+   return naming(d.campaigns[source[1]],d.adsets[source[2]]);
+  })();
+  assert.equal(actual.model,expected.model,expected.name);
+  assert.equal(actual.territory,expected.group,expected.name);
+ }
+ assert.equal(naming('2026_colombia_citroen_c3-max_always-on_c3-dgandino_on_conversion','CONCESIONARIO_MANIZALES_C3MAX_NOV_26').territory,'DG Andina');
+ assert.equal(naming('2025_colombia_citroen_c3-max_seasonal-campaign_c3-cali_on_conversion','CONCESIONARIO_CALLE13_C3MAX_NOV_26').territory,'Cali');
+ assert.equal(naming('2025_colombia_citroen_c3-max_seasonal-campaign_c3-vitrinas-bogota_on_conversion','CONCESIONARIO_CALLE13_BASALT_NOV_26').territory,'Bogotá WSP');
+});
+
 test('full source > 5000 rows reconciles all views; two outcome types stay separate',()=>{
  const rows=Array.from({length:6002},()=>row());rows.push(row('2025-12-31',999),Array(16).fill(''));
  const data=validateCampaignData(aggregateCampaignRows(headers,rows));

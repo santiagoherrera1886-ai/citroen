@@ -31,9 +31,10 @@
 <link rel="stylesheet" href="./performance-model-location.css?v=1">
 <link rel="stylesheet" href="./filters-flat-visible.css?v=1">
 <link rel="stylesheet" href="./performance-charts.css?v=20261130-2">
-<link rel="stylesheet" href="./summary-polish-20261130.css?v=1">
+<link rel="stylesheet" href="./summary-polish-20261130.css?v=2">
+<link rel="stylesheet" href="./summary-single-page.css?v=20261130-1">
 </head>
-<body>
+<body class="summary-only">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
   <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
   <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 15l1.6-6a3 3 0 0 1 2.9-2.2h7A3 3 0 0 1 18.4 9L20 15v4h-2v-2H6v2H4z"/><path d="M4 13h16M7 15h1m8 0h1"/></symbol>
@@ -66,11 +67,6 @@
     <div class="nav-caption">WORKSPACE / COLOMBIA</div>
     <nav class="nav" aria-label="Secciones del dashboard">
       <button class="nav-link active" data-target="resumen"><svg><use href="#i-dashboard"/></svg> Resumen <span>01</span></button>
-      <button class="nav-link" data-target="planeacion"><svg><use href="#i-chart"/></svg> Planeación 2026 <span>02</span></button>
-      <button class="nav-link" data-target="modelos"><svg><use href="#i-car"/></svg> Modelos <span>04</span></button>
-
-      <button class="nav-link" data-target="territorios"><svg><use href="#i-pin"/></svg> Geografía <span>06</span></button>
-      <button class="nav-link" data-target="campanas"><svg><use href="#i-layers"/></svg> Campañas <span>05</span></button>
 
 
     </nav>
@@ -104,14 +100,14 @@
       <button type="button" id="citroenAuthLogout" class="citroen-auth-exit" hidden>Cerrar sesión</button>
     </div>
   </div>
-  <div class="c3-hero">
+  <div class="c3-hero c3-hero-scene">
     <div class="c3-hero-photo" aria-hidden="true"></div><div class="c3-hero-orbit" aria-hidden="true"></div><div class="c3-hero-watermark" aria-hidden="true">CITROËN</div>
-    <div class="c3-hero-copy"><div class="c3-hero-eyebrow">CITROËN COLOMBIA · PERFORMANCE INTELLIGENCE</div><h2>Más personas en movimiento,<br><span>más historias por contar.</span></h2>
-      <p>Convierte la inversión en oportunidades reales de negocio. Una visión clara del desempeño, comparando lo planeado con lo ejecutado.</p>
-      <button class="c3-primary-btn" id="c3Explore">Explorar desempeño <svg><use href="#i-arrow"/></svg></button>
+    <div class="c3-hero-copy"><div class="c3-hero-eyebrow"><span></span> RESUMEN · CITROËN COLOMBIA</div><h2>El desempeño,<br><span>en una sola mirada.</span></h2>
+      <p>Inversión, leads y eficiencia.<br>De cada modelo a cada vitrina.</p>
+      <button class="c3-primary-btn" id="c3Explore">Explorar resultados <svg><use href="#i-arrow"/></svg></button>
     </div>
-    <div class="c3-hero-vehicle"><img id="c3HeroCar" alt="Citroën Aircross, fotografía de vehículo real" loading="eager" decoding="async"><span class="c3-car-fallback">CITROËN<br>AIRCROSS</span></div>
-    <div class="c3-hero-model"><b>C3 AIRCROSS</b><span>Espacio para<br>todas tus historias.</span></div>
+    <div class="c3-hero-vehicle"><img id="c3HeroCar" src="./assets/portal/citroen-basalt.webp" alt="Citroën Basalt rojo en movimiento" loading="eager" decoding="async"></div>
+    <div class="c3-scene-caption"><span>DISEÑADO PARA MOVERTE</span><b>Citroën Basalt</b></div>
   </div>
   <div class="c3-filters-bar" id="c3FiltersBar" aria-label="Filtros principales del resumen">
     <div class="c3-filters-bar-head">
@@ -134,7 +130,7 @@
   </details>
   <select id="c3Month" hidden aria-hidden="true" tabindex="-1"><option value="">Todos los meses</option></select>
 </div>
-      <label class="c3-select"><span class="c3-filter-caption">TERRITORIO</span><select id="c3Territory" aria-label="Filtrar por territorio"><option value="">Todos los territorios</option></select></label>
+      <label class="c3-select"><span class="c3-filter-caption">SEDE / GRUPO</span><select id="c3Territory" aria-label="Filtrar por sede o grupo"><option value="">Todas las sedes / grupos</option></select></label>
       <label class="c3-select"><span class="c3-filter-caption">MODELO</span><select id="c3Model" aria-label="Filtrar por modelo"><option value="">Todos los modelos</option></select></label>
       <button type="button" id="c3ResetFilters" class="c3-filter-reset" title="Restablecer filtros principales y avanzados">Restablecer</button>
       <button type="button" id="c3AdvancedToggle" class="c3-advanced-toggle" aria-expanded="false" aria-controls="lkGlobalFilters">Más filtros <span aria-hidden="true">⌄</span></button>
@@ -253,7 +249,7 @@
       <p class="c3-funnel-foot">Formularios y conversaciones son resultados paralelos: no se deben sumar como leads únicos.</p>
     </article>
 
-    <article class="c3-panel c3-models-panel" id="c3ModelsPanel"><div class="c3-panel-heading"><h3>Desempeño por modelo</h3><button class="c3-text-link" data-c3-jump="modelos">Ver todos los modelos →</button></div>
+    <article class="c3-panel c3-models-panel" id="c3ModelsPanel"><div class="c3-panel-heading"><h3>Desempeño por modelo</h3><span class="c3-section-count">Portafolio Citroën</span></div>
       <div class="c3-models-grid" id="c3Models"></div>
     </article>
     <article class="c3-panel c3-campaign-panel" id="c3CampaignPanel"><div class="c3-panel-heading"><h3>Campañas principales</h3><button class="c3-text-link" data-c3-jump="campanas">Ver todas →</button></div>
@@ -264,12 +260,12 @@
   <section class="c3-performance-table" aria-labelledby="c3PerformanceTableTitle">
  <div class="c3-performance-head">
   <div><span class="c3-performance-overline">CAMPAÑAS / PERFORMANCE INTELLIGENCE</span><h2 id="c3PerformanceTableTitle">Inversión y cumplimiento por modelo y ubicación</h2><p>Comparativo territorial y de portafolio con datos Meta Ads y referencias del plan 2026.</p></div>
-  <div class="c3-performance-controls"><label>Modelo<select id="c3PerformanceModel" aria-label="Filtrar por modelo"><option value="">Todos los modelos</option></select></label><label>Ubicación<select id="c3PerformanceLocation" aria-label="Filtrar por ubicación"><option value="">Todas las ubicaciones</option></select></label><label>Ordenar<select id="c3PerformanceSort" aria-label="Orden de campañas"><option value="spend">Mayor consumo</option><option value="leads">Más leads</option><option value="name">Nombre A–Z</option></select></label></div>
+  <div class="c3-performance-controls"><label>Modelo<select id="c3PerformanceModel" aria-label="Filtrar tabla por modelo"><option value="">Todos los modelos</option></select></label><label>Sede / grupo<select id="c3PerformanceLocation" aria-label="Filtrar tabla por sede"><option value="">Todas las sedes / grupos</option></select></label><label>Ordenar<select id="c3PerformanceSort" aria-label="Orden de campañas"><option value="spend">Mayor consumo</option><option value="leads">Más leads</option><option value="name">Nombre A–Z</option></select></label></div>
  </div>
  <div class="c3-performance-scroll" tabindex="0" aria-label="Tabla desplazable horizontalmente">
   <table class="c3-performance-grid">
    <thead><tr>
-    <th scope="col">Modelo <small>Portafolio Citroën</small></th><th scope="col">Ubicación <small>Según nomenclatura de campaña</small></th>
+    <th scope="col">Modelo <small>Portafolio Citroën</small></th><th scope="col">Sede / grupo <small>Cruce comercial verificado</small></th>
     <th scope="col" title="Inversión del plan seleccionado">Inversión total <small>Proyección</small></th>
     <th scope="col">Consumo <small>Meta Ads real</small></th>
     <th scope="col" title="Consumo Meta / inversión del plan">% consumo</th>
@@ -540,20 +536,20 @@
   <div class="studio-photo-footer"><button type="button" id="studioPhotoResetAll">Restaurar fotos originales</button><button type="button" id="studioPhotoDone">Terminar</button></div></div>
 </div>
 <div id="toast" role="status" aria-live="polite" class="toast"></div>
-<script src="./app.js?v=20261021b" defer></script>
+<script src="./app.js?v=20261130-summary1" defer></script>
 <script src="./data/proyecciones_2026.js" defer></script>
 <script src="./data/revision_2026.js?v=20261026" defer></script>
 <script src="./data/noviembre_2026.js?v=20261111-plan2" defer></script>
 <script src="./planning.js?v=20261111-plan1" defer></script>
 <script src="./data/auditoria_2026.js" defer></script>
 <script src="./audit.js?v=20261111-nov1" defer></script>
-<script src="./campaign-naming.js?v=20261130-name3" defer></script>
-<script src="./campaign-feed.js?v=20261130-name3" defer></script>
-<script src="./meta.js?v=20261130-name3" defer></script>
+<script src="./campaign-naming.js?v=20261130-location4" defer></script>
+<script src="./campaign-feed.js?v=20261130-location4" defer></script>
+<script src="./meta.js?v=20261130-location4" defer></script>
 <script src="./reach-math.js?v=20261026b" defer></script>
-<script src="./looker-filter-engine.js?v=20261130-unified" defer></script>
+<script src="./looker-filter-engine.js?v=20261130-unified2" defer></script>
 <script src="./performance-charts.js?v=20261130-2" defer></script>
-<script src="./concept3.js?v=20261130-models3" defer></script>
+<script src="./concept3.js?v=20261130-models4" defer></script>
 <script src="./access.js?v=20261028-sheets1" defer></script>
 <script src="./quick-delete.js?v=20261027-delete1" defer></script>
 <script src="./studio.js?v=20261111-nov1" defer></script>
@@ -626,7 +622,7 @@
   </div>
 </div>
 <script src="./layout-assist.js?v=20261027-snap1" defer></script>
-<script src="./free-layout.js?v=20261130-unified" defer></script>
+<script src="./free-layout.js?v=20261130-unified2" defer></script>
 <script src="./report-templates.js?v=20261027-templates1" defer></script>
 <script src="./period-compare.js?v=20261027-period1" defer></script>
 <script src="./compare-lab.js?v=20261027-lab1" defer></script>
@@ -636,7 +632,7 @@
 <script src="./campaign-connection.js?v=20261028-media1" defer></script>
 <script src="./campaign-creatives.js?v=20261111-novsnapshot1" defer></script>
 <script src="./data-sources.js?v=20261028-sync1" defer></script>
-<script src="./builder.js?v=20261104-gallery1" defer></script>
+<script src="./builder.js?v=20261130-filters2" defer></script>
 <script src="./looker-editor.js?v=20261028-sheets1" defer></script>
 <script src="./looker-properties.js?v=20261028-sheets1" defer></script>
 <script src="./studio-selection-bridge.js?v=20261104-a1" defer></script>

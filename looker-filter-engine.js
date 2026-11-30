@@ -73,7 +73,7 @@ function render(host,page='resumen',card=''){
  const el=typeof host==='string'?document.getElementById(host):host;if(!el)return;
  const arr=controls(page,card).filter(d=>card?d.scope==='chart':d.scope!=='chart');
  el.innerHTML=arr.length?'<div class="lk-controls">'+arr.map(d=>{
-  const chosen=settings[d.id]||{},s=esc(d.label),id=esc(d.id),p=' data-lk-id="'+id+'" ';
+  const chosen=settings[d.id]||{},s=esc(d.field==='territory'&&['Territorio','Ubicación'].includes(d.label)?'Sede / grupo':d.label),id=esc(d.id),p=' data-lk-id="'+id+'" ';
   const values=options(d.field);
   let html='';
   if(d.type==='date')html='<div class="lk-pair"><input type="date" '+p+' data-part="start" value="'+esc(chosen.start??d.start)+'" aria-label="Desde"><input type="date" '+p+' data-part="end" value="'+esc(chosen.end??d.end)+'" aria-label="Hasta"></div>';

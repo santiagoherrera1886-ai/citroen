@@ -84,7 +84,8 @@ function filterConsolidation(){
   // prevents invisible double-filtering when the editor creates a new filter.
   if(duplicate&&select.value){select.value='';select.dispatchEvent(new Event('change',{bubbles:true}));}
   const newlyReplaced=duplicate&&label.dataset.replacedByAdvanced!=='true';
-  label.hidden=duplicate;
+  const field={c3Month:'month',c3Model:'model',c3Territory:'territory'}[id];
+  label.hidden=duplicate||window.CITROEN_BUILDER?.getFilterVisibility?.(field)===false;
   label.dataset.replacedByAdvanced=duplicate?'true':'false';
   if(id==='c3Month'&&newlyReplaced)document.dispatchEvent(new Event('citroen:reset-native-date'));
  }

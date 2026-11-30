@@ -53,7 +53,7 @@ assert.equal(md.rows_source,sourceAudit.rows);
 assert.equal(mc.rows_source,sourceAudit.rows);
 assert.equal(md.date_min,sourceAudit.dateMin);
 assert.equal(md.date_max,sourceAudit.dateMax);
-assert.equal(md.classification_version,'campaign-name/v3');
+assert.equal(md.classification_version,'commercial-location/v4');
 assert.deepEqual(md.totals,sourceAudit.totals);
 assert.deepEqual(mc.totals,md.totals);
 const sums=(records,prefix)=>[0,1,2,3,4,5,6].map(i=>records.reduce((sum,r)=>sum+r[prefix+i],0));
@@ -62,7 +62,7 @@ assert.deepEqual(sums(mc.campaigns,5),md.totals,'Campaign rollups disagree with 
 assert.deepEqual(sums(mc.creatives,7),md.totals,'Ad creative rollups disagree with raw source');
 assert.ok(script.includes('citroen:meta-import'),'Global dashboard Meta bridge missing');
 assert.ok(fs.readFileSync('planning.js','utf8').includes('realPartial'),'Meta partial coverage guard missing');
-console.log('PASS: Citroen, 10 projected months, verified annual Meta actuals and campaign-name labels. No double count.');
+console.log('PASS: Citroen, 10 projected months, verified annual Meta actuals and verified commercial labels. No double count.');
 
 
 

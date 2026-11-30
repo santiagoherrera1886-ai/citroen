@@ -87,7 +87,7 @@ function safeCampaignImage(value) {
   return /^https:\/\/(?:[a-z0-9-]+\.)*(?:fbcdn\.net|fbsbx\.com|cdninstagram\.com)\/[^\s\\<>"']+$/i.test(url)?url:'';
 }
 
-function campaignDimensions(name){
+function campaignDimensions(name,adset=''){
  const original=String(name||'').trim();
  const s=original.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  // These source campaigns are service/test activity, not vehicle models.
@@ -102,7 +102,16 @@ function campaignDimensions(name){
   .replace(/(?:^|[-_])vitrinas?(?=[-_]|$)/g,' ')
   .replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim();
  const labels={bogota:'Bogotá',boyaca:'Boyacá',cordoba:'Córdoba',narino:'Nariño',medellin:'Medellín',cucuta:'Cúcuta',dgandino:'DG Andino',dgandina:'DG Andina',autoeuropa:'Autoeuropa',fersautos:'Fersautos',wsp:'WSP'};
- const territory=cleaned?cleaned.split(' ').map(word=>labels[word]||word.charAt(0).toUpperCase()+word.slice(1)).join(' '):'Sin etiqueta en campaña';
+ let territory=cleaned?cleaned.split(' ').map(word=>labels[word]||word.charAt(0).toUpperCase()+word.slice(1)).join(' '):'Sin etiqueta en campaña';
+ // These are commercial reporting groups, not inferred physical geography.
+ const commercial={colombia:'AON','colombia wsp':'País WSP',wsp:'País WSP',antioquia:'Medellín',boyaca:'Boyacá WSP',villavicencio:'Villavicencio WSP',cordoba:'Córdoba WSP',rionegro:'Eje Cafetero',paloquemao:'Paloquemao WSP',paloquemado:'Paloquemao',bulevar:'Bulevar WSP',ayura:'Ayura WSP','ayura motor':'Ayura WSP',autozen:'Autozen WSP','autozen medellin':'Autozen WSP',autamas:'Autamas WSP','autamas cali':'Autamas WSP','autamas calisur':'Autamas WSP','cali autopacifico':'Autopacífico WSP',florida:'Florida WSP',centromayor:'Centro Mayor',autoeuropa:'Autoeuropa',comagro:'Comagro 30',fersautos:'Fersautos',dgandino:'DG Andina',dgandina:'DG Andina'};
+ if(commercial[cleaned])territory=commercial[cleaned];
+ if(cleaned==='bogota'&&/vitrinas?/.test(segment||''))territory='Bogotá WSP';
+ const branch=String(adset||'').toUpperCase().match(/^CONCESIONARIO_CALLE(13|26|72)_(C3MAX|AIRCROSSMAX|C3|AIRCROSS|BASALT)(?:_|$)/);
+ const branchModels={C3MAX:'C3 MAX',AIRCROSSMAX:'AIRCROSS MAX',C3:'C3',AIRCROSS:'Aircross',BASALT:'Basalt'};
+ if(branch&&cleaned==='bogota'&&/vitrinas?/.test(segment||'')&&branchModels[branch[2]]===model)territory='Calle '+branch[1]+' Bogotá';
+ const airBranch=String(adset||'').toUpperCase().match(/^AIR_CALLE_(13|26|72)(?:_|$)/);
+ if(airBranch&&model==='Aircross'&&cleaned==='bogota'&&/vitrinas?/.test(segment||''))territory='Calle '+airBranch[1]+' Bogotá';
  const label=model==='Sin clasificar'?original:model+' · '+territory;
  return {model,territory,label};
 }
@@ -133,7 +142,7 @@ function aggregateCampaignRows(headers, rows, year = 2026) {
     if(!r[0]||!r[2])throw Error('Cuenta o campaña vacía en registro '+(rowIndex+2)+'.');
     for(const v of [r[0],r[2],r[3],r[4]])if(String(v||'').length>1000)throw Error('Nombre demasiado largo en la fuente.');
     const account=String(r[0]),campaign=String(r[2]),ad=String(r[3]||''),adset=String(r[4]||'');
-    const {model,territory}=campaignDimensions(campaign),month=date.slice(0,7);
+    const {model,territory}=campaignDimensions(campaign,adset),month=date.slice(0,7);
     const values=[5,6,7,8,9,10,11].map(i=>metric(r[i],required[i],rowIndex+2));
     for(let i=0;i<7;i++)totals[i]+=values[i];
     const a=id('accounts',account),m=id('models',model),t=id('territories',territory),c=id('campaigns',campaign),mo=id('months',month);
@@ -147,6 +156,6 @@ function aggregateCampaignRows(headers, rows, year = 2026) {
     count++;if(!min||date<min)min=date;if(date>max)max=date;
   }
   if(!count)throw Error('La pestaña no tiene registros válidos de '+year+'. Se conserva la última sincronización.');
-  const common={schema:'citroen-meta-actuals/2026-v1',classification_version:'campaign-name/v3',source:'Google Sheets · DATA CITROEN AÑO',date_min:min,date_max:max,rows_source:count,rows_other_years:excluded,metrics:['spend','forms','messages','impressions','clicks','all_clicks','reach'],totals,warning_reach_nonnum:missingReach,channels:['Meta Ads']};
+  const common={schema:'citroen-meta-actuals/2026-v1',classification_version:'commercial-location/v4',source:'Google Sheets · DATA CITROEN AÑO',date_min:min,date_max:max,rows_source:count,rows_other_years:excluded,metrics:['spend','forms','messages','impressions','clicks','all_clicks','reach'],totals,warning_reach_nonnum:missingReach,channels:['Meta Ads']};
   return {daily:{...common,dictionaries,daily:[...groups.daily.values()]},detail:{...common,dictionaries,campaigns:[...groups.campaigns.values()],daily_campaigns:[...groups.daily_campaigns.values()],creatives:[...groups.creatives.values()],media_version:1,creative_media:[...media.values()].filter(row=>row[5]||row[6])}};
 }
