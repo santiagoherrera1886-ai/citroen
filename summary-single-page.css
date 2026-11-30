@@ -4,6 +4,10 @@
 .summary-only #sidebar .logo-wrap{padding:0!important;order:1;flex-shrink:0}
 .summary-only #sidebar .brand-name{font-size:19px;letter-spacing:1.5px}
 .summary-only #sidebar .brand-name small{font-size:6px;letter-spacing:1.5px;margin-top:7px}
+.summary-only #sidebar .citroen-official-lockup{gap:17px}
+.summary-only #sidebar .citroen-official-logo{display:block;width:94px;height:62px;object-fit:contain;filter:brightness(0) invert(1);margin:0 -10px}
+.summary-only #sidebar .citroen-product-name{display:block;border-left:1px solid #ffffff26;padding:4px 0 4px 17px;font:500 8px/1.8 Manrope,sans-serif;letter-spacing:1.8px;color:#a8c6d6}
+.summary-only #sidebar .citroen-product-name b{font-weight:700;color:#e3edf3}
 .summary-only #sidebar .nav{order:2;padding:0;margin-left:32px;flex-direction:row;align-items:center}
 .summary-only #sidebar .nav-link[data-target=resumen]{height:38px;padding:0 18px!important;gap:9px;font-size:12px;background:#ffffff0e!important;box-shadow:none!important;border:1px solid #ffffff16;border-radius:9px}
 .summary-only #sidebar .nav-link.active:before{display:none}
@@ -66,6 +70,9 @@
  .summary-only #sidebar .nav{margin:0}
  .summary-only #sidebar .brand-name{font-size:15px}
  .summary-only #sidebar .brand-name small{font-size:5px;letter-spacing:1px}
+ .summary-only #sidebar .citroen-official-logo{width:76px;height:51px;margin:0 -11px}
+ .summary-only #sidebar .citroen-official-lockup{gap:0}
+ .summary-only #sidebar .citroen-product-name{display:none}
  .summary-only #sidebar .inchcape-switcher{display:none!important}
  .summary-only #sidebar .citroen-sidebar-access{margin-left:auto!important}
  .summary-only #sidebar .citroen-sidebar-access-button{font-size:9px!important;padding:8px!important}
