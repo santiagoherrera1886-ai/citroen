@@ -18,8 +18,9 @@ const cars=[
 const state={plan:null,rows:[],campaigns:[],campaignDays:[],campaignArchive:null,performanceLimit:25,month:'',model:'',territory:'',dateStart:'',dateEnd:'',dateMin:'2026-01-01',dateMax:'',metric:'investment',ready:false};
 const add=(rows,i)=>rows.reduce((a,r)=>a+(r.v[i]||0),0);
 const norm=s=>String(s||'').trim().toUpperCase();
-const filter=(rows,card='')=>{
- const basic=rows.filter(r=>(!state.month||r.month===state.month)&&(!state.model||norm(r.model)===norm(state.model))&&(!state.territory||r.territory===state.territory)&&(!state.dateStart||(r.date?r.date>=state.dateStart:r.month+'-31'>=state.dateStart))&&(!state.dateEnd||(r.date?r.date<=state.dateEnd:r.month+'-01'<=state.dateEnd)));
+const isVehicle=r=>cars.some(m=>norm(m.model)===norm(r.model));
+const filter=(rows,card='',commercialOnly=true)=>{
+ const basic=rows.filter(r=>(!commercialOnly||isVehicle(r))&&(!state.month||r.month===state.month)&&(!state.model||norm(r.model)===norm(state.model))&&(!state.territory||r.territory===state.territory)&&(!state.dateStart||(r.date?r.date>=state.dateStart:r.month+'-31'>=state.dateStart))&&(!state.dateEnd||(r.date?r.date<=state.dateEnd:r.month+'-01'<=state.dateEnd)));
  return window.CITROEN_FILTER_ENGINE?.filter(basic,'resumen',card)||basic;
 };
 const opt=(value,label)=>`<option value="${esc(value)}">${esc(label)}</option>`;
@@ -47,11 +48,17 @@ function metricTotal(rows,key,plan){
  return null;
 }
 function fmtMetric(v,key){return v==null?'—':metricMoney.has(key)?money(v):key==='ctr'?v.toLocaleString('es-CO',{maximumFractionDigits:2})+' %':num(v);}
-function hasCommercialFilter(){
- if(state.territory)return true;
+function hasCommercialFilter(fields=['territory','account']){
+ if(fields.includes('territory')&&state.territory)return true;
  const engine=window.CITROEN_FILTER_ENGINE;if(!engine)return false;
  const settings=engine.getValues();
- return engine.getDefinitions().some(d=>d.enabled&&['territory','account'].includes(d.field)&&(d.scope==='report'||d.scope==='page'&&d.pageId==='resumen')&&((settings[d.id]?.value??d.value)||(settings[d.id]?.values??d.values)?.length));
+ return engine.getDefinitions().some(d=>d.enabled&&fields.includes(d.field)&&(d.scope==='report'||d.scope==='page'&&d.pageId==='resumen')&&((settings[d.id]?.value??d.value)||(settings[d.id]?.values??d.values)?.length));
+}
+function novemberPlanGroups(){
+ if(hasCommercialFilter(['account']))return null;
+ const rows=(window.CITROEN_NOVEMBER_PLAN?.groups||[]).filter(r=>(!state.model||norm(r.model)===norm(state.model))&&(!state.territory||r.territory===state.territory));
+ const engine=window.CITROEN_FILTER_ENGINE;
+ return engine?engine.apply(rows,engine.getDefinitions().filter(d=>['model','territory'].includes(d.field)),engine.getValues(),'resumen'):rows;
 }
 const planRows=(month,model,includeBerlingo=true)=>{
  const rows=state.plan.models.filter(r=>r[0]===months.indexOf(month)&&(!model||norm(r[1])===norm(model))&&(includeBerlingo||norm(r[1])!=='BERLINGO'));
@@ -60,6 +67,11 @@ const planRows=(month,model,includeBerlingo=true)=>{
  return engine.apply(rows.map(row=>({model:cars.find(m=>norm(m.model)===norm(row[1]))?.model||row[1],row})),defs,engine.getValues(),'resumen').map(r=>r.row);
 };
 const planValue=(month,mode)=>{
+ if(month==='2026-11'){
+  const rows=novemberPlanGroups();if(!rows?.length)return null;
+  const budget=rows.reduce((s,r)=>s+r.budget,0),target=rows.reduce((s,r)=>s+r.target,0);
+  return mode==='investment'?budget:mode==='leads'?target:target>0?budget/target:null;
+ }
  if(hasCommercialFilter())return null;
  if(mode==='investment'){const r=planRows(month,state.model);return r.length?r.reduce((a,x)=>a+x[2],0):null;}
  const r=planRows(month,state.model,!!state.model||month==='2026-11');if(!r.length||r.some(x=>x[3]==null))return null;
@@ -153,10 +165,16 @@ function performanceTable(){
  if(!tbody||!tfoot||!state.plan)return;
  const daily=state.campaignDays&&state.campaignDays.length?filter(state.campaignDays):filter(state.campaigns);
  const periods=new Set(planPeriods());
- const items=daily.filter(r=>periods.has(r.month));
+ const items=daily.filter(r=>periods.has(r.month)&&r.v.some(v=>v!==0));
  const spendPerModel=new Map(), groups=new Map();
  const modelKey=r=>r.month+'|'+norm(r.model);
  const make=()=>({model:'',location:'',campaigns:new Set(),spend:0,leads:0,budget:0,target:0,budgetKnown:true,targetKnown:true});
+ // November has submitted model/branch budgets, including groups without results.
+ if(periods.has('2026-11'))for(const p of novemberPlanGroups()||[]){
+  const key=norm(p.model)+'|'+norm(p.territory),entry=groups.get(key)||make();
+  entry.model=p.model;entry.location=p.territory;entry.officialNovember=true;
+  entry.budget+=p.budget*planFraction('2026-11');entry.target+=p.target*planFraction('2026-11');groups.set(key,entry);
+ }
  // Group recorded campaign events by car model and campaign-nomenclature territory.
  // Monthly model plans are allocated proportionally by Meta spend: reference, not geographic plan.
  for(const r of items)spendPerModel.set(modelKey(r),(spendPerModel.get(modelKey(r))||0)+(r.v[0]||0));
@@ -165,7 +183,10 @@ function performanceTable(){
   const key=norm(model)+'|'+norm(location),entry=groups.get(key)||make();
   entry.model=model;entry.location=location;entry.campaigns.add(r.campaign);
   entry.spend+=(r.v[0]||0);entry.leads+=(r.v[1]||0)+(r.v[2]||0);
-  if(hasCommercialFilter()){entry.budgetKnown=false;entry.targetKnown=false;}
+  if(r.month==='2026-11'){
+   if(!entry.officialNovember){entry.budgetKnown=false;entry.targetKnown=false;}
+  }
+  else if(hasCommercialFilter()){entry.budgetKnown=false;entry.targetKnown=false;}
   else{
    const denominator=spendPerModel.get(modelKey(r))||0;
    const modelPlan=planRows(r.month,r.model);
@@ -230,8 +251,9 @@ function performanceTable(){
  }
  const notes=$('c3PerformanceNotes');
  if(notes){
-  notes.textContent='Leads = formularios + conversaciones (eventos, no personas únicas). Sedes y grupos según el cruce comercial: campaña + conjunto de concesionario para Calle 13, Calle 26 y Calle 72. No es geolocalización de usuarios. Inversión y leads proyectados son ASIGNACIONES REFERENCIALES del plan mensual por modelo distribuidas proporcionalmente al gasto Meta, NO metas territoriales aprobadas.'+
-   (state.territory?' El filtro territorial no tiene metas oficiales atribuibles.':'')+
+  notes.textContent='Leads = formularios + conversaciones (eventos, no personas únicas). Sedes según campaña + conjunto de concesionario para Calle 13, Calle 26 y Calle 72; no geolocalización de usuarios. '+
+   (periods.has('2026-11')?'Noviembre: presupuesto y metas por modelo y sede de Citroen Seguimiento 2.0. ':'')+
+   ([...periods].some(m=>m!=='2026-11')?'Enero–octubre: distribución referencial del plan por modelo según gasto Meta; sin metas territoriales aprobadas. ':'')+
    (!state.campaignDays?.length?' Fuente mensual: los rangos diarios parciales no pueden atribuirse con exactitud.':'')+
    (state.campaignDays?.length?' Fuente diaria hasta '+state.dateMax+'.':'')+
    (rows.some(x=>x.target==null)?' Algunas metas se muestran como — por falta de referencia.':'');
@@ -275,17 +297,18 @@ function wireDateFilter(){
 
 function setKpis(rows){
  const visible=planPeriods();
- const planned=hasCommercialFilter()||!visible.length?null:visible.reduce((a,m)=>a+(planValue(m,'investment')||0)*planFraction(m),0);
+ const plans=visible.map(m=>planValue(m,'investment'));
+ const planned=!visible.length||plans.some(v=>v==null)?null:visible.reduce((a,m,i)=>a+plans[i]*planFraction(m),0);
  const defaults=['planned','spend','leads_total','cpl_general','impressions'];
  const icons=['▥','◫','♙','◎','▥'];
  $('c3Kpis').innerHTML=defaults.map((fallback,i)=>{
   const key=configured('slot',i,fallback),value=metricTotal(rows,key,planned);
   const title=key===fallback?(['Inversión planeada','Ejecutado · Meta','Leads','CPL general','Impresiones'][i]):metricNames[key]||metricNames[fallback];
-  const note=key==='planned'&&hasCommercialFilter()?'Sin plan territorial comparable':key==='planned'&&visible.length===1&&visible[0]==='2026-11'?'Presupuesto Meta noviembre; otros medios $4 M por separado':metricNotes[key]||'Meta Ads';
+  const note=key==='planned'&&planned==null?'Sin plan comparable para esta selección':key==='planned'&&visible.length===1&&visible[0]==='2026-11'?'Meta vehículos · Seguimiento 2.0':metricNotes[key]||'Meta Ads';
   const number=fmtMetric(value,key),compact=$('c3Dashboard')?.classList.contains('studio-edit-on')&&['planned','spend'].includes(key)&&typeof value==='number'&&Math.abs(value)>=1000000?'$ '+short(value):number;
   return '<article class="c3-kpi" data-metric-slot="'+i+'" tabindex="0" title="'+esc(number)+' · En Diseño, selecciona y arrastra para mover"><div class="c3-kpi-ico">'+icons[i]+'</div><div><h4>'+esc(title)+'</h4><strong title="'+esc(number)+'">'+esc(compact)+'</strong><small class="muted">'+esc(note)+'</small></div></article>';
  }).join('');
- $('c3Context').textContent=(state.month?labels[months.indexOf(state.month)]+' 2026':visible.length===1&&visible[0]==='2026-11'?'Noviembre 2026 · presupuesto proyectado del XLSX':'2026 · enero a noviembre')+' · '+(state.model||'Todos los modelos')+' · '+(state.territory||'Cobertura completa')+' · Meta real hasta '+(state.dateMax||'2026-10-20')+(visible.some(m=>planFraction(m)<1)?' · período parcial; metas prorrateadas.':'.');
+ $('c3Context').textContent=(state.month?labels[months.indexOf(state.month)]+' 2026':visible.length===1&&visible[0]==='2026-11'?'Noviembre 2026 · conciliado con Seguimiento 2.0':'2026 · enero a noviembre')+' · '+(state.model||'Todos los modelos')+' · '+(state.territory||'Cobertura completa')+' · Meta real hasta '+(state.dateMax||'2026-10-20')+(visible.some(m=>planFraction(m)<1)?' · período parcial; metas prorrateadas.':'.');
 }
 const hasDailyRange=()=>{
  const f=window.CITROEN_FILTER_ENGINE;if(!f)return false;
@@ -393,9 +416,9 @@ function models(rows){
   $('c3ComparePanel').scrollIntoView({behavior:'smooth',block:'center'});
  };
  for(const img of $('c3Models').querySelectorAll('img'))img.onerror=()=>{if(img.dataset.backup){img.src=img.dataset.backup;img.dataset.backup='';}else img.style.display='none';};
- let note=$('c3NonModelNote');if(!note){note=document.createElement('p');note.id='c3NonModelNote';note.className='c3-chart-footnote';$('c3Models').after(note);}
- const other=rows.filter(r=>!cars.some(m=>norm(m.model)===norm(r.model)));
- note.hidden=!other.length;note.textContent=other.length?[...new Set(other.map(r=>r.model))].join(' · ')+': '+money(add(other,0))+' y '+num(add(other,1)+add(other,2))+' eventos. Incluidos en los totales y detallados por separado.':'';
+ let note=$('c3NonModelNote');if(!note){note=document.createElement('p');note.id='c3NonModelNote';note.className='c3-chart-footnote';$('c3Kpis').after(note);}
+ const other=filter(state.rows,'',false).filter(r=>!isVehicle(r));
+ note.hidden=!other.length;note.textContent=other.length?'Resumen comercial de vehículos. Actividad adicional fuera de estos indicadores: '+[...new Set(other.map(r=>r.model))].join(' · ')+', '+money(add(other,0))+' y '+num(add(other,1)+add(other,2))+' eventos.':'';
 }
 function campaigns(){
  const key=configured('campaignsMetric','metric','spend');
@@ -518,11 +541,11 @@ function installActual(plan,daily,detail){
  const monthNames=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
  for(const m of [...new Set(state.rows.map(r=>r.month))].sort())if(!months.includes(m)){months.push(m);labels.push(monthNames[Number(m.slice(5))-1]);}
  $('c3Month').innerHTML=opt('','2026 · enero a noviembre')+months.map((m,i)=>opt(m,labels[i]+' 2026')).join('');
- const modelOptions=new Map([...plan.models.map(r=>r[1]),...state.rows.map(r=>r.model)].map(m=>[norm(m),m]));
+ const modelOptions=new Map(cars.map(m=>[norm(m.model),m.model]));
  $('c3Model').innerHTML=opt('','Todos los modelos')+[...modelOptions.values()].sort().map(m=>opt(m,m)).join('');
- $('c3Territory').innerHTML=opt('','Todas las sedes / grupos')+[...new Set(state.rows.map(r=>r.territory))].sort().map(t=>opt(t,t)).join('');
+ $('c3Territory').innerHTML=opt('','Todas las sedes / grupos')+[...new Set(state.rows.filter(isVehicle).map(r=>r.territory))].sort().map(t=>opt(t,t)).join('');
  for(const [id,key] of [['c3Month','month'],['c3Model','model'],['c3Territory','territory']]){if([...$(id).options].some(o=>o.value===state[key]))$(id).value=state[key];else state[key]='';}
- const footnote=$('campaignSourceFootnote');if(footnote)footnote.textContent='FUENTES · Plan 2026 (metas por modelo) · '+(current?current.source:daily.source)+' · '+state.dateMin+' a '+state.dateMax+' · '+(current?current.count:daily.rows_source)+' registros fuente. Meta Ads: COP supuesto, formularios + conversaciones (eventos no únicos). Proyecciones por campaña referenciales, no metas oficiales.';
+ const footnote=$('campaignSourceFootnote');if(footnote)footnote.textContent='FUENTES · '+(current?current.source:daily.source)+' · '+state.dateMin+' a '+state.dateMax+' · '+(current?current.count:daily.rows_source)+' registros fuente. Noviembre: presupuesto y metas de Citroen Seguimiento 2.0. Enero–octubre: plan 2026 y asignaciones referenciales por sede. Resumen de vehículos; posventa y pruebas por separado. Leads = formularios + conversaciones (eventos no únicos).';
  state.ready=true;syncDateControl();render();
 }
 function wire(){

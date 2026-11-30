@@ -21,7 +21,8 @@ async function selectSnapshot(remote){
  const compatible=remote?.daily?.classification_version==='commercial-location/v4'&&remote?.detail?.classification_version==='commercial-location/v4'&&Array.isArray(remote?.detail?.daily_campaigns);
  let saved;
  try{saved=await annualSnapshot();}catch(error){if(compatible){reviewed=false;return remote;}throw error;}
- const newer=compatible&&(remote.daily.date_max>saved.daily.date_max||(remote.daily.date_max===saved.daily.date_max&&Date.parse(state.syncedAt)>Date.parse(saved.daily.extracted_at)));
+ const reconciled=!saved.daily.reconciliation_version||(remote?.daily?.reconciliation_version===saved.daily.reconciliation_version&&remote?.detail?.reconciliation_version===saved.detail.reconciliation_version);
+ const newer=compatible&&reconciled&&(remote.daily.date_max>saved.daily.date_max||(remote.daily.date_max===saved.daily.date_max&&Date.parse(state.syncedAt)>Date.parse(saved.daily.extracted_at)));
  reviewed=!newer;
  return newer?remote:saved;
 }
@@ -58,7 +59,7 @@ function badge(){
  if(context.nextElementSibling!==el)context.after(el);
  const when=state.syncedAt?new Date(state.syncedAt).toLocaleString('es-CO',{timeZone:'America/Bogota'}):'';
  const cutoff=cached?.daily.date_max||state.dateMax||'—';
- el.textContent='DATA CITROEN AÑO · Datos al '+cutoff+' · Sedes y grupos comerciales verificados.';
+ el.textContent='DataCitroen + Seguimiento 2.0 · Noviembre conciliado al '+cutoff+' · Histórico: DATA CITROEN AÑO.';
  el.title=(state.reviewedSnapshot?'Corte revisado: '+new Date(state.reviewedAt).toLocaleDateString('es-CO',{timeZone:'America/Bogota'}):'Sincronizado: '+when)+(state.connected&&state.stale?' · Sincronización automática sin actualización reciente.':'')+(state.error?' '+state.error:'');
  let note=document.getElementById('campaignSyncNote');if(!note){note=document.createElement('small');note.id='campaignSyncNote';el.after(note);}
  note.textContent=state.connected&&state.stale?'Última actualización manual verificada; la conexión automática está pendiente de actualizar.':state.error||'';
