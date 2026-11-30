@@ -20,7 +20,7 @@ assert.deepEqual([...new Set(november.map(r=>nd.models[r[3]]))].filter(m=>expect
 
 const dom=new JSDOM(fs.readFileSync('index.html','utf8'),{url:'https://citroen.example/#resumen',runScripts:'outside-only',virtualConsole:new VirtualConsole()});
 const w=dom.window,$=id=>w.document.getElementById(id);
-for(const f of ['campaign-naming.js','data/proyecciones_2026.js','data/revision_2026.js','data/noviembre_2026.js','looker-filter-engine.js','performance-charts.js'])w.eval(fs.readFileSync(f,'utf8'));
+for(const f of ['campaign-naming.js','data/proyecciones_2026.js','data/revision_2026.js','data/noviembre_2026.js','november-forecast.js','looker-filter-engine.js','performance-charts.js'])w.eval(fs.readFileSync(f,'utf8'));
 const naming=w.CITROEN_CAMPAIGN_NAMING.campaignDimensions;
 assert.equal(naming('TAKATA_TRAF_COL_Nov26').model,'Posventa · Takata');
 assert.equal(naming('DERCO_TRAF_TallerExpress_COL_Sep26').model,'Posventa · Taller Express');
@@ -42,6 +42,8 @@ w.eval(fs.readFileSync('free-layout.js','utf8'));
 w.document.dispatchEvent(new w.Event('DOMContentLoaded'));
 (async()=>{
  for(let i=0;i<60&&!$('c3Models').children.length;i++)await new Promise(resolve=>setTimeout(resolve,0));
+ assert.equal($('novForecast').dataset.loaded,'true','Monthly tracking plan must load without assuming a weekly allocation');
+ assert.ok($('novWeeks').textContent.includes('metas mensuales'));
  assert.deepEqual([...$('c3Models').querySelectorAll('[data-model-card]')].map(e=>e.dataset.modelCard).sort(),expectedModels,'All six models are visible in November');
  assert.ok(!$('c3Campaigns').textContent.includes('Sin campañas'),'Relative dates must filter source daily rows, before monthly aggregation');
  assert.ok($('c3PerformanceTotal').textContent.includes('84.150.221'));
