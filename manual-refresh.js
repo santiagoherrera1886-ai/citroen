@@ -20,6 +20,7 @@ function initialize(){
    const before=feed.status();
    const after=await feed.refresh();
    if(after.error)throw Error(after.error);
+   if(after.reviewedSnapshot){show('Corte verificado de DATA CITROEN AÑO hasta '+after.dateMax+'. La fecha de consulta no cambia la fecha de los datos.','info');return;}
    if(!after.connected){
     show('La conexión automática de «DATA CITROEN AÑO» todavía no ha confirmado un envío. Entra a Diseño → Añadir datos para activar CitroenSync; el botón no ejecuta el script de Google.','warning');
    }else if(after.revision!==before.revision){
@@ -37,7 +38,7 @@ function initialize(){
  document.addEventListener('citroen:campaign-status',()=>{
    const feed=window.CITROEN_CAMPAIGN_FEED?.status();
    const indicator=$('citroenSourceLastSync');if(!indicator)return;
-   indicator.textContent=feed?.connected?(feed?.syncedAt?'Sheets · '+formatDate(feed.syncedAt):'Sheets conectado'):'Sheets · Sin envío confirmado';
+   indicator.textContent=feed?.reviewedSnapshot?'Datos hasta '+feed.dateMax+' · corte verificado':feed?.connected?(feed?.syncedAt?'Sheets · '+formatDate(feed.syncedAt):'Sheets conectado'):'Sheets · Sin envío confirmado';
  });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialize,{once:true});else initialize();

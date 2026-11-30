@@ -8,7 +8,7 @@ import {createCampaignSyncHandler} from '../api/campaign-sync.js';
 import {BlobPreconditionFailedError} from '@vercel/blob';
 
 const headers=['Account name','Date','Campaign name','Ad name','Ad set name','Cost','On-Facebook leads','Cost per on-Facebook lead','Impressions','Link clicks','Reach','CTR (all)','Frequency','CPM (cost per 1000 impressions)','Clicks (all)','Messaging conversations started'];
-const row=(date='2026-10-28',cost=100)=>['Cuenta',date,'2026_colombia_citroen_basalt-bogota','video','conjunto',cost,2,50,1000,30,700,3,1,100,50,4];
+const row=(date='2026-10-28',cost=100)=>['Cuenta',date,'2026_colombia_citroen_basalt_always-on_basalt-bogota_on_conversion','video','conjunto',cost,2,50,1000,30,700,3,1,100,50,4];
 const liveHeaders=[...headers.slice(0,5),'Promoted post thumbnail URL','Promoted post image URL',...headers.slice(5)];
 const liveRow=()=>[...row().slice(0,5),'https://scontent.xx.fbcdn.net/thumb.jpg','https://scontent.xx.fbcdn.net/image.jpg',...row().slice(5)];
 

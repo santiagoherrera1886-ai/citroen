@@ -1,0 +1,30 @@
+.concept3-shell #c3Models.c3-models-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;max-height:none!important;overflow:visible!important}
+.concept3-shell #c3Models .c3-model-card{min-width:0;display:block!important}
+.concept3-shell #c3Models .c3-model-photo{height:118px}
+.c3-reference-charts .c3-analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.c3-reference-charts .c3-analytics-wide{grid-column:1/-1}
+.c3-reference-charts .c3-analytics-card{padding:28px!important;min-width:0;border:1px solid #e3ecf1;border-radius:22px;background:#fff;box-shadow:0 8px 30px #14365205}
+.c3-reference-charts .c3-analytics-title{margin-bottom:24px;gap:16px}
+.c3-reference-charts h3{font-size:19px;letter-spacing:-.5px}
+.c3-reference-charts svg{display:block;width:100%;height:auto;overflow:visible;font-family:inherit;stroke:none;stroke-width:1}
+.c3-share-layout svg circle{stroke-linecap:butt}
+.c3-reference-charts svg text{fill:#607c90;font-size:11px}
+.c3-reference-charts svg .c3-axis-red{fill:#cd5367}
+.c3-reference-charts select{border:1px solid #dce6ed;border-radius:9px;padding:8px 12px;background:#f8fbfd;color:#173b56;font:600 12px inherit;max-width:130px}
+.c3-reference-charts #c3SpendLeadsChart{min-width:0;overflow-x:auto}
+.c3-reference-charts #c3SpendLeadsChart svg{min-width:580px;max-height:360px}
+.c3-share-layout{display:grid;grid-template-columns:minmax(130px,.8fr) minmax(180px,1fr);align-items:center;gap:18px;min-height:260px}
+.c3-share-layout svg{max-width:220px;margin:auto}
+.c3-share-layout svg .c3-donut-number{font-size:25px;font-weight:800;fill:#0b2944}
+.c3-share-legend>div{display:flex;align-items:center;gap:9px;padding:7px 0;font-size:11px;color:#294b63}
+.c3-share-legend>div>i{width:9px;height:9px;flex:0 0 9px;border-radius:3px}
+.c3-share-legend>div>span{flex:1;font-weight:700}.c3-share-legend small{display:block;font-size:10px;color:#8396a6;font-weight:400;margin-top:3px}
+.c3-share-legend b{white-space:nowrap;font-size:12px}
+.c3-measured-row{margin:0 0 18px}.c3-measured-row>div:first-child{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;font-size:12px;color:#294b63}.c3-measured-row b{font-variant-numeric:tabular-nums}
+.c3-measured-track{height:14px;border-radius:4px;background:#f0f5f8;overflow:hidden}.c3-measured-track i{display:block;height:100%;min-width:0;border-radius:4px}
+.c3-reference-average{padding:10px 14px;background:#f1f6fa;border-radius:9px;display:flex;justify-content:space-between;font-size:12px;margin-bottom:20px;color:#47647c}.c3-reference-average b{color:#0b2944}
+.c3-deviation-row{display:grid;grid-template-columns:100px 1fr 65px;gap:10px;align-items:center;font-size:11px;color:#35546b;min-height:35px}.c3-deviation-row b{text-align:right;font-variant-numeric:tabular-nums}.c3-deviation-track{height:22px;position:relative;background:linear-gradient(90deg,transparent calc(50% - .5px),#bccbd6 50%,transparent calc(50% + .5px))}.c3-deviation-track i{position:absolute;top:3px;height:16px;border-radius:3px}
+.c3-heatmap-key{display:flex;align-items:center;gap:8px;font-size:10px;color:#6a8495;white-space:nowrap}.c3-heatmap-key i{width:70px;height:7px;border-radius:3px;background:linear-gradient(90deg,#b9ddec,#f3f6f8,#efb9c4)}
+.c3-matrix-scroll{overflow-x:auto;max-width:100%;border:1px solid #e4ecf1;border-radius:12px}.c3-matrix-scroll table{border-collapse:separate;border-spacing:0;width:100%;min-width:100%;font-size:11px;font-variant-numeric:tabular-nums}.c3-matrix-scroll td,.c3-matrix-scroll th{padding:14px 12px;border-bottom:1px solid #edf1f5;white-space:nowrap;text-align:center;color:#294b63}.c3-matrix-scroll thead th{background:#f3f7fa;font-size:10px;text-transform:uppercase}.c3-matrix-scroll tbody th,.c3-matrix-scroll thead th:first-child{text-align:left;position:sticky;left:0;background:#f8fbfd;z-index:1;min-width:125px}.c3-matrix-scroll tr:last-child>*{border-bottom:0}
+@media(max-width:1100px){.c3-share-layout{grid-template-columns:1fr}.c3-share-layout svg{max-width:190px}.c3-share-legend{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}
+@media(max-width:760px){.concept3-shell #c3Models.c3-models-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.c3-reference-charts .c3-analytics-grid{grid-template-columns:1fr}.c3-reference-charts .c3-analytics-card{padding:20px!important}.c3-reference-charts h3{font-size:17px}.c3-reference-charts .c3-analytics-title{flex-wrap:wrap}.c3-heatmap-key{white-space:normal}.c3-deviation-row{grid-template-columns:85px 1fr 62px}}

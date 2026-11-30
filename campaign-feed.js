@@ -8,81 +8,25 @@ async function api(action){
  try{const r=await fetch('/api/campaign-sync?action='+action,{cache:'no-store',signal:controller.signal});const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'Sincronización no disponible.');return d;}finally{clearTimeout(timeout);}
 }
 
-const NOVEMBER_SNAPSHOT='./data/noviembre_2026_ejecutado.json?v=20261123-annual1';
-let supplemental=false;
-function combineDocuments(original,addition){
- const d=original.dictionaries,x=addition.dictionaries;
- const kinds=Object.keys(x),indexByName={};
- for(const k of kinds){
-  if(!Array.isArray(d[k]))d[k]=[];
-  indexByName[k]=new Map(d[k].map((name,i)=>[name,i]));
- }
- function mapped(key,number){
-  const value=x[key][number],map=indexByName[key];
-  if(typeof value!=='string')throw Error('Diccionario de noviembre incompleto');
-  if(!map.has(value)){map.set(value,d[key].length);d[key].push(value)}
-  return map.get(value);
- }
- function append(key,fields){
-  if(!Array.isArray(addition[key]))return;
-  if(!Array.isArray(original[key]))original[key]=[];
-  for(const line of addition[key]){
-   if(line.length!==fields.length+7)throw Error('Fila de noviembre incorrecta: '+key);
-   original[key].push([...fields.map((field,i)=>mapped(field,line[i])),...line.slice(fields.length)]);
-  }
- }
- if(original.daily)append('daily',['dates','models','territories','accounts']);
- if(original.campaigns)append('campaigns',['months','campaigns','accounts','models','territories']);
- if(original.creatives)append('creatives',['months','campaigns','adsets','ads','accounts','models','territories']);
- if(addition.media_version===1&&Array.isArray(addition.creative_media)){
-  original.media_version=1;
-  if(!Array.isArray(original.creative_media))original.creative_media=[];
-  const existing=new Set(original.creative_media.map(x=>JSON.stringify(x.slice(0,4))));
-  for(const item of addition.creative_media){
-   const row=[...['accounts','campaigns','adsets','ads'].map((field,i)=>mapped(field,item[i])),...item.slice(4)];
-   const id=JSON.stringify(row.slice(0,4));
-   if(!existing.has(id)){existing.add(id);original.creative_media.push(row)}
-  }
- }
- original.totals=original.totals.map((v,i)=>v+addition.totals[i]);
- original.rows_source+=addition.rows_source;
- original.rows_other_years=(original.rows_other_years||0)+(addition.rows_other_years||0);
- original.warning_reach_nonnum=(original.warning_reach_nonnum||0)+(addition.warning_reach_nonnum||0);
- original.date_max=addition.date_max;
- return original;
+let reviewed=false;
+async function annualSnapshot(){
+ const docs=await Promise.all(['daily','detail'].map(async part=>{
+  const response=await fetch('./data/meta_2026_'+part+'.json?v=20261130-name3',{cache:'no-store'});
+  if(!response.ok)throw Error('No se pudo cargar el corte anual verificado.');
+  return response.json();
+ }));
+ return {daily:docs[0],detail:docs[1]};
 }
-async function includeNovember(result){
- supplemental=false;
- try{
-  const response=await fetch(NOVEMBER_SNAPSHOT,{cache:'no-store'});
-  if(!response.ok)return result;
-  const data=await response.json(),extra=data?.snapshot;
-  if(data?.sheet_id!==2001595094||extra?.daily?.schema!=='citroen-meta-actuals/2026-v1'||extra?.detail?.schema!==extra.daily.schema)return result;
-  if(!Number.isInteger(extra.daily.rows_source)||extra.daily.rows_source<1||extra.daily.rows_source!==extra.detail.rows_source||!['2026-11-01','2026-10-21'].includes(extra.daily.date_min)||extra.daily.date_max<'2026-11-11'||extra.daily.date_max>new Date().toISOString().slice(0,10))return result;
-  if(result.daily.date_max>=extra.daily.date_max)return result; // La sincronización ya tiene este corte.
-  if(result.daily.date_max>=extra.daily.date_min){
-   // El servidor puede tener un corte intermedio: recomponer desde el respaldo anual para evitar duplicados.
-   const [daily,detail]=await Promise.all(['daily','detail'].map(async part=>{
-    const response=await fetch('./data/meta_2026_'+part+'.json',{cache:'no-store'});
-    if(!response.ok)throw Error('Respaldo histórico no disponible');
-    return response.json();
-   }));
-   if(daily.date_max>=extra.daily.date_min)return result;
-   result={daily,detail};
-  }
-  const before=result.daily.totals.slice(),updated=JSON.parse(JSON.stringify(result));
-  combineDocuments(updated.daily,extra.daily);
-  combineDocuments(updated.detail,extra.detail);
-  if(!updated.daily.totals.every((v,i)=>Math.abs(v-updated.detail.totals[i])<Math.max(.01,v*1e-10)))throw Error('Totales no concilian entre vistas');
-  if(!updated.daily.totals.every((v,i)=>Math.abs(v-before[i]-extra.daily.totals[i])<Math.max(.01,v*1e-10)))throw Error('Totales noviembre no concilian');
-  supplemental=true;
-  return updated;
- }catch(e){console.warn('Corte de noviembre no incorporado:',e);return result;}
+async function selectSnapshot(remote){
+ const compatible=remote?.daily?.classification_version==='campaign-name/v3'&&remote?.detail?.classification_version==='campaign-name/v3'&&Array.isArray(remote?.detail?.daily_campaigns);
+ let saved;
+ try{saved=await annualSnapshot();}catch(error){if(compatible){reviewed=false;return remote;}throw error;}
+ const newer=compatible&&(remote.daily.date_max>saved.daily.date_max||(remote.daily.date_max===saved.daily.date_max&&Date.parse(state.syncedAt)>Date.parse(saved.daily.extracted_at)));
+ reviewed=!newer;
+ return newer?remote:saved;
 }
 function applySnapshotStatus(){
- if(supplemental&&cached){
-  state={...state,rows:cached.daily.rows_source,dateMax:cached.daily.date_max,novemberSnapshot:true,snapshotCutoff:cached.daily.date_max};
- }
+ if(cached)state={...state,rows:cached.daily.rows_source,dateMax:cached.daily.date_max,reviewedSnapshot:reviewed,reviewedAt:cached.daily.extracted_at||null,classificationVersion:cached.daily.classification_version};
 }
 
 async function load(force=false){
@@ -92,10 +36,9 @@ async function load(force=false){
    const result=await api('data');
    if(result.connected&&(!result.daily||!result.detail))throw Error('Respuesta incompleta.');
    state={...result,checkedAt:new Date().toISOString()};
-   if(result.connected){cached=await includeNovember({daily:result.daily,detail:result.detail});applySnapshotStatus();changed();return cached;}
+   if(result.connected){cached=await selectSnapshot({daily:result.daily,detail:result.detail});applySnapshotStatus();changed();return cached;}
   }catch(e){state={...state,error:'No se pudo consultar la sincronización.',stale:!!cached};if(cached){changed();return cached;}}
-  const [daily,detail]=await Promise.all(['daily','detail'].map(async part=>{const r=await fetch('./data/meta_2026_'+part+'.json',{cache:'no-store'});if(!r.ok)throw Error('No se pudo cargar la exportación de respaldo.');return r.json();}));
-  cached=await includeNovember({daily,detail});applySnapshotStatus();changed();return cached;
+  cached=await selectSnapshot(null);applySnapshotStatus();changed();return cached;
  })();
  try{return await pending;}finally{pending=null;}
 }
@@ -114,7 +57,8 @@ function badge(){
  if(!el){el=document.createElement('p');el.id='campaignFeedStatus';el.className='campaign-feed-status';el.setAttribute('role','status');context.after(el);}
  if(context.nextElementSibling!==el)context.after(el);
  const when=state.syncedAt?new Date(state.syncedAt).toLocaleString('es-CO',{timeZone:'America/Bogota'}):'';
- el.textContent=state.novemberSnapshot?'Google Sheets · Corte verificado hasta '+state.snapshotCutoff+' (respaldo anual)'+(when?' · Última sincronización automática: '+when:'')+' · Actualizar al recibir nueva ejecución.':state.connected?'Google Sheets · Último dato: '+state.dateMax+' · Sincronizado: '+when+(state.stale?' · Sin recibir una actualización reciente':'')+(state.error?' · '+state.error:''):'Exportación guardada · Datos hasta '+(cached?.daily.date_max||'20/10/2026')+' · Conexión automática pendiente de activar en Añadir datos.'+(state.error?' '+state.error:'');
+ const cutoff=cached?.daily.date_max||state.dateMax||'—';
+ el.textContent='Google Sheets · DATA CITROEN AÑO · Datos hasta '+cutoff+(state.reviewedSnapshot?' · Corte verificado '+new Date(state.reviewedAt).toLocaleDateString('es-CO',{timeZone:'America/Bogota'}):' · Sincronizado: '+when)+' · Clasificación por nombre de campaña.'+(state.connected&&state.stale?' Sincronización automática sin actualización reciente.':'')+(state.error?' '+state.error:'');
 }
 document.addEventListener('citroen:campaign-status',badge);
 document.addEventListener('citroen:summary-rendered',badge);

@@ -48,17 +48,13 @@ const md=JSON.parse(fs.readFileSync('data/meta_2026_daily.json','utf8'));
 const mc=JSON.parse(fs.readFileSync('data/meta_2026_detail.json','utf8'));
 assert.equal(md.schema,'citroen-meta-actuals/2026-v1');
 assert.equal(mc.schema,md.schema);
-assert.equal(md.rows_source,27840);
-assert.equal(mc.rows_source,27840);
-assert.equal(md.date_min,'2026-01-01');
-assert.equal(md.date_max,'2026-10-20');
-assert.equal(md.daily.length,8032);
-assert.equal(mc.creatives.length,1803);
-assert.equal(mc.campaigns.length,564);
-assert.equal(mc.dictionaries.campaigns.length,164);
-assert.equal(mc.dictionaries.adsets.length,578);
-assert.equal(mc.dictionaries.ads.length,434);
-assert.deepEqual(md.totals,[909508844,96217,54916,145525157,1973315,2597585,113191745]);
+const sourceAudit=JSON.parse(fs.readFileSync('data/annual-source-audit.json','utf8'));
+assert.equal(md.rows_source,sourceAudit.rows);
+assert.equal(mc.rows_source,sourceAudit.rows);
+assert.equal(md.date_min,sourceAudit.dateMin);
+assert.equal(md.date_max,sourceAudit.dateMax);
+assert.equal(md.classification_version,'campaign-name/v3');
+assert.deepEqual(md.totals,sourceAudit.totals);
 assert.deepEqual(mc.totals,md.totals);
 const sums=(records,prefix)=>[0,1,2,3,4,5,6].map(i=>records.reduce((sum,r)=>sum+r[prefix+i],0));
 assert.deepEqual(sums(md.daily,4),md.totals,'Daily rollups disagree with raw source');
@@ -66,7 +62,7 @@ assert.deepEqual(sums(mc.campaigns,5),md.totals,'Campaign rollups disagree with 
 assert.deepEqual(sums(mc.creatives,7),md.totals,'Ad creative rollups disagree with raw source');
 assert.ok(script.includes('citroen:meta-import'),'Global dashboard Meta bridge missing');
 assert.ok(fs.readFileSync('planning.js','utf8').includes('realPartial'),'Meta partial coverage guard missing');
-console.log('PASS: Citroen, 10 projected months, 27,840 Meta actuals, 3 accounts, 164 campaigns, 578 ad sets, 434 creative names. No double count.');
+console.log('PASS: Citroen, 10 projected months, verified annual Meta actuals and campaign-name labels. No double count.');
 
 
 

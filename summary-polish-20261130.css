@@ -1,0 +1,66 @@
+/* Final viewer layout: one filter row, six vehicle cards and readable charts. */
+#c3Dashboard #c3FiltersBar[hidden],#c3Dashboard #c3NativeFilters [hidden]{display:none!important}
+#c3Dashboard #c3FilterDock{padding:14px 0 4px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;margin:8px 0 20px!important;overflow:visible!important}
+#c3Dashboard .c3-filter-dock-title{margin:0 0 12px;justify-content:space-between}
+#c3Dashboard .c3-filter-dock-title strong{font-size:13px;color:#173b56}
+#c3Dashboard .c3-filter-dock-title small{font-size:11px;font-weight:500}
+#c3Dashboard .c3-filter-dock-content{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end}
+#c3Dashboard #c3NativeFilters,#c3Dashboard #c3FilterDock #lkGlobalFilters,#c3Dashboard #c3FilterDock .lk-controls{display:contents!important}
+#c3Dashboard #c3FilterDock .lk-control,#c3Dashboard #c3FilterDock .c3-select,#c3Dashboard #c3FilterDock .c3-date-control{display:flex;flex-direction:column;justify-content:center;gap:7px;min-width:0!important;max-width:none!important;min-height:68px!important;height:auto!important;margin:0!important;padding:11px 14px!important;background:#fff!important;border:1px solid #dbe7ef!important;border-radius:12px!important;box-shadow:0 3px 12px #14365204!important;flex:none!important}
+#c3Dashboard #c3FilterDock .lk-control-head,#c3Dashboard #c3FilterDock .c3-filter-caption{font:700 10px Manrope,Arial,sans-serif!important;color:#7890a3!important;letter-spacing:.4px}
+#c3Dashboard #c3FilterDock .lk-control-head small,#c3Dashboard #c3FilterDock .lk-reset{display:none!important}
+#c3Dashboard #c3FilterDock select,#c3Dashboard #c3FilterDock .lk-multiselect>summary,#c3Dashboard #c3FilterDock .c3-date-dropdown>summary{font:700 12px Manrope,Arial,sans-serif;color:#244c66;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;min-height:23px!important;width:100%}
+#c3Dashboard #c3FilterDock [data-filter-field=date]{order:1}
+#c3Dashboard #c3FilterDock [data-filter-field=model]{order:2}
+#c3Dashboard #c3FilterDock [data-filter-field=territory]{order:3}
+#c3Dashboard #c3FilterDock [data-filter-field]:not([data-filter-field=date]):not([data-filter-field=model]):not([data-filter-field=territory]){order:4}
+#c3Dashboard #c3ResetFilters{order:10;height:44px!important;align-self:center;padding:0 18px;border:1px solid #d9e6ee;border-radius:10px;background:#eaf2f7;color:#335b73;font-weight:700;font-size:11px}
+#c3Dashboard #c3FilterDock .lk-multi-popover,#c3Dashboard #c3FilterDock .c3-date-popover{z-index:90}
+#c3Dashboard #c3CompareChart svg,#c3Dashboard .c3-analytics-svg-wrap svg{stroke:none;stroke-width:1}
+#c3Dashboard #c3ComparePanel{min-height:0!important}
+#c3Dashboard #c3ComparePanel .c3-comparison-chart{height:280px!important;min-height:0!important;flex:none!important}
+#c3Dashboard #c3ComparePanel .c3-comparison-chart:has(.c3-single-comparison){height:auto!important}
+#c3Dashboard .c3-single-comparison{padding:8px 0 16px;max-width:100%}
+#c3Dashboard .c3-single-period{display:flex;align-items:center;justify-content:space-between;margin:0 0 24px;font-size:12px}
+#c3Dashboard .c3-single-period strong{font:800 18px Manrope,sans-serif;color:#173b56}
+#c3Dashboard .c3-single-period span{color:#8298a7;font-size:11px}
+#c3Dashboard .c3-single-row{margin:0 0 20px}
+#c3Dashboard .c3-single-row>div:first-child{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-size:12px;color:#56768b}
+#c3Dashboard .c3-single-row b{font:800 19px Manrope,sans-serif;color:#173b56}
+#c3Dashboard .c3-single-track{height:20px;border-radius:6px;background:#f0f5f8;overflow:hidden}
+#c3Dashboard .c3-single-track i{display:block;height:100%;border-radius:6px}
+#c3Dashboard #c3ModelsPanel,#c3Dashboard #c3FunnelPanel,#c3Dashboard #c3CampaignPanel{min-height:0!important}
+#c3Dashboard #c3Models .c3-model-card{padding:15px 14px!important;background:linear-gradient(180deg,#fff,#fafdff)!important}
+#c3Dashboard #c3Models .c3-model-top h4{font-size:13px;line-height:1.4}
+#c3Dashboard #c3Models .c3-model-top p{min-height:26px;font-size:10px;line-height:1.4;color:#8ba0af}
+#c3Dashboard #c3Models .c3-model-photo{height:110px!important;margin:7px 0 10px}
+#c3Dashboard #c3Models .c3-model-photo img{width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;object-fit:contain!important;object-position:center}
+#c3Dashboard #c3Models .c3-model-data b{font-size:15px;line-height:1.4}
+#c3Dashboard #c3NonModelNote{margin:16px 0 0;padding-top:13px;border-top:1px solid #eaf0f4;color:#7c93a5;font-size:11px;line-height:1.7}
+#c3Dashboard #c3CampaignPanel .c3-campaign-table td:first-child{white-space:normal;line-height:1.6;max-width:320px}
+#c3Dashboard .c3-reference-charts{margin-top:26px}
+#c3Dashboard .c3-analytics-line{padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid #edf2f6}
+#c3Dashboard .c3-analytics-line:last-child{border:0;margin-bottom:0;padding-bottom:0}
+@media(min-width:1101px){
+ #c3Dashboard #studioCards>#c3ComparePanel{grid-column:1/-1!important;order:1}
+ #c3Dashboard #studioCards>#c3ModelsPanel{grid-column:1/-1!important;order:2}
+ #c3Dashboard #studioCards>#c3FunnelPanel{grid-column:span 4!important;order:3}
+ #c3Dashboard #studioCards>#c3CampaignPanel{grid-column:span 8!important;order:4}
+ #c3Dashboard #studioCards>#c3InsightsPanel{grid-column:1/-1!important;order:5}
+ #c3Dashboard #c3InsightsPanel .c3-insights{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+ #c3Dashboard #c3InsightsPanel .c3-insight{border:0!important;padding:0!important}
+ #c3Dashboard #c3Models.c3-models-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(min-width:1550px){#c3Dashboard #c3Models.c3-models-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+@media(min-width:1101px) and (max-width:1450px){#c3Dashboard #c3Kpis{grid-template-columns:repeat(6,minmax(0,1fr))!important}#c3Dashboard #c3Kpis>.c3-kpi{grid-column:span 2}#c3Dashboard #c3Kpis>.c3-kpi:nth-last-child(-n+2){grid-column:span 3}}
+@media(max-width:760px){
+ #c3Dashboard .c3-filter-dock-content{grid-template-columns:1fr 1fr}
+ #c3Dashboard #c3FilterDock [data-filter-field=date]{grid-column:1/-1}
+ #c3Dashboard #c3ResetFilters{grid-column:1/-1;justify-self:end}
+ #c3Dashboard .c3-filter-dock-title small{display:none}
+ #c3Dashboard #c3Models .c3-model-card{padding:10px!important}
+ #c3Dashboard #c3Models .c3-model-photo{height:85px!important}
+ #c3Dashboard #c3Models .c3-model-data b{font-size:13px}
+ #c3Dashboard #c3ComparePanel .c3-comparison-chart{height:240px!important}
+ #c3Dashboard .c3-single-row b{font-size:17px}
+}

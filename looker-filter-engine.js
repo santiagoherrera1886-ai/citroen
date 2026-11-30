@@ -93,7 +93,7 @@ function render(host,page='resumen',card=''){
    }
   else if(d.type==='select')html='<select '+p+' data-part="value" aria-label="'+s+'"><option value="">Todos</option>'+values.map(v=>'<option value="'+esc(v)+'" '+((chosen.value??d.value)===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>';
   else html='<input type="search" '+p+' data-part="value" placeholder="'+(d.type==='advanced'?esc(d.operator):'Buscar…')+'" value="'+esc(chosen.value??d.value)+'" aria-label="'+s+'">';
-  return '<div class="lk-control"><div class="lk-control-head">'+s+'<small>'+esc(FIELDS[d.field])+'</small></div>'+html+'</div>';
+  return '<div class="lk-control" data-filter-field="'+esc(d.field)+'"><div class="lk-control-head">'+s+'<small>'+esc(FIELDS[d.field])+'</small></div>'+html+'</div>';
  }).join('')+'<button class="lk-reset" type="button" data-lk-reset>Limpiar</button></div>':'';
  el.onchange=e=>{const inp=e.target.closest('[data-lk-id]');if(!inp)return;update(inp,el);};
  el.oninput=e=>{const inp=e.target.closest('[data-lk-id]');if(inp?.type==='search')update(inp,el);};

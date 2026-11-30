@@ -58,10 +58,13 @@ function createSurface(){
  filter.innerHTML='<div class="c3-filter-dock-title"><strong>Filtros del informe</strong><small>Al cambiar un filtro, se actualizan los KPIs y gráficos del Resumen.</small></div><div class="c3-filter-dock-content"><div id="c3NativeFilters" class="c3-native-filters"></div></div>';
  const native=filter.querySelector('#c3NativeFilters');
  const holder=filter.querySelector('.c3-filter-dock-content');
- for(const id of ['c3Month','c3Territory','c3Model']){
-  const el=$(id),label=el?.closest('label');if(label)native.append(label);
+ for(const id of ['c3Month','c3Model','c3Territory']){
+  const el=$(id),label=id==='c3Month'?el?.closest('.c3-date-control'):el?.closest('label');
+  if(label){label.dataset.filterField={c3Month:'date',c3Model:'model',c3Territory:'territory'}[id];native.append(label);}
  }
  holder.append(legacy);
+ const reset=$('c3ResetFilters');if(reset)holder.append(reset);
+ const original=$('c3FiltersBar');if(original)original.hidden=true;
  canvas.append(filter,kp,charts);
  return canvas;
 }
@@ -75,19 +78,21 @@ function filterConsolidation(){
   c3Model:enabled.some(d=>d.field==='model')
  };
  for(const [id,duplicate] of Object.entries(covered)){
-  const select=$(id),label=select?.closest('label');
+  const select=$(id),label=id==='c3Month'?select?.closest('.c3-date-control'):select?.closest('label');
   if(!select||!label)continue;
   // The configurable control replaces the legacy control. Clearing the old value
   // prevents invisible double-filtering when the editor creates a new filter.
   if(duplicate&&select.value){select.value='';select.dispatchEvent(new Event('change',{bubbles:true}));}
-  label.hidden=duplicate||window.CITROEN_BUILDER?.getFilterVisibility?.({c3Month:'month',c3Territory:'territory',c3Model:'model'}[id])===false;
+  const newlyReplaced=duplicate&&label.dataset.replacedByAdvanced!=='true';
+  label.hidden=duplicate;
   label.dataset.replacedByAdvanced=duplicate?'true':'false';
+  if(id==='c3Month'&&newlyReplaced)document.dispatchEvent(new Event('citroen:reset-native-date'));
  }
  const native=$('c3NativeFilters');
  const advanced=$('lkGlobalFilters');
  const dock=$('c3FilterDock');
  if(dock) {
-  const hasNative=!!native?.querySelector('label:not([hidden])');
+  const hasNative=!!native?.querySelector('[data-filter-field]:not([hidden])');
   const hasAdvanced=!!advanced?.querySelector('.lk-control');
   dock.classList.toggle('c3-filter-empty',!hasNative&&!hasAdvanced);
  }

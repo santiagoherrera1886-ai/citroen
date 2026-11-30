@@ -61,7 +61,7 @@
   function charts(dailyRows,creativeRows){
     $('metaModels').innerHTML=bars(addGroup(dailyRows,'model',0),'C3, C3 MAX, Aircross, Aircross MAX, Basalt y Berlingo se identifican mediante los nombres de campaña.');
     $('metaAccounts').innerHTML=bars(addGroup(dailyRows,'account',0),'Cuentas presentes en la fuente de Meta Ads.');
-    $('metaTerritories').innerHTML=bars(addGroup(dailyRows,'territory',0),'Nombres inferidos de campañas y conjuntos, no representan un desglose oficial por geolocalización. “Cobertura Colombia” no equivale a una ciudad.');
+    $('metaTerritories').innerHTML=bars(addGroup(dailyRows,'territory',0),'Etiquetas extraídas del nombre de campaña: ciudad, concesionario u objetivo; no corresponden a geolocalización de usuarios.');
     $('metaFormats').innerHTML=bars(addGroup(creativeRows,'format',0),'Clasificación automática a partir de los nombres reales de anuncio; no hay imágenes en el archivo.');
     const objective=addGroup(creativeRows,'objective',0);
     const form=creativeRows.filter(r=>r.objective!=='WhatsApp (por nombre)'),chat=creativeRows.filter(r=>r.objective==='WhatsApp (por nombre)');
@@ -71,12 +71,12 @@
   function campaignsTable(rows,search){
     filteredCampaigns=rows.filter(r=>(r.campaign+' '+r.model+' '+r.account+' '+r.territory).toLowerCase().includes(search)).sort((a,b)=>b.metrics[0]-a.metrics[0]);
     $('metaCampaignCount').textContent=`${number(filteredCampaigns.length)} agrupaciones · ${new Set(filteredCampaigns.map(r=>r.campaign)).size} campañas`;
-    $('metaCampaignRows').innerHTML=filteredCampaigns.length?filteredCampaigns.slice(0,135).map(r=>`<tr><td>${escapeHtml(monthsLabels[r.month])}</td><td>${escapeHtml(r.account)}</td><td>${escapeHtml(r.model)}</td><td title="${escapeHtml(r.campaign)}">${escapeHtml(r.campaign)}</td><td>${money(r.metrics[0])}</td><td>${number(r.metrics[1])}</td><td>${number(r.metrics[2])}</td><td>${number(r.metrics[3])}</td><td>${number(r.metrics[4])}</td><td>${r.metrics[1]>0?money(r.metrics[0]/r.metrics[1]):'—'}</td></tr>`).join(''):'<tr><td colspan="10" class="table-empty">No hay campañas para el filtro seleccionado.</td></tr>';
+    $('metaCampaignRows').innerHTML=filteredCampaigns.length?filteredCampaigns.slice(0,135).map(r=>`<tr><td>${escapeHtml(monthsLabels[r.month])}</td><td>${escapeHtml(r.account)}</td><td>${escapeHtml(r.model)}</td><td title="${escapeHtml(r.campaign)}">${escapeHtml(window.CITROEN_CAMPAIGN_NAMING.campaignDimensions(r.campaign).label)}</td><td>${money(r.metrics[0])}</td><td>${number(r.metrics[1])}</td><td>${number(r.metrics[2])}</td><td>${number(r.metrics[3])}</td><td>${number(r.metrics[4])}</td><td>${r.metrics[1]>0?money(r.metrics[0]/r.metrics[1]):'—'}</td></tr>`).join(''):'<tr><td colspan="10" class="table-empty">No hay campañas para el filtro seleccionado.</td></tr>';
   }
   function adsTable(rows,search){
     filteredAds=rows.filter(r=>(r.campaign+' '+r.adset+' '+r.ad+' '+r.model+' '+r.account).toLowerCase().includes(search)).sort((a,b)=>b.metrics[0]-a.metrics[0]);
     $('metaAdCount').textContent=`${number(filteredAds.length)} anuncios/conjuntos agregados`;
-    $('metaAdRows').innerHTML=filteredAds.length?filteredAds.slice(0,130).map(r=>`<tr><td>${escapeHtml(monthsLabels[r.month])}</td><td>${escapeHtml(r.model)}</td><td title="${escapeHtml(r.campaign)}">${escapeHtml(r.campaign)}</td><td title="${escapeHtml(r.adset)}">${escapeHtml(r.adset)}</td><td>${escapeHtml(r.ad)}</td><td>${money(r.metrics[0])}</td><td>${number(r.metrics[1])}</td><td>${number(r.metrics[2])}</td><td>${number(r.metrics[3])}</td><td>${number(r.metrics[4])}</td></tr>`).join(''):'<tr><td colspan="10" class="table-empty">Sin anuncios para esta búsqueda.</td></tr>';
+    $('metaAdRows').innerHTML=filteredAds.length?filteredAds.slice(0,130).map(r=>`<tr><td>${escapeHtml(monthsLabels[r.month])}</td><td>${escapeHtml(r.model)}</td><td title="${escapeHtml(r.campaign)}">${escapeHtml(window.CITROEN_CAMPAIGN_NAMING.campaignDimensions(r.campaign).label)}</td><td title="${escapeHtml(r.adset)}">${escapeHtml(r.adset)}</td><td>${escapeHtml(r.ad)}</td><td>${money(r.metrics[0])}</td><td>${number(r.metrics[1])}</td><td>${number(r.metrics[2])}</td><td>${number(r.metrics[3])}</td><td>${number(r.metrics[4])}</td></tr>`).join(''):'<tr><td colspan="10" class="table-empty">Sin anuncios para esta búsqueda.</td></tr>';
   }
   function quality(){
     const vals=[
@@ -84,7 +84,7 @@
       ['OK','Período','Desde '+dailyFile.date_min+' hasta '+dailyFile.date_max+'. La fecha de sincronización no cambia la fecha de los datos.'],
       ['ATENCIÓN','Leads vs conversaciones','On-Facebook leads ('+number(dailyFile.totals[1])+') y Messaging conversations started ('+number(dailyFile.totals[2])+') son eventos distintos. No se fusionan en leads únicos.'],
       ['ATENCIÓN','Alcance no deduplicable','La suma de reach no equivale a usuarios únicos. Registros con alcance no numérico: '+number(dailyFile.warning_reach_nonnum||0)+'.'],
-      ['ATENCIÓN','Geografía inferida','Territorios inferidos de nombres de campañas/conjuntos; no equivale a ubicación real del usuario ni a la distribución geográfica de Meta Ads.'],
+      ['ATENCIÓN','Clasificación por campaña','Etiquetas comerciales del nombre de campaña; los conjuntos y anuncios no se usan para asignar ciudades.'],
       ['ATENCIÓN','Moneda','El archivo contiene valores de Cost con apariencia de pesos, pero no trae columna de moneda. Se presentan como COP según el contexto de las cuentas de Colombia; validar si todas las cuentas facturan en COP.'],
       ['ATENCIÓN','Proyectado vs real','Los planes anteriores son presupuestos del portafolio; esta fuente corresponde exclusivamente a Meta Ads. Una brecha respecto al plan completo no debe interpretarse como cumplimiento global.']
     ];
