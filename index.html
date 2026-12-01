@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <script src="./portal-entry.js?v=20261031"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b2944">
+  <meta name="theme-color" content="#242424">
   <meta name="description" content="Citroën Performance Intelligence. Dashboard de marketing automotriz con trazabilidad de fuentes.">
   <title>Citroën · Performance Intelligence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,6 +53,58 @@
 #c3DecisionTables .c3-history-tracks>div{height:9px;background:#edf3f7;border-radius:4px;overflow:hidden}
 #c3DecisionTables .c3-history-tracks i{display:block;height:100%;border-radius:4px}
 @media(max-width:600px){#c3DecisionTables .c3-history-row{grid-template-columns:60px 1fr 98px;gap:8px;font-size:11px}}
+</style>
+<style id="citroen-brand-20261201">/* Citroën advertising guidelines 2024 · dashboard adaptation.
+   Corporate red and white; graphite/neutral surfaces; green only for favorable KPI status.
+   Local typeface if installed; font binary is not published in the public repository. */
+@font-face{font-family:CitroenLocal;src:local("Citroen Type"),local("CitroenType-Regular");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:CitroenLocal;src:local("Citroen Type Bold"),local("CitroenType-Bold");font-style:normal;font-weight:700 900;font-display:swap}
+body.summary-only{--cit-red:#ee2029;--cit-dark:#242424;--cit-paper:#f5f3f0;--cit-line:#e3dfda;--cit-muted:#696561;--cit-green:#276c59;--cit-font:CitroenLocal,"DM Sans",Arial,sans-serif;background:var(--cit-paper)!important;color:var(--cit-dark)!important;font-family:var(--cit-font)!important}
+.summary-only .concept3-shell,.summary-only #c3Dashboard,.summary-only .workspace,.summary-only #resumen{background:var(--cit-paper)!important;color:var(--cit-dark)!important}
+.summary-only #sidebar{background:#242424!important;border-bottom:3px solid #ee2029!important}
+.summary-only #sidebar .citroen-product-name,.summary-only #sidebar .citroen-product-name b{color:#fff!important;font-family:var(--cit-font)!important}
+.summary-only #sidebar .nav-link[data-target=resumen]{background:#ee2029!important;color:white!important;border-color:#ee2029!important}
+.summary-only #c3Dashboard .c3-hero-scene{background:#242424!important;border-radius:12px!important;box-shadow:none!important}
+.summary-only #c3Dashboard .c3-hero-scene:before{background:linear-gradient(90deg,#242424 0%,#242424fa 26%,#242424b0 46%,#24242420 69%,transparent 85%)!important}
+.summary-only #c3Dashboard .c3-hero-scene:after{background:linear-gradient(0deg,#17171788,transparent 35%)!important}
+.summary-only #c3Dashboard .c3-hero-scene h2{color:#fff!important;font-family:var(--cit-font)!important;text-transform:uppercase;letter-spacing:-1.3px!important;font-weight:800!important}
+.summary-only #c3Dashboard .c3-hero-scene h2 span{color:#242424!important;background:#fff;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.summary-only #c3Dashboard .c3-hero-scene .c3-hero-eyebrow,.summary-only #c3Dashboard .c3-hero-scene .c3-hero-copy p{color:#fff!important;font-family:var(--cit-font)!important}
+.summary-only #c3Dashboard .c3-primary-btn,.summary-only #c3Dashboard .c3-chart-controls button.active{background:#ee2029!important;border-color:#ee2029!important;color:#fff!important}
+.summary-only #c3Dashboard .c3-kpi,.summary-only #c3Dashboard .c3-panel,.summary-only #c3Dashboard .c3-analytics-card,.summary-only #c3Dashboard .c3-team-insight,.summary-only #c3Dashboard .c3-performance-table,.summary-only #c3Dashboard #c3Models .c3-model-card{background:#fff!important;border:1px solid var(--cit-line)!important;box-shadow:0 4px 14px #24242408!important;border-radius:12px!important}
+.summary-only #c3Dashboard .c3-kpi:after{background:#ee2029!important;opacity:1!important;height:3px}
+.summary-only #c3Dashboard .c3-kpi-ico{background:#fce8e8!important;color:#b71b23!important}
+.summary-only #c3Dashboard h1,.summary-only #c3Dashboard h2,.summary-only #c3Dashboard h3,.summary-only #c3Dashboard h4,.summary-only #c3Dashboard .c3-kpi strong,.summary-only #c3Dashboard .c3-model-data b,.summary-only #c3Dashboard .c3-analytics-line-main b,.summary-only #c3Dashboard .c3-single-row b{font-family:var(--cit-font)!important;color:#242424}
+.summary-only #c3Dashboard .c3-analytics-eyebrow,.summary-only #c3Dashboard .c3-analytics-title span,.summary-only #c3Dashboard .c3-team-eyebrow,.summary-only #c3Dashboard .c3-team-category,.summary-only #c3Dashboard .c3-performance-overline{color:#b71b23!important}
+.summary-only #c3Dashboard .c3-analytics-title h3,.summary-only #c3Dashboard .c3-analytics-header h2,.summary-only #c3Dashboard .c3-performance-head h2,.summary-only #c3Dashboard .c3-team-insights-heading h2{color:#242424!important;font-family:var(--cit-font)!important}
+.summary-only #c3Dashboard .c3-coverage-tag,.summary-only #c3Dashboard .c3-location-pill,.summary-only #c3Dashboard .c3-reference-average,.summary-only #c3Dashboard .c3-team-period,.summary-only #c3Dashboard .c3-single-track,.summary-only #c3Dashboard .c3-measured-track{background:#f1eeea!important;color:#42403e!important;border-color:#dedad4!important}
+.summary-only #c3Dashboard .c3-reference-average b,.summary-only #c3Dashboard .c3-analytics-line-main strong,.summary-only #c3Dashboard .c3-deviation-row strong,.summary-only #c3Dashboard .c3-measured-row strong{color:#242424!important}
+.summary-only #c3Dashboard #c3FilterDock .lk-control,.summary-only #c3Dashboard #c3FilterDock .c3-select,.summary-only #c3Dashboard #c3FilterDock .c3-date-control{border-color:#dedad4!important;box-shadow:none!important}
+.summary-only #c3Dashboard #c3FilterDock select,.summary-only #c3Dashboard #c3FilterDock summary,.summary-only #c3Dashboard #c3FilterDock .lk-control-head,.summary-only #c3Dashboard #c3FilterDock .c3-filter-caption{font-family:var(--cit-font)!important;color:#42403e!important}
+.summary-only #c3Dashboard #c3ResetFilters,.summary-only #c3Dashboard .c3-performance-controls select{background:#f5f3f0!important;color:#242424!important;border-color:#dedad4!important}
+.summary-only #c3Dashboard .c3-performance-grid thead th,.summary-only #c3Dashboard #c3DecisionTables .c3-decision-table thead th{background:#242424!important;color:white!important;border-color:#454545!important}
+.summary-only #c3Dashboard .c3-performance-grid thead th small{color:#e4e0db!important}
+.summary-only #c3Dashboard .c3-performance-grid tbody td,.summary-only #c3Dashboard .c3-performance-grid tbody th,.summary-only #c3Dashboard .c3-decision-table tbody td,.summary-only #c3Dashboard .c3-decision-table tbody th{color:#353331!important;border-color:#e6e2dd!important}
+.summary-only #c3Dashboard .c3-performance-grid tbody tr:nth-child(even),.summary-only #c3Dashboard #c3DecisionTables .c3-decision-table tbody tr:nth-child(even){background:#f7f5f2!important}
+.summary-only #c3Dashboard .c3-performance-grid tbody tr.c3-performance-location-total>th,.summary-only #c3Dashboard .c3-performance-grid tbody tr.c3-performance-location-total>td{background:#eeeae5!important;color:#242424!important;border-top:2px solid #ee2029!important;border-bottom:1px solid #ddd8d1!important}
+.summary-only #c3Dashboard .c3-performance-grid tfoot th,.summary-only #c3Dashboard .c3-performance-grid tfoot td,.summary-only #c3Dashboard #c3DecisionTables .c3-decision-table tfoot th,.summary-only #c3Dashboard #c3DecisionTables .c3-decision-table tfoot td{background:#242424!important;color:white!important;border-color:#242424!important}
+.summary-only #c3Dashboard .c3-ratio.good{background:#e2f0e9!important;color:#185b48!important}
+.summary-only #c3Dashboard .c3-ratio.warn{background:#fce5e5!important;color:#a81720!important}
+.summary-only #c3Dashboard .c3-analytics-legend b.c3-legend-leads,.summary-only #c3Dashboard .c3-dot.planned{background:#77736f!important}
+.summary-only #c3Dashboard .c3-analytics-legend b.c3-legend-cpl,.summary-only #c3Dashboard .c3-dot.actual{background:#ee2029!important}
+.summary-only #c3Dashboard .c3-analytics-line-fill{background:linear-gradient(90deg,#77736f,#242424)!important}
+.summary-only #c3Dashboard .c3-analytics-foot,.summary-only #c3Dashboard .c3-chart-footnote,.summary-only #c3Dashboard .c3-performance-foot,.summary-only #c3Dashboard .c3-analytics-header p,.summary-only #c3Dashboard #c3Context,.summary-only #c3Dashboard #campaignFeedStatus,.summary-only #c3Dashboard .c3-model-top p{color:#696561!important}
+.summary-only #c3Dashboard #c3Models .c3-model-card{position:relative;overflow:hidden;border-top:3px solid #ee2029!important;padding:16px!important}
+.summary-only #c3Dashboard #c3Models .c3-model-top h4{font-size:15px!important;line-height:1.15!important;letter-spacing:-.2px!important;min-height:0!important}
+.summary-only #c3Dashboard #c3Models .c3-model-photo{height:155px!important;background:#f5f3f0!important;border-radius:8px!important;padding:8px}
+.summary-only #c3Dashboard #c3Models .c3-model-photo img{mix-blend-mode:multiply;object-fit:contain!important}
+.summary-only #c3Dashboard #c3Models .c3-model-photo>span{background:#242424!important;color:white!important}
+.summary-only #c3Dashboard .c3-model-visit{background:#ee2029!important;color:white!important;border-color:#ee2029!important}
+.summary-only #c3Dashboard .c3-brand-model-reference{display:block;color:#696561;font-size:10px;margin:0 0 5px}
+.summary-only #c3Dashboard .c3-brand-model-link{display:inline-block;color:#b71b23;font-size:11px;font-weight:700;text-decoration:none;margin:2px 0 12px}
+.summary-only #c3Dashboard .c3-brand-model-link:hover{text-decoration:underline}
+.summary-only #c3Dashboard .c3-team-comparison>div,.summary-only #c3Dashboard .c3-team-takeaway,.summary-only #c3Dashboard .c3-team-results>div{background:#f5f3f0!important;border-color:#e3dfda!important}
+@media(max-width:760px){.summary-only #c3Dashboard #c3Models .c3-model-photo{height:105px!important}.summary-only #c3Dashboard #c3Models .c3-model-top h4{font-size:12px!important}.summary-only #c3Dashboard .c3-hero-scene:before{background:linear-gradient(180deg,#242424 0%,#242424 35%,#24242466 60%,transparent 90%)!important}}
 </style>
 </head>
 <body class="summary-only">
@@ -608,8 +660,8 @@
 <script src="./meta.js?v=20261130-location4" defer></script>
 <script src="./reach-math.js?v=20261026b" defer></script>
 <script src="./looker-filter-engine.js?v=20261130-unified2" defer></script>
-<script src="./performance-charts.js?v=20261130-2" defer></script>
-<script src="./concept3.js?v=20261201-budget-dealers2" defer></script>
+<script src="./performance-charts.js?v=20261201-brand1" defer></script>
+<script src="./concept3.js?v=20261201-brand1" defer></script>
 <script src="./access.js?v=20261028-sheets1" defer></script>
 <script src="./quick-delete.js?v=20261027-delete1" defer></script>
 <script src="./studio.js?v=20261111-nov1" defer></script>
