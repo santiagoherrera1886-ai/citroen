@@ -25,8 +25,8 @@ const filter=(rows,card='',commercialOnly=true)=>{
 };
 const opt=(value,label)=>`<option value="${esc(value)}">${esc(label)}</option>`;
 const configured=(kind,slot,fallback)=>{const prefs=window.CITROEN_METRIC_OVERRIDES||{};return kind==='slot'?(prefs.slots&&prefs.slots[slot])||fallback:(prefs.native&&prefs.native[kind])||fallback;};
-const metricNames={planned:'Inversión planeada',spend:'Inversión Meta',leads_total:'Leads',cpl_general:'CPL general',forms:'Formularios',messages:'Conversaciones',impressions:'Impresiones',reach:'Alcance estimado*',clicks:'Clics en enlace',all_clicks:'Clics totales',ctr:'CTR de enlace',cpm:'CPM calculado',cpl:'Costo / formulario*',cost_message:'Costo / conversación*'};
-const metricNotes={planned:'Presupuesto proyectado · plan multicanal',spend:'Gasto Meta Ads · COP supuesto',leads_total:'Formularios + conversaciones · eventos no únicos',cpl_general:'Gasto Meta / total de eventos · no únicos',forms:'Leads de formulario · sin conversaciones',messages:'Eventos de conversación · no leads únicos',impressions:'Impresiones entregadas · Meta Ads',reach:'Estimación Sainsbury · no alcance único observado',clicks:'Clics en enlace · Meta Ads',all_clicks:'Clics totales de Meta Ads',ctr:'Clics de enlace / impresiones',cpm:'Gasto Meta por 1.000 impresiones',cpl:'Gasto Meta / formularios; incluye otros objetivos',cost_message:'Gasto Meta / conversaciones; incluye otros objetivos'};
+const metricNames={planned:'Inversión planeada',spend:'Inversión Meta',leads_total:'Leads',cpl_general:'CPL general',forms:'Formularios',messages:'Click to WhatsApp (conversaciones)',impressions:'Impresiones',reach:'Alcance estimado*',clicks:'Clics en enlace',all_clicks:'Clics totales',ctr:'CTR de enlace',cpm:'CPM calculado',cpl:'Costo / formulario*',cost_message:'Costo / conversación*'};
+const metricNotes={planned:'Presupuesto proyectado · plan multicanal',spend:'Gasto Meta Ads · COP supuesto',leads_total:'Formularios + conversaciones de Click to WhatsApp · eventos no únicos',cpl_general:'Gasto Meta / total de eventos · no únicos',forms:'Leads de formulario · sin conversaciones',messages:'Conversaciones atribuidas a Click to WhatsApp · no clics ni leads únicos',impressions:'Impresiones entregadas · Meta Ads',reach:'Estimación Sainsbury · no alcance único observado',clicks:'Clics en enlace · Meta Ads',all_clicks:'Clics totales de Meta Ads',ctr:'Clics de enlace / impresiones',cpm:'Gasto Meta por 1.000 impresiones',cpl:'Gasto Meta / formularios; incluye otros objetivos',cost_message:'Gasto Meta / conversaciones; incluye otros objetivos'};
 const metricMoney=new Set(['planned','spend','cpm','cpl','cpl_general','cost_message']);
 function metricTotal(rows,key,plan){
  if(key==='planned')return plan;
@@ -418,11 +418,11 @@ function funnel(rows){
  const base=isReach?metricTotal(rows,'reach',null):add(rows,3),clicks=add(rows,4),forms=add(rows,1),messages=add(rows,2);
  const ratio=(a,b)=>b>0?(100*a/b).toLocaleString('es-CO',{maximumFractionDigits:2})+' %':'—';
  $('c3Funnel').innerHTML='<div class="c3-funnel-stages">'+[
-  [short(base),isReach?'Alcance estimado*':'Impresiones',''],[num(clicks),'Clics enlace',''],[num(forms),'Formularios',''],[num(messages),'Conversaciones','action']
+  [short(base),isReach?'Alcance estimado*':'Impresiones',''],[num(clicks),'Clics enlace',''],[num(forms),'Formularios',''],[num(messages),'Click to WhatsApp','action']
  ].map(v=>'<div class="c3-funnel-step '+v[2]+'"><span><b>'+v[0]+'</b><small>'+v[1]+'</small></span></div>').join('')+'</div><div class="c3-funnel-rate">'+[
-  [isReach?'Clics / alcance estimado*':'CTR de enlace',ratio(clicks,base)],['Formularios / clics*',ratio(forms,clicks)],['Conversaciones / clics*',ratio(messages,clicks)]
+  [isReach?'Clics / alcance estimado*':'CTR de enlace',ratio(clicks,base)],['Formularios / clics*',ratio(forms,clicks)],['Conversaciones WhatsApp / clics*',ratio(messages,clicks)]
  ].map(v=>'<div><span>'+v[0]+'</span><b>'+v[1]+'</b></div>').join('')+'</div>';
- $('c3FunnelPanel').querySelector('.c3-funnel-foot').textContent=isReach?'*Sainsbury es estimación, no usuarios únicos observados. Requiere universo configurado. Clics/alcance estimado no es CTR.':'El KPI Leads consolida formularios + conversaciones como eventos, no personas únicas.';
+ $('c3FunnelPanel').querySelector('.c3-funnel-foot').textContent=isReach?'*Sainsbury es estimación, no usuarios únicos observados. Requiere universo configurado. Clics/alcance estimado no es CTR.':'El KPI Leads suma formularios y conversaciones de Click to WhatsApp; son eventos, no personas únicas ni clics al enlace.';
 }
 function models(rows){
  const present=[...new Set(rows.map(r=>r.model))];
@@ -540,15 +540,75 @@ function extraCharts(rows){
     if(!total)composition.innerHTML=empty;
     else {
       const portion=100*forms/total;
-      composition.innerHTML=`<div class="c3-analytics-donut" role="img" aria-label="${portion.toFixed(1)} por ciento formularios y ${(100-portion).toFixed(1)} por ciento conversaciones" style="background:conic-gradient(#78bad8 0 ${portion.toFixed(3)}%,#ec6172 ${portion.toFixed(3)}% 100%)"><div class="c3-analytics-donut-inner"><strong>${num(total)}</strong><span>EVENTOS</span></div></div><div class="c3-analytics-breakdown">
+      composition.innerHTML=`<div class="c3-analytics-donut" role="img" aria-label="${portion.toFixed(1)} por ciento formularios y ${(100-portion).toFixed(1)} por ciento conversaciones de Click to WhatsApp" style="background:conic-gradient(#78bad8 0 ${portion.toFixed(3)}%,#ec6172 ${portion.toFixed(3)}% 100%)"><div class="c3-analytics-donut-inner"><strong>${num(total)}</strong><span>EVENTOS</span></div></div><div class="c3-analytics-breakdown">
         <div class="c3-analytics-breakdown-item"><i></i><span>Formularios<br><small>${portion.toLocaleString('es-CO',{maximumFractionDigits:1})}% del total</small></span><strong>${num(forms)}</strong></div>
-        <div class="c3-analytics-breakdown-item"><i></i><span>Conversaciones<br><small>${(100-portion).toLocaleString('es-CO',{maximumFractionDigits:1})}% del total</small></span><strong>${num(messages)}</strong></div>
+        <div class="c3-analytics-breakdown-item"><i></i><span>Click to WhatsApp<br><small>${(100-portion).toLocaleString('es-CO',{maximumFractionDigits:1})}% del total</small></span><strong>${num(messages)}</strong></div>
       </div>`;
     }
   }
   const coverage=$('c3CoverageTag');
   if(coverage)coverage.textContent=state.dateMax?'Fuente Meta · datos hasta '+state.dateMax:'Sin fuente actual';
 }
+
+function decisionTables(rows){
+ const anchor=document.querySelector('section.c3-performance-table');
+ if(!anchor)return;
+ let section=$('c3DecisionTables');
+ if(!section){
+  section=document.createElement('section');section.id='c3DecisionTables';section.className='c3-advanced-analytics';
+  section.innerHTML='<div class="c3-analytics-header"><div><span class="c3-analytics-eyebrow">CONTROL / PLANEACIÓN Y OPTIMIZACIÓN</span><h2>Presupuesto, portafolio y concesionarios</h2><p>Indicadores del período seleccionado · Meta Ads y plan 2026.</p></div></div>'+
+  '<div class="c3-analytics-grid"><article class="c3-analytics-card c3-analytics-wide"><div class="c3-analytics-title"><div><span>01 / PRESUPUESTO GENERAL</span><h3>Cumplimiento por modelo</h3></div></div><div id="c3ModelBudgetTable" class="c3-matrix-scroll" tabindex="0"></div><p class="c3-analytics-foot">Participación sobre los modelos seleccionados. Leads = formularios + conversaciones de Click to WhatsApp (eventos no únicos). Las metas no homologadas se muestran como —.</p></article>'+
+  '<article class="c3-analytics-card c3-analytics-wide"><div class="c3-analytics-title"><div><span>02 / HISTÓRICO DE INVERSIÓN</span><h3>Inversión mensual · planeado vs. ejecutado</h3></div></div><div id="c3SpendHistory"></div><p class="c3-analytics-foot">Variación de consumo frente al mes anterior del calendario cuando ambos tienen datos. Los períodos parciales no son comparables con un mes completo. El plan anterior a noviembre puede incluir otros medios.</p></article>'+
+  '<article class="c3-analytics-card c3-analytics-wide"><div class="c3-analytics-title"><div><span>03 / OPORTUNIDADES DE OPTIMIZACIÓN</span><h3>Performance de concesionarios</h3></div></div><div id="c3DealerOpportunities"></div><p class="c3-analytics-foot">Comparación ponderada entre vitrinas identificadas; excluye AON, País WSP y grupos geográficos generales. Las sugerencias son hipótesis de optimización: validar calidad, contactabilidad y citas con CRM antes de mover presupuesto.</p></article></div>';
+  anchor.before(section);
+ }
+ const periods=planPeriods(), sum=(data,key)=>data.reduce((a,x)=>a+(x[key]||0),0);
+ const planForModel=(m,model)=>{
+  if(m==='2026-11'){
+   const p=novemberPlanGroups();if(!p)return {budget:null,target:null};
+   const chosen=p.filter(x=>!model||norm(x.model)===norm(model));
+   if(!chosen.length)return {budget:null,target:null};
+   return {budget:sum(chosen,'budget')*planFraction(m),target:sum(chosen,'target')*planFraction(m)};
+  }
+  if(hasCommercialFilter())return {budget:null,target:null};
+  const p=planRows(m,model,!!model||m==='2026-11');
+  const budgets=planRows(m,model,true);
+  return {budget:budgets.length?budgets.reduce((a,x)=>a+(x[2]||0),0)*planFraction(m):null,target:p.length&&!p.some(x=>x[3]==null)?p.reduce((a,x)=>a+x[3],0)*planFraction(m):null};
+ };
+ const totalPlan=entries=>({budget:entries.length&&entries.every(x=>x.budget!=null)?sum(entries,'budget'):null,target:entries.length&&entries.every(x=>x.target!=null)?sum(entries,'target'):null});
+ const metrics=data=>({spend:data.length?add(data,0):null,forms:data.length?add(data,1):null,wsp:data.length?add(data,2):null,leads:data.length?add(data,1)+add(data,2):null});
+ const ratio=(a,b)=>a!=null&&b>0?a/b*100:null;
+ const cpl=x=>x.leads>0?x.spend/x.leads:null;
+ const table=(heads,body,foot='')=>'<div class="c3-decision-scroll"><table class="c3-decision-table"><thead><tr>'+heads.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody>'+ (foot?'<tfoot>'+foot+'</tfoot>':'')+'</table></div>';
+ const row=(name,values)=>'<tr><th scope="row">'+esc(name)+'</th>'+values.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>';
+ const blank='<div class="c3-analytics-empty">Sin datos para los filtros seleccionados.</div>';
+ const order=['C3 MAX','AIRCROSS MAX','C3','Basalt','Aircross','BERLINGO'];
+ const records=order.map(model=>{
+  const data=rows.filter(r=>norm(r.model)===norm(model)),p=totalPlan(periods.map(m=>planForModel(m,model)));
+  return {model,...p,...metrics(data)};
+ }).filter(x=>x.spend!=null||x.budget!=null);
+ const total={...totalPlan(records),...metrics(rows)};
+ const modelCells=x=>[money(x.budget),formatPercent(ratio(x.budget,total.budget)),num(x.target),num(x.forms),num(x.wsp),num(x.leads),formatPercent(ratio(x.leads,x.target)),formatPercent(ratio(x.leads,total.leads)),money(x.spend),money(cpl(x))];
+ $('c3ModelBudgetTable').innerHTML=records.length?table(['Modelo','Presupuesto','% presupuesto','Leads proyectados','Formularios','Click to WhatsApp*','Leads totales','Cumplimiento','Participación leads','Consumo','CPL'],records.map(x=>row(x.model,modelCells(x))).join(''),row('TOTAL',modelCells(total))):blank;
+ const monthly=periods.map(m=>({month:m,...planForModel(m,''),...metrics(rows.filter(x=>x.month===m))}));
+ const max=Math.max(1,...monthly.flatMap(x=>[x.budget||0,x.spend||0]));
+ const bars=monthly.map(x=>'<div class="c3-history-row"><strong>'+esc(labels[months.indexOf(x.month)]+' '+x.month.slice(0,4))+'</strong><div class="c3-history-tracks"><div><i style="width:'+100*(x.budget||0)/max+'%;background:#a9d4eb"></i></div><div><i style="width:'+100*(x.spend||0)/max+'%;background:#398497"></i></div></div><span>'+money(x.spend)+'</span></div>').join('');
+ const historyRows=monthly.map((x,i)=>{
+  const prev=monthly[i-1];const adjacent=prev&&Number(x.month.replace('-',''))-Number(prev.month.replace('-',''))===1;
+  const delta=adjacent&&x.spend!=null&&prev.spend>0?100*(x.spend/prev.spend-1):null;
+  return row(labels[months.indexOf(x.month)]+' '+x.month.slice(0,4),[money(x.budget),money(x.spend),formatPercent(ratio(x.spend,x.budget)),formatPercent(delta),num(x.leads),money(cpl(x))]);
+ }).join('');
+ $('c3SpendHistory').innerHTML=monthly.length?'<div class="c3-analytics-legend"><b style="background:#a9d4eb"></b> Planeado <b style="background:#398497"></b> Ejecutado Meta</div><div class="c3-history-bars">'+bars+'</div>'+table(['Mes','Presupuesto','Consumo','% consumo','Variación mensual','Leads','CPL'],historyRows):blank;
+ const dealerNames=new Set(['CALLE 13 BOGOTÁ','CALLE 26 BOGOTÁ','CALLE 72 BOGOTÁ','CENTRO MAYOR','CENTROMAYOR','AUTOEUROPA','PALOQUEMAO','PALOQUEMAO WSP','BULEVAR WSP','AYURA WSP','AUTOZEN WSP','AUTAMAS WSP','AUTOPACÍFICO WSP','COMAGRO 30','FERSAUTOS','DG ANDINA','DG ANDINO']);
+ const byDealer=new Map();
+ for(const r of rows){let name=String(r.territory||'').trim();if(!dealerNames.has(norm(name)))continue;if(/^DG\s*ANDIN[OA]$/i.test(name))name='DG Andina';if(norm(name)==='CENTROMAYOR')name='Centro Mayor';const key=norm(name);if(!byDealer.has(key))byDealer.set(key,{name,rows:[]});byDealer.get(key).rows.push(r);}
+ const dealers=[...byDealer.values()].map(d=>({...d,...metrics(d.rows)})).filter(d=>d.spend>0);
+ const bench=sum(dealers,'leads')>0?sum(dealers,'spend')/sum(dealers,'leads'):null;
+ const dealerRows=dealers.map(d=>{const cost=cpl(d),delta=bench>0&&cost!=null?100*(cost/bench-1):null;return {...d,cost,delta};}).sort((a,b)=>(b.delta??Infinity)-(a.delta??Infinity));
+ const advice=d=>d.leads===0?'Revisar medición, entrega y destino WhatsApp':d.leads<30?'Validar volumen antes de tomar decisiones':d.delta>15?'Priorizar test creativo, público y contacto del lead':d.delta< -15?'Evaluar escalamiento gradual con validación CRM':'Mantener y probar mejoras de conversión';
+ $('c3DealerOpportunities').innerHTML=dealers.length?'<div class="c3-reference-average">CPL ponderado de concesionarios <b>'+money(bench)+'</b></div>'+table(['Concesionario','Consumo','Leads','Click to WhatsApp*','CPL','Desviación vs. sedes','Acción sugerida'],dealerRows.map(d=>row(d.name,[money(d.spend),num(d.leads),num(d.wsp),money(d.cost),formatPercent(d.delta),advice(d)])).join('')):blank;
+}
+
 function render(){
  if(!state.ready)return;
  const rows=filter(state.rows);
@@ -556,7 +616,7 @@ function render(){
  comparison(window.CITROEN_FILTER_ENGINE?.filter(rows,'resumen','n:c3ComparePanel')||rows);
  funnel(window.CITROEN_FILTER_ENGINE?.filter(rows,'resumen','n:c3FunnelPanel')||rows);
  models(window.CITROEN_FILTER_ENGINE?.filter(rows,'resumen','n:c3ModelsPanel')||rows);
- campaigns();insights(window.CITROEN_FILTER_ENGINE?.filter(rows,'resumen','n:c3InsightsPanel')||rows);extraCharts(rows);window.CITROEN_PERFORMANCE_CHARTS?.render(rows,{dateMax:state.dateMax});performanceTable(rows);document.dispatchEvent(new Event('citroen:summary-rendered'));
+ campaigns();insights(window.CITROEN_FILTER_ENGINE?.filter(rows,'resumen','n:c3InsightsPanel')||rows);extraCharts(rows);window.CITROEN_PERFORMANCE_CHARTS?.render(rows,{dateMax:state.dateMax});performanceTable(rows);decisionTables(rows);document.dispatchEvent(new Event('citroen:summary-rendered'));
 }
 function installActual(plan,daily,detail){
  const actual=actualData(daily,detail);
