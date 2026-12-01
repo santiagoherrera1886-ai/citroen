@@ -35,13 +35,14 @@ w.CITROEN_CAMPAIGN_FEED={load:async()=>({daily,detail})};
 w.fetch=async()=>({ok:true,json:async()=>archive});
 const engine=w.CITROEN_FILTER_ENGINE;
 engine.setReference('2026-11-30');
-engine.setDefinitions([{id:'period',type:'relative',field:'date',scope:'report',preset:'thismonth'},{id:'location',type:'select',field:'territory',scope:'report'},{id:'models',type:'multi',field:'model',scope:'report'}]);
+engine.setDefinitions([{id:'period',type:'relative',field:'date',scope:'report',preset:'all'},{id:'location',type:'select',field:'territory',scope:'report'},{id:'models',type:'multi',field:'model',scope:'report'}]);
 w.HTMLElement.prototype.scrollIntoView=()=>{};
 w.eval(fs.readFileSync('concept3.js','utf8'));
 w.eval(fs.readFileSync('free-layout.js','utf8'));
 w.document.dispatchEvent(new w.Event('DOMContentLoaded'));
 (async()=>{
  for(let i=0;i<60&&!$('c3Models').children.length;i++)await new Promise(resolve=>setTimeout(resolve,0));
+ engine.setValue('period',{preset:'thismonth'});
  assert.equal($('novForecast').dataset.loaded,'true','Monthly tracking plan must load without assuming a weekly allocation');
  assert.ok($('novWeeks').textContent.includes('metas mensuales'));
  assert.deepEqual([...$('c3Models').querySelectorAll('[data-model-card]')].map(e=>e.dataset.modelCard).sort(),expectedModels,'All six models are visible in November');

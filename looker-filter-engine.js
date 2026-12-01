@@ -34,7 +34,7 @@ function normalize(d){
  enabled:d.enabled!==false,exclude:d.exclude===true,logic:d.logic==='OR'?'OR':'AND'};
 }
 function condition(row,d,setting={},ref=today()){
- const raw=value(row,d.field),text=String(raw??''),q=String(setting.value??d.value),lower=text.toLocaleLowerCase('es-CO'),term=q.toLocaleLowerCase('es-CO');
+ const raw=value(row,d.field),text=String(raw??''),q=String(setting.value??d.value);
  let match=true;
  if(d.type==='date'||d.type==='relative'){
   const period=d.type==='relative'?range(setting.preset??d.preset,ref):{start:setting.start??d.start,end:setting.end??d.end};
@@ -45,8 +45,9 @@ function condition(row,d,setting={},ref=today()){
  }else if(d.type==='multi'||d.type==='list'){const selected=setting.values??d.values;match=!selected.length||selected.includes(text);}
  else if(d.type==='checkbox')match=q!=='true'||(typeof raw==='number'?raw>0:raw!=null&&text!=='');
  else if(d.type==='radio'||d.type==='select')match=!q||text===q;
- else if(d.type==='search')match=!term||lower.includes(term);
+ else if(d.type==='search')match=!q||text.toLocaleLowerCase('es-CO').includes(q.toLocaleLowerCase('es-CO'));
  else {
+  const lower=text.toLocaleLowerCase('es-CO'),term=q.toLocaleLowerCase('es-CO');
   switch(d.operator){
    case 'equals':match=lower===term;break;case 'starts':match=lower.startsWith(term);break;case 'ends':match=lower.endsWith(term);break;
    case 'notcontains':match=!lower.includes(term);break;case 'gt':match=Number(raw)>Number(q);break;case 'gte':match=Number(raw)>=Number(q);break;case 'lt':match=Number(raw)<Number(q);break;case 'lte':match=Number(raw)<=Number(q);break;
@@ -62,8 +63,12 @@ function condition(row,d,setting={},ref=today()){
 const normalizeAll=a=>Array.isArray(a)?a.slice(0,40).map(normalize).filter(Boolean):[];
 function apply(rows,defs,settings={},page='resumen',card='',ref=today()){
  if(!Array.isArray(rows))return [];
- const filters=normalizeAll(defs).filter(d=>d.enabled&&(d.scope==='report'||(d.pageId===page&&(d.scope==='page'||(d.scope==='chart'&&d.cardId===card)))));
- return filters.length?rows.filter(row=>{let yes=null;for(const d of filters){const m=condition(row,d,settings[d.id]||{},ref);yes=yes===null?m:d.logic==='OR'?yes||m:yes&&m;}return yes;}):rows;
+ const filters=normalizeAll(defs).filter(d=>d.enabled&&(d.scope==='report'||(d.pageId===page&&(d.scope==='page'||(d.scope==='chart'&&d.cardId===card))))).map(d=>{
+  const setting=settings[d.id]||{};
+  // Resolve the calendar once per filter, not once for every campaign/day.
+  return d.type==='relative'?{definition:{...d,type:'date'},setting:{...setting,...range(setting.preset??d.preset,ref)}}:{definition:d,setting};
+ });
+ return filters.length?rows.filter(row=>{let yes=null;for(const {definition:d,setting} of filters){const m=condition(row,d,setting,ref);yes=yes===null?m:d.logic==='OR'?yes||m:yes&&m;}return yes;}):rows;
 }
 let definitions=[],settings={},dataset=[],reference=null;
 const event=()=>document.dispatchEvent(new Event('citroen:advanced-filter-changed'));

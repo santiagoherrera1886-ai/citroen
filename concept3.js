@@ -441,10 +441,11 @@ function insights(rows){
  if(!rows.length){$('c3Insights').innerHTML='<p>Sin información para los filtros seleccionados.</p>';return;}
  const bag=new Map();for(const r of rows){const x=bag.get(r.model)||0;bag.set(r.model,x+(r.v[1]||0)+(r.v[2]||0));}
  const lead=[...bag].sort((a,b)=>b[1]-a[1])[0];
+ const periods=planPeriods(),novemberTarget=periods.length===1&&periods[0]==='2026-11'?planValue('2026-11','leads'):null;
  const sections=[
  ['Modelo con más leads consolidados',`${lead[0]} registra ${num(lead[1])} eventos entre formularios y conversaciones.`],
  ['Composición de leads',`${num(add(rows,1))} formularios + ${num(add(rows,2))} conversaciones = ${num(add(rows,1)+add(rows,2))} eventos. No son personas únicas.`],
- ['Análisis de cumplimiento',state.territory?'Sin meta regional homologada; las sedes y los grupos comerciales siguen el cruce de campaña y conjunto verificado.':'Meta Ads es parte del plan multicanal. La brecha no indica presupuesto pendiente.']
+ ['Análisis de cumplimiento',novemberTarget>0?formatPercent((add(rows,1)+add(rows,2))/novemberTarget*100)+' de la meta de '+num(novemberTarget)+' eventos de Seguimiento 2.0 para esta selección.':state.territory?'Sin meta regional homologada para el período; las sedes siguen el cruce de campaña y conjunto verificado.':'Meta Ads es parte del plan multicanal. La brecha no indica presupuesto pendiente.']
  ];
  $('c3Insights').innerHTML=sections.map((x,i)=>`<div class="c3-insight"><span class="n">${i+1}</span><div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div></div>`).join('');
 }
