@@ -8,12 +8,12 @@ const short=x=>x==null?'—':Math.abs(x)>=1e6?(x/1e6).toLocaleString('es-CO',{ma
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const months=['2026-01','2026-02','2026-03','2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11'],labels=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov'];
 const cars=[
- {model:'C3',name:'Citroën C3',desc:'Urbano, ágil, icónico.',url:'https://www.citroen.com.co/modelos/nueva-c3.html',src:'./assets/models/c3.webp',backup:'https://http2.mlstatic.com/D_Q_NP_2X_886228-MCO106912865482_022026-P.webp'},
- {model:'C3 MAX',name:'Citroën C3 MAX',desc:'Versión MAX · resultados independientes.',src:'./assets/models/c3.webp',familyPhoto:true},
- {model:'Basalt',name:'Citroën Basalt',desc:'Diseño que destaca.',url:'https://www.citroen.com.co/modelos/basalt.html',src:'./assets/models/basalt.webp',backup:'https://citroenderco.vteximg.com.br/arquivos/ids/157771/live-pack-gris-grafito-main.jpg?v=638845873268330000'},
- {model:'Aircross',name:'Citroën Aircross',desc:'Versatilidad en familia.',url:'https://www.citroen.com.co/modelos/nueva-aircross-suv.html',src:'./assets/models/aircross.webp',backup:'https://citroenderco.vteximg.com.br/arquivos/ids/157467-1000-500/Shine-Rojo-ruby-main.jpg?v=638635747121730000'},
- {model:'AIRCROSS MAX',name:'Citroën Aircross MAX',desc:'Versión MAX · resultados independientes.',src:'./assets/models/aircross.webp',familyPhoto:true},
- {model:'BERLINGO',name:'Citroën Berlingo',desc:'Espacio para tu negocio.',url:'https://www.citroen.com.co/modelos/nueva-berlingo-van.html',src:'./assets/models/berlingo.webp',backup:'https://citroenalcala.com/wp-content/uploads/2025/12/berlingo-van.png'}
+ {model:'C3',name:'CITROËN C3 SUV',desc:'Urbano, ágil, icónico.',url:'https://www.citroen.com.co/modelos/nueva-c3.html',src:'./assets/models/c3.webp',backup:'https://http2.mlstatic.com/D_Q_NP_2X_886228-MCO106912865482_022026-P.webp'},
+ {model:'C3 MAX',name:'CITROËN C3 MAX',desc:'Versión híbrida MAX · resultados independientes.',url:'https://www.citroen.com.co/modelos/nueva-c3-max.html',src:'./assets/models/c3.webp',familyPhoto:true},
+ {model:'Basalt',name:'CITROËN BASALT SUV',desc:'Diseño que destaca.',url:'https://www.citroen.com.co/modelos/basalt.html',src:'./assets/models/basalt.webp',backup:'https://citroenderco.vteximg.com.br/arquivos/ids/157771/live-pack-gris-grafito-main.jpg?v=638845873268330000'},
+ {model:'Aircross',name:'CITROËN AIRCROSS SUV',desc:'Versatilidad en familia.',url:'https://www.citroen.com.co/modelos/nueva-aircross-suv.html',src:'./assets/models/aircross.webp',backup:'https://citroenderco.vteximg.com.br/arquivos/ids/157467-1000-500/Shine-Rojo-ruby-main.jpg?v=638635747121730000'},
+ {model:'AIRCROSS MAX',name:'CITROËN AIRCROSS MAX',desc:'Versión híbrida MAX · resultados independientes.',url:'https://www.citroen.com.co/modelos/nueva-aircross-max.html',src:'./assets/models/aircross.webp',familyPhoto:true},
+ {model:'BERLINGO',name:'CITROËN BERLINGO VAN',desc:'Espacio para tu negocio.',url:'https://www.citroen.com.co/modelos/nueva-berlingo-van.html',src:'./assets/models/berlingo.webp',backup:'https://citroenalcala.com/wp-content/uploads/2025/12/berlingo-van.png'}
 ];
 const state={plan:null,rows:[],campaigns:[],campaignDays:[],campaignArchive:null,performanceLimit:25,month:'',model:'',territory:'',dateStart:'',dateEnd:'',dateMin:'2026-01-01',dateMax:'',metric:'investment',ready:false};
 const add=(rows,i)=>rows.reduce((a,r)=>a+(r.v[i]||0),0);
@@ -348,26 +348,26 @@ function comparison(rows){
  if(!periods.length){$('c3CompareChart').innerHTML='<div class="c3-chart-empty">No hay meses del plan en el rango seleccionado. Ajusta las fechas.</div>';return;}
  if(series.length===1&&chartMode==='bar'){
   const s=series[0],ceiling=Math.max(1,s.planned||0,s.actual||0),currency=['investment','cpl','cpm','cost_message'].includes(state.metric),format=currency?money:num;
-  $('c3CompareChart').innerHTML='<div class="c3-single-comparison"><div class="c3-single-period"><strong>'+esc(s.label)+' 2026</strong><span>Datos hasta '+esc(state.dateMax)+'</span></div>'+[['Planeado',s.planned,'#a9d4eb'],['Ejecutado · Meta',s.actual,'#e96478']].map(([name,v,color])=>'<div class="c3-single-row"><div><span>'+name+'</span><b>'+format(v)+'</b></div><div class="c3-single-track"><i style="width:'+(v==null?0:100*v/ceiling)+'%;background:'+color+'"></i></div></div>').join('')+'</div>';
+  $('c3CompareChart').innerHTML='<div class="c3-single-comparison"><div class="c3-single-period"><strong>'+esc(s.label)+' 2026</strong><span>Datos hasta '+esc(state.dateMax)+'</span></div>'+[['Planeado',s.planned,'#c6c3bf'],['Ejecutado · Meta',s.actual,'#ee2029']].map(([name,v,color])=>'<div class="c3-single-row"><div><span>'+name+'</span><b>'+format(v)+'</b></div><div class="c3-single-track"><i style="width:'+(v==null?0:100*v/ceiling)+'%;background:'+color+'"></i></div></div>').join('')+'</div>';
   $('c3CompareNote').textContent='Plan del período frente a ejecución Meta. Leads = formularios + conversaciones; el corte del día más reciente puede estar en curso.';
   return;
  }
  const max=Math.max(1,...series.flatMap(s=>[s.planned||0,s.actual||0]));
  const w=840,h=219,l=51,r=16,t=22,b=32,pw=w-l-r,ph=h-t-b,step=pw/series.length,bw=Math.min(20,step*.28);
  const y=v=>t+ph-(Math.max(0,v||0)/max)*ph;
- const ticks=[0,.25,.5,.75,1].map(z=>`<line x1="${l}" x2="${w-r}" y1="${t+ph*(1-z)}" y2="${t+ph*(1-z)}" stroke="#e7eff4"/><text x="${l-7}" y="${t+ph*(1-z)+4}" text-anchor="end" font-size="10" fill="#809aac">${short(max*z)}</text>`).join('');
+ const ticks=[0,.25,.5,.75,1].map(z=>`<line x1="${l}" x2="${w-r}" y1="${t+ph*(1-z)}" y2="${t+ph*(1-z)}" stroke="#e8e5e1"/><text x="${l-7}" y="${t+ph*(1-z)+4}" text-anchor="end" font-size="10" fill="#676360">${short(max*z)}</text>`).join('');
  const bar=series.map((s,i)=>{
    const x=l+step*(i+.5);
    let ret='';
-   if(s.planned!=null)ret+=`<rect x="${x-bw-3}" y="${y(s.planned)}" height="${Math.max(0,t+ph-y(s.planned))}" width="${bw}" rx="2" fill="#a9d4eb"><title>${s.label} planeado: ${state.metric==='leads'?num(s.planned):money(s.planned)}</title></rect>`;
-   if(s.actual!=null)ret+=`<rect x="${x+3}" y="${y(s.actual)}" height="${Math.max(0,t+ph-y(s.actual))}" width="${bw}" rx="3" fill="#e96478"><title>${s.label} Meta: ${['investment','cpl','cpm','cost_message'].includes(state.metric)?money(s.actual):state.metric==='ctr'?fmtMetric(s.actual,'ctr'):num(s.actual)}</title></rect>`;
-   return ret+`<text x="${x}" y="${h-7}" text-anchor="middle" font-size="11" font-weight="700" fill="#7896aa">${s.label.toUpperCase()}${s.month==='2026-11'?'*':''}</text>`;
+   if(s.planned!=null)ret+=`<rect x="${x-bw-3}" y="${y(s.planned)}" height="${Math.max(0,t+ph-y(s.planned))}" width="${bw}" rx="2" fill="#c6c3bf"><title>${s.label} planeado: ${state.metric==='leads'?num(s.planned):money(s.planned)}</title></rect>`;
+   if(s.actual!=null)ret+=`<rect x="${x+3}" y="${y(s.actual)}" height="${Math.max(0,t+ph-y(s.actual))}" width="${bw}" rx="3" fill="#ee2029"><title>${s.label} Meta: ${['investment','cpl','cpm','cost_message'].includes(state.metric)?money(s.actual):state.metric==='ctr'?fmtMetric(s.actual,'ctr'):num(s.actual)}</title></rect>`;
+   return ret+`<text x="${x}" y="${h-7}" text-anchor="middle" font-size="11" font-weight="700" fill="#676360">${s.label.toUpperCase()}${s.month==='2026-11'?'*':''}</text>`;
  }).join('');
  let visual=bar;
  if(chartMode==="line"||chartMode==="area"){
   const points=(key)=>series.map((a,i)=>a[key]==null?null:[l+step*(i+.5),y(a[key])]).filter(Boolean);
-  visual=series.map((x,i)=>'<text x="'+(l+step*(i+.5))+'" y="'+(h-7)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#7896aa">'+x.label.toUpperCase()+(x.month==='2026-11'?'*':'')+'</text>').join('');
-  for(const [k,col] of [["planned","#a9d4eb"],["actual","#f46b74"]]){
+  visual=series.map((x,i)=>'<text x="'+(l+step*(i+.5))+'" y="'+(h-7)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#676360">'+x.label.toUpperCase()+(x.month==='2026-11'?'*':'')+'</text>').join('');
+  for(const [k,col] of [["planned","#c6c3bf"],["actual","#ee2029"]]){
    const pts=points(k);if(pts.length<2)continue;
    const coords=pts.map(p=>p.join(",")).join(" ");
    if(chartMode==="area")visual+='<polygon points="'+pts[0][0]+','+(t+ph)+' '+coords+' '+pts[pts.length-1][0]+','+(t+ph)+'" fill="'+col+'" opacity=".15"/>';
@@ -378,8 +378,8 @@ function comparison(rows){
  if(showLabels){
   visual+=series.map((v,i)=>{
    const x=l+step*(i+.5),items=[];
-   if(v.planned!=null)items.push('<text x="'+(x-(chartMode==="bar"?bw+3:0))+'" y="'+Math.max(12,y(v.planned)-8)+'" font-size="9" text-anchor="middle" fill="#a9d4eb">'+short(v.planned)+'</text>');
-   if(v.actual!=null)items.push('<text x="'+(x+(chartMode==="bar"?bw+3:0))+'" y="'+Math.max(12,y(v.actual)-8)+'" font-size="9" text-anchor="middle" fill="#f46b74">'+short(v.actual)+'</text>');
+   if(v.planned!=null)items.push('<text x="'+(x-(chartMode==="bar"?bw+3:0))+'" y="'+Math.max(12,y(v.planned)-8)+'" font-size="9" text-anchor="middle" fill="#c6c3bf">'+short(v.planned)+'</text>');
+   if(v.actual!=null)items.push('<text x="'+(x+(chartMode==="bar"?bw+3:0))+'" y="'+Math.max(12,y(v.actual)-8)+'" font-size="9" text-anchor="middle" fill="#ee2029">'+short(v.actual)+'</text>');
    return items.join("");
   }).join("");
  }
@@ -387,7 +387,7 @@ function comparison(rows){
  if(chartMode==="bar"&&state.metric==='investment'&&!state.territory){
    const pts=series.map((s,i)=>s.planned>0&&s.actual!=null?{x:l+step*(i+.5),coverage:s.actual/s.planned}:null).filter(Boolean);
    const topRatio=Math.max(1.1,...pts.map(p=>p.coverage));
-   if(pts.length>1)path=`<polyline fill="none" stroke="#173b58" stroke-width="2" points="${pts.map(p=>p.x+','+(t+ph*(1-p.coverage/topRatio))).join(' ')}"/>`+pts.map(p=>`<circle cx="${p.x}" cy="${t+ph*(1-p.coverage/topRatio)}" r="3.8" stroke="#fff" stroke-width="1" fill="#163d59"><title>Meta/plan: ${(p.coverage*100).toFixed(1)}% del presupuesto, no cumplimiento total</title></circle>`).join('');
+   if(pts.length>1)path=`<polyline fill="none" stroke="#242424" stroke-width="2" points="${pts.map(p=>p.x+','+(t+ph*(1-p.coverage/topRatio))).join(' ')}"/>`+pts.map(p=>`<circle cx="${p.x}" cy="${t+ph*(1-p.coverage/topRatio)}" r="3.8" stroke="#fff" stroke-width="1" fill="#242424"><title>Meta/plan: ${(p.coverage*100).toFixed(1)}% del presupuesto, no cumplimiento total</title></circle>`).join('');
  }
  $('c3CompareChart').innerHTML=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Planeado contra ejecutado, alcance de Meta Ads"><defs><pattern id="c3hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fae0e3"/><rect width="3" height="7" fill="#ef7780"/></pattern></defs>${ticks}${visual}${path}</svg>`;
  const notes={
@@ -431,7 +431,7 @@ function models(rows){
  $('c3Models').innerHTML=visible.length?visible.map(m=>{
  const selected=rows.filter(r=>norm(r.model)===norm(m.model)),leadEvents=add(selected,1)+add(selected,2),spend=add(selected,0),modelMetric=configured('modelsMetric','metric','leads_total'),metricValue=metricTotal(selected,modelMetric,null);
  const photo=m.src?`<img loading="lazy" src="${esc(m.src)}" data-backup="${esc(m.backup||'')}" alt="${esc(m.familyPhoto?'Imagen de referencia de la familia '+m.model.replace(' MAX',''):m.name)}">`:'';
- return `<article class="c3-model-card" data-model-card="${esc(m.model)}"><div class="c3-model-top"><div><h4>${esc(m.name)}</h4><p>${esc(m.desc)}</p></div><button class="c3-model-visit" type="button" data-model="${esc(m.model)}" aria-label="Filtrar ${esc(m.name)}">›</button></div><div class="c3-model-photo"><span>${esc(m.model)}</span>${photo}</div><div class="c3-model-data"><div><b>${fmtMetric(metricValue,modelMetric)}</b><span>${esc(metricNames[modelMetric]||'Leads')}</span><small>${modelMetric==='reach'?'Sainsbury · estimado':'Meta 2026'}</small></div><div><b>${leadEvents>0?money(spend/leadEvents):'—'}</b><span>CPL general</span><small>Eventos no únicos*</small></div></div></article>`;
+ return `<article class="c3-model-card" data-model-card="${esc(m.model)}"><div class="c3-model-top"><div><h4>${esc(m.name)}</h4><p>${esc(m.desc)}</p></div><button class="c3-model-visit" type="button" data-model="${esc(m.model)}" aria-label="Filtrar ${esc(m.name)}">›</button></div><div class="c3-model-photo"><span>${esc(m.model)}</span>${photo}</div>${m.familyPhoto?'<small class="c3-brand-model-reference">Imagen de referencia de la familia</small>':''}${m.url?`<a class="c3-brand-model-link" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">Conoce el modelo ↗</a>`:''}<div class="c3-model-data"><div><b>${fmtMetric(metricValue,modelMetric)}</b><span>${esc(metricNames[modelMetric]||'Leads')}</span><small>${modelMetric==='reach'?'Sainsbury · estimado':'Meta 2026'}</small></div><div><b>${leadEvents>0?money(spend/leadEvents):'—'}</b><span>CPL general</span><small>Eventos no únicos*</small></div></div></article>`;
  }).join(''):'<div class="c3-chart-empty">No hay modelos con datos para estos filtros.</div>';
  for(const btn of $('c3Models').querySelectorAll('[data-model]'))btn.onclick=()=>{
   const engine=window.CITROEN_FILTER_ENGINE,definition=engine?.getDefinitions().find(d=>d.enabled&&d.field==='model'&&(d.scope==='report'||d.scope==='page'&&d.pageId==='resumen'));
@@ -501,11 +501,11 @@ function extraCharts(rows){
       const yCpl=v=>base-(v/cplMax)*plotHeight;
       const baseLines=[0,.25,.5,.75,1].map(frac=>{
         const yy=base-frac*plotHeight;
-        return `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#e8eff3" stroke-width="1"/><text x="${L-10}" y="${yy+4}" text-anchor="end" fill="#7895a7" font-size="10">${num(Math.round(frac*leadsMax))}</text>`;
+        return `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#e8e5e1" stroke-width="1"/><text x="${L-10}" y="${yy+4}" text-anchor="end" fill="#676360" font-size="10">${num(Math.round(frac*leadsMax))}</text>`;
       }).join('');
       const bars=monthsRows.map((r,i)=>{
         const x=L+(i+.5)*colW,y=yLeads(r.leads),h=base-y;
-        return `<g><rect x="${(x-barWidth/2).toFixed(1)}" y="${y.toFixed(1)}" width="${barWidth.toFixed(1)}" height="${Math.max(0,h).toFixed(1)}" rx="6" fill="#78bad8" opacity=".91"><title>${esc(r.name)}: ${num(r.leads)} eventos de lead</title></rect><text x="${x.toFixed(1)}" y="${H-20}" font-size="11" text-anchor="middle" fill="#5b788b">${esc(labels[months.indexOf(r.name)]||r.name)}</text></g>`;
+        return `<g><rect x="${(x-barWidth/2).toFixed(1)}" y="${y.toFixed(1)}" width="${barWidth.toFixed(1)}" height="${Math.max(0,h).toFixed(1)}" rx="6" fill="#77736f" opacity=".91"><title>${esc(r.name)}: ${num(r.leads)} eventos de lead</title></rect><text x="${x.toFixed(1)}" y="${H-20}" font-size="11" text-anchor="middle" fill="#676360">${esc(labels[months.indexOf(r.name)]||r.name)}</text></g>`;
       }).join('');
       const points=monthsRows.map((r,i)=>r.cpl===null?null:{x:L+(i+.5)*colW,y:yCpl(r.cpl),v:r.cpl,name:r.name});
       let paths='';
@@ -513,11 +513,11 @@ function extraCharts(rows){
         if(!points[j]){j++;continue;}
         let segment=[];
         while(j<points.length&&points[j])segment.push(points[j++]);
-        if(segment.length>1)paths+=`<polyline points="${segment.map(p=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" fill="none" stroke="#e96478" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+        if(segment.length>1)paths+=`<polyline points="${segment.map(p=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" fill="none" stroke="#ee2029" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
       }
-      const dots=points.filter(Boolean).map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.2" fill="#e96478" stroke="#fff" stroke-width="2"><title>${esc(p.name)}: CPL general ${money(p.v)}</title></circle>`).join('');
-      const right=[0,.5,1].map(frac=>`<text x="${W-R+10}" y="${base-frac*plotHeight+4}" fill="#d85c70" font-size="9">${money(frac*cplMax)}</text>`).join('');
-      monthly.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Comparativo mensual de eventos de lead y CPL general para ${monthsRows.length} meses"><text x="${L}" y="15" font-size="10" font-weight="700" fill="#7895a7">EVENTOS DE LEAD</text>${baseLines}${bars}${paths}${dots}${right}<line x1="${L}" y1="${base}" x2="${W-R}" y2="${base}" stroke="#d5e2e9"/></svg>`;
+      const dots=points.filter(Boolean).map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.2" fill="#ee2029" stroke="#fff" stroke-width="2"><title>${esc(p.name)}: CPL general ${money(p.v)}</title></circle>`).join('');
+      const right=[0,.5,1].map(frac=>`<text x="${W-R+10}" y="${base-frac*plotHeight+4}" fill="#b61920" font-size="9">${money(frac*cplMax)}</text>`).join('');
+      monthly.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Comparativo mensual de eventos de lead y CPL general para ${monthsRows.length} meses"><text x="${L}" y="15" font-size="10" font-weight="700" fill="#676360">EVENTOS DE LEAD</text>${baseLines}${bars}${paths}${dots}${right}<line x1="${L}" y1="${base}" x2="${W-R}" y2="${base}" stroke="#dedad6"/></svg>`;
     }
   }
   const drawList=(id,data,byCpl)=>{
@@ -540,7 +540,7 @@ function extraCharts(rows){
     if(!total)composition.innerHTML=empty;
     else {
       const portion=100*forms/total;
-      composition.innerHTML=`<div class="c3-analytics-donut" role="img" aria-label="${portion.toFixed(1)} por ciento formularios y ${(100-portion).toFixed(1)} por ciento conversaciones de Click to WhatsApp" style="background:conic-gradient(#78bad8 0 ${portion.toFixed(3)}%,#ec6172 ${portion.toFixed(3)}% 100%)"><div class="c3-analytics-donut-inner"><strong>${num(total)}</strong><span>EVENTOS</span></div></div><div class="c3-analytics-breakdown">
+      composition.innerHTML=`<div class="c3-analytics-donut" role="img" aria-label="${portion.toFixed(1)} por ciento formularios y ${(100-portion).toFixed(1)} por ciento conversaciones de Click to WhatsApp" style="background:conic-gradient(#77736f 0 ${portion.toFixed(3)}%,#ee2029 ${portion.toFixed(3)}% 100%)"><div class="c3-analytics-donut-inner"><strong>${num(total)}</strong><span>EVENTOS</span></div></div><div class="c3-analytics-breakdown">
         <div class="c3-analytics-breakdown-item"><i></i><span>Formularios<br><small>${portion.toLocaleString('es-CO',{maximumFractionDigits:1})}% del total</small></span><strong>${num(forms)}</strong></div>
         <div class="c3-analytics-breakdown-item"><i></i><span>Click to WhatsApp<br><small>${(100-portion).toLocaleString('es-CO',{maximumFractionDigits:1})}% del total</small></span><strong>${num(messages)}</strong></div>
       </div>`;
@@ -594,14 +594,14 @@ function decisionTables(rows){
  $('c3ModelBudgetTable').innerHTML=records.length?table(['Modelo','Presupuesto','% presupuesto','Leads proyectados','Formularios','Click to WhatsApp*','Leads totales','Cumplimiento','Participación leads','Consumo','CPL'],records.map(x=>row(x.model,modelCells(x))).join(''),row('TOTAL',modelCells(total))):blank;
  const monthly=periods.map(m=>({month:m,...planForModel(m,''),...metrics(rows.filter(x=>x.month===m))}));
  const max=Math.max(1,...monthly.flatMap(x=>[x.budget||0,x.spend||0]));
- const bars=monthly.map(x=>'<div class="c3-history-row"><strong>'+esc(labels[months.indexOf(x.month)]+' '+x.month.slice(0,4))+'</strong><div class="c3-history-tracks"><div><i style="width:'+100*(x.budget||0)/max+'%;background:#a9d4eb"></i></div><div><i style="width:'+100*(x.spend||0)/max+'%;background:#398497"></i></div></div><span>'+money(x.spend)+'</span></div>').join('');
+ const bars=monthly.map(x=>'<div class="c3-history-row"><strong>'+esc(labels[months.indexOf(x.month)]+' '+x.month.slice(0,4))+'</strong><div class="c3-history-tracks"><div><i style="width:'+100*(x.budget||0)/max+'%;background:#c6c3bf"></i></div><div><i style="width:'+100*(x.spend||0)/max+'%;background:#414141"></i></div></div><span>'+money(x.spend)+'</span></div>').join('');
  const historyRows=monthly.map((x,i)=>{
   const prev=monthly[i-1];const adjacent=prev&&Number(x.month.replace('-',''))-Number(prev.month.replace('-',''))===1;
   const fullMonth=m=>planFraction(m)===1&&m<=(state.dateMax||'').slice(0,7)&&monthLastDay(m)<=(state.dateMax||'')&& !hasDailyRange();
   const delta=adjacent&&fullMonth(x.month)&&fullMonth(prev.month)&&x.spend!=null&&prev.spend>0?100*(x.spend/prev.spend-1):null;
   return row(labels[months.indexOf(x.month)]+' '+x.month.slice(0,4),[money(x.budget),money(x.spend),formatPercent(ratio(x.spend,x.budget)),formatPercent(delta),num(x.leads),money(cpl(x))]);
  }).join('');
- $('c3SpendHistory').innerHTML=monthly.length?'<div class="c3-analytics-legend"><b style="background:#a9d4eb"></b> Planeado <b style="background:#398497"></b> Ejecutado Meta</div><div class="c3-history-bars">'+bars+'</div>'+table(['Mes','Presupuesto','Consumo','% consumo','Variación mensual','Leads','CPL'],historyRows):blank;
+ $('c3SpendHistory').innerHTML=monthly.length?'<div class="c3-analytics-legend"><b style="background:#c6c3bf"></b> Planeado <b style="background:#414141"></b> Ejecutado Meta</div><div class="c3-history-bars">'+bars+'</div>'+table(['Mes','Presupuesto','Consumo','% consumo','Variación mensual','Leads','CPL'],historyRows):blank;
  const dealerNames=new Set(['CALLE 13 BOGOTÁ','CALLE 26 BOGOTÁ','CALLE 72 BOGOTÁ','CENTRO MAYOR','CENTROMAYOR','AUTOEUROPA','PALOQUEMAO','PALOQUEMAO WSP','BULEVAR WSP','AYURA WSP','AUTOZEN WSP','AUTAMAS WSP','AUTOPACÍFICO WSP','COMAGRO 30','FERSAUTOS','DG ANDINA','DG ANDINO']);
  const byDealer=new Map();
  for(const r of rows){let name=String(r.territory||'').trim();if(!dealerNames.has(norm(name)))continue;if(/^DG\s*ANDIN[OA]$/i.test(name))name='DG Andina';if(norm(name)==='CENTROMAYOR')name='Centro Mayor';const key=norm(name);if(!byDealer.has(key))byDealer.set(key,{name,rows:[]});byDealer.get(key).rows.push(r);}
