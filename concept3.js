@@ -167,19 +167,20 @@ function performanceTable(){
  const periods=new Set(planPeriods());
  const items=daily.filter(r=>periods.has(r.month)&&r.v.some(v=>v!==0));
  const spendPerModel=new Map(), groups=new Map();
+ const canonicalLocation=value=>/^DG\s*ANDIN[OA]$/i.test(String(value||'').trim())?'DG Andina':String(value||'Sin ubicación identificada').trim();
  const modelKey=r=>r.month+'|'+norm(r.model);
  const make=()=>({model:'',location:'',campaigns:new Set(),spend:0,leads:0,budget:0,target:0,budgetKnown:true,targetKnown:true});
  // November has submitted model/branch budgets, including groups without results.
  if(periods.has('2026-11'))for(const p of novemberPlanGroups()||[]){
-  const key=norm(p.model)+'|'+norm(p.territory),entry=groups.get(key)||make();
-  entry.model=p.model;entry.location=p.territory;entry.officialNovember=true;
+  const location=canonicalLocation(p.territory),key=norm(p.model)+'|'+norm(location),entry=groups.get(key)||make();
+  entry.model=p.model;entry.location=location;entry.officialNovember=true;
   entry.budget+=p.budget*planFraction('2026-11');entry.target+=p.target*planFraction('2026-11');groups.set(key,entry);
  }
  // Group recorded campaign events by car model and campaign-nomenclature territory.
  // Monthly model plans are allocated proportionally by Meta spend: reference, not geographic plan.
  for(const r of items)spendPerModel.set(modelKey(r),(spendPerModel.get(modelKey(r))||0)+(r.v[0]||0));
  for(const r of items){
-  const model=String(r.model||'Sin modelo').trim(),location=String(r.territory||'Sin ubicación identificada').trim();
+  const model=String(r.model||'Sin modelo').trim(),location=canonicalLocation(r.territory);
   const key=norm(model)+'|'+norm(location),entry=groups.get(key)||make();
   entry.model=model;entry.location=location;entry.campaigns.add(r.campaign);
   entry.spend+=(r.v[0]||0);entry.leads+=(r.v[1]||0)+(r.v[2]||0);
@@ -217,19 +218,42 @@ function performanceTable(){
  if(modelSelect?.value)rows=rows.filter(x=>x.model===modelSelect.value);
  syncOptions(locationSelect,[...new Set(rows.map(x=>x.location))],'Todas las sedes / grupos');
  if(locationSelect?.value)rows=rows.filter(x=>x.location===locationSelect.value);
- const ordered=sort?.value||'spend';
- rows.sort(ordered==='name'?(a,b)=>(a.model+' '+a.location).localeCompare(b.model+' '+b.location,'es'):ordered==='leads'?(a,b)=>b.leads-a.leads:(a,b)=>b.spend-a.spend);
+ const ordered=sort?.value||'location';
+ // Commercial sequence from Seguimiento 2.0, column I. Unknown historical groups follow alphabetically.
+ const locationOrder=['AON','País WSP','Bogotá','Medellín','Cali','Bogotá WSP LKL','Bogotá WSP','Boyacá WSP','Villavicencio WSP','Córdoba WSP','Eje Cafetero','Paloquemao WSP','Bulevar WSP','Ayura WSP','Autozen WSP','Autamas WSP','Autopacífico WSP','Florida WSP','Calle 13 Bogotá','Calle 26 Bogotá','Calle 72 Bogotá','Centro Mayor','Autoeuropa','Paloquemao','Comagro 30','Fersautos','DG Andina'];
+ const modelOrder=['BERLINGO','C3 MAX','AIRCROSS MAX','C3','Basalt','Aircross'];
+ const rank=(list,value)=>{const i=list.findIndex(x=>norm(x)===norm(value));return i<0?list.length:i;};
+ const byLocation=(a,b)=>rank(locationOrder,a)-rank(locationOrder,b)||a.localeCompare(b,'es');
+ const byModel=(a,b)=>rank(modelOrder,a.model)-rank(modelOrder,b.model)||a.model.localeCompare(b.model,'es');
+ const within=ordered==='name'?(a,b)=>a.model.localeCompare(b.model,'es'):ordered==='leads'?(a,b)=>b.leads-a.leads||byModel(a,b):ordered==='spend'?(a,b)=>b.spend-a.spend||byModel(a,b):byModel;
+ const sections=new Map();
+ for(const row of rows){if(!sections.has(row.location))sections.set(row.location,[]);sections.get(row.location).push(row);}
+ const locations=[...sections.keys()].sort(byLocation);
+ rows=locations.flatMap(location=>sections.get(location).sort(within));
  const badge=(v,mode)=>{
   if(v==null||!Number.isFinite(v))return '<span class="c3-ratio na">—</span>';
   const good=mode==='cpl'?v<=0:v>=100;
   return '<span class="c3-ratio '+(good?'good':'warn')+'">'+formatPercent(v)+'</span>';
  };
  const cells=x=>'<td>'+money(x.budget)+'</td><td>'+money(x.spend)+'</td><td>'+badge(x.pctSpend,'budget')+'</td><td>'+num(x.leads)+'</td><td>'+num(x.target)+'</td><td>'+badge(x.pctLeads,'leads')+'</td><td>'+money(x.actualCpl)+'</td><td>'+money(x.projectedCpl)+'</td><td>'+badge(x.variance,'cpl')+'</td>';
- const limit=state.performanceLimit||25,visible=rows.slice(0,limit);
- tbody.innerHTML=visible.length?visible.map(x=>{
+ const totalsFor=entries=>{
+  const sum=k=>entries.reduce((n,x)=>n+(x[k]||0),0);
+  const t={spend:sum('spend'),leads:sum('leads'),budget:entries.every(x=>x.budget!=null)?sum('budget'):null,target:entries.every(x=>x.target!=null)?sum('target'):null};
+  t.pctSpend=safeRatio(t.spend,t.budget);t.pctLeads=safeRatio(t.leads,t.target);
+  t.actualCpl=t.leads>0?t.spend/t.leads:null;
+  t.projectedCpl=t.budget!=null&&t.target>0?t.budget/t.target:null;
+  t.variance=t.projectedCpl>0&&t.actualCpl!=null?100*(t.actualCpl/t.projectedCpl-1):null;
+  return t;
+ };
+ const renderModel=x=>{
   const displayModel=x.model.replace(/\bCITROEN\b/ig,'Citroën');
   const modelLabel=cars.some(m=>norm(m.model)===norm(displayModel))?'Citroën '+displayModel:displayModel;
   return '<tr><th scope="row" class="c3-performance-campaign-cell c3-performance-model-cell"><strong>'+esc(modelLabel)+'</strong><span class="c3-table-month-note">'+x.campaigns.size+' campaña(s) Meta Ads</span></th><td class="c3-performance-location-cell"><span class="c3-location-pill">'+esc(x.location)+'</span></td>'+cells(x)+'</tr>';
+ };
+ // All matching branches remain visible; no spend-based truncation or split location blocks.
+ tbody.innerHTML=rows.length?locations.map(location=>{
+  const entries=sections.get(location);
+  return '<tr class="c3-performance-location-total"><th scope="row" colspan="2"><strong>'+esc(location)+'</strong><span class="c3-table-month-note">Subtotal · '+entries.length+' modelo(s)</span></th>'+cells(totalsFor(entries))+'</tr>'+entries.map(renderModel).join('');
  }).join(''):'<tr><td colspan="11" class="c3-table-empty">No hay registros para estos filtros.</td></tr>';
  const t={
   spend:rows.length?rows.reduce((s,x)=>s+x.spend,0):null,
@@ -244,10 +268,10 @@ function performanceTable(){
  tfoot.innerHTML=rows.length?'<tr><th scope="row" colspan="2">TOTAL MODELOS / SEDES</th>'+cells(t)+'</tr>':'';
  const pagination=$('c3PerformancePagination');
  if(pagination){
-  pagination.hidden=rows.length<=25;
+  pagination.hidden=!rows.length;
   const count=$('c3PerformanceCount'),more=$('c3PerformanceMore');
-  if(count)count.textContent='Mostrando '+Math.min(limit,rows.length)+' de '+rows.length+' combinaciones modelo–sede';
-  if(more){more.hidden=limit>=rows.length;more.onclick=()=>{state.performanceLimit=(state.performanceLimit||25)+25;performanceTable();};}
+  if(count)count.textContent=locations.length+' sedes / grupos · '+rows.length+' combinaciones modelo–sede';
+  if(more){more.hidden=true;more.onclick=null;}
  }
  const notes=$('c3PerformanceNotes');
  if(notes){
