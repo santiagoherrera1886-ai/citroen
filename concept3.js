@@ -564,6 +564,8 @@ function decisionTables(rows){
  }
  const periods=planPeriods(), sum=(data,key)=>data.reduce((a,x)=>a+(x[key]||0),0);
  const planForModel=(m,model)=>{
+  if(state.model&&model&&norm(model)!==norm(state.model))return {budget:null,target:null};
+  model=model||state.model;
   if(m==='2026-11'){
    const p=novemberPlanGroups();if(!p)return {budget:null,target:null};
    const chosen=p.filter(x=>!model||norm(x.model)===norm(model));
@@ -595,7 +597,8 @@ function decisionTables(rows){
  const bars=monthly.map(x=>'<div class="c3-history-row"><strong>'+esc(labels[months.indexOf(x.month)]+' '+x.month.slice(0,4))+'</strong><div class="c3-history-tracks"><div><i style="width:'+100*(x.budget||0)/max+'%;background:#a9d4eb"></i></div><div><i style="width:'+100*(x.spend||0)/max+'%;background:#398497"></i></div></div><span>'+money(x.spend)+'</span></div>').join('');
  const historyRows=monthly.map((x,i)=>{
   const prev=monthly[i-1];const adjacent=prev&&Number(x.month.replace('-',''))-Number(prev.month.replace('-',''))===1;
-  const delta=adjacent&&x.spend!=null&&prev.spend>0?100*(x.spend/prev.spend-1):null;
+  const fullMonth=m=>planFraction(m)===1&&m<=(state.dateMax||'').slice(0,7)&&monthLastDay(m)<=(state.dateMax||'')&& !hasDailyRange();
+  const delta=adjacent&&fullMonth(x.month)&&fullMonth(prev.month)&&x.spend!=null&&prev.spend>0?100*(x.spend/prev.spend-1):null;
   return row(labels[months.indexOf(x.month)]+' '+x.month.slice(0,4),[money(x.budget),money(x.spend),formatPercent(ratio(x.spend,x.budget)),formatPercent(delta),num(x.leads),money(cpl(x))]);
  }).join('');
  $('c3SpendHistory').innerHTML=monthly.length?'<div class="c3-analytics-legend"><b style="background:#a9d4eb"></b> Planeado <b style="background:#398497"></b> Ejecutado Meta</div><div class="c3-history-bars">'+bars+'</div>'+table(['Mes','Presupuesto','Consumo','% consumo','Variación mensual','Leads','CPL'],historyRows):blank;
