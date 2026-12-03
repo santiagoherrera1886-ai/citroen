@@ -36,15 +36,15 @@ function metricTotal(rows,key,plan){
  if(key==='forms')return forms;
  if(key==='messages')return messages;
  if(key==='leads_total')return forms+messages;
- if(key==='cpl_general')return forms+messages>0?spend/(forms+messages):null;
+ if(key==='cpl_general')return spend>0&&forms+messages>0?spend/(forms+messages):null;
  if(key==='impressions')return impressions;
  if(key==='reach')return window.CITROEN_REACH_MATH?.estimate(rows.map(r=>r.v[6]||0),window.CITROEN_REACH_MATH.currentUniverse())??null;
  if(key==='clicks')return clicks;
  if(key==='all_clicks')return v(5);
  if(key==='ctr')return impressions>0?100*clicks/impressions:null;
  if(key==='cpm')return impressions>0?1000*spend/impressions:null;
- if(key==='cpl')return forms>0?spend/forms:null;
- if(key==='cost_message')return messages>0?spend/messages:null;
+ if(key==='cpl')return spend>0&&forms>0?spend/forms:null;
+ if(key==='cost_message')return spend>0&&messages>0?spend/messages:null;
  return null;
 }
 function fmtMetric(v,key){return v==null?'—':metricMoney.has(key)?money(v):key==='ctr'?v.toLocaleString('es-CO',{maximumFractionDigits:2})+' %':num(v);}
@@ -205,7 +205,7 @@ function performanceTable(){
  let rows=[...groups.values()].map(x=>{
   const budget=x.budgetKnown?x.budget:null,target=x.targetKnown?x.target:null;
   if(!x.hasActual){x.spend=null;x.leads=null;}
-  const actualCpl=x.leads>0?x.spend/x.leads:null,projectedCpl=budget!=null&&target>0?budget/target:null;
+  const actualCpl=x.spend>0&&x.leads>0?x.spend/x.leads:null,projectedCpl=budget!=null&&target>0?budget/target:null;
   return {...x,budget,target,actualCpl,projectedCpl,pctSpend:safeRatio(x.spend,budget),pctLeads:safeRatio(x.leads,target),variance:projectedCpl>0&&actualCpl!=null?100*(actualCpl/projectedCpl-1):null};
  });
  const modelSelect=$('c3PerformanceModel'),locationSelect=$('c3PerformanceLocation'),sort=$('c3PerformanceSort');
@@ -241,7 +241,7 @@ function performanceTable(){
   const sum=k=>entries.some(x=>x[k]!=null)?entries.reduce((n,x)=>n+(x[k]||0),0):null;
   const t={spend:sum('spend'),leads:sum('leads'),budget:entries.every(x=>x.budget!=null)?sum('budget'):null,target:entries.every(x=>x.target!=null)?sum('target'):null};
   t.pctSpend=safeRatio(t.spend,t.budget);t.pctLeads=safeRatio(t.leads,t.target);
-  t.actualCpl=t.leads>0?t.spend/t.leads:null;
+  t.actualCpl=t.spend>0&&t.leads>0?t.spend/t.leads:null;
   t.projectedCpl=t.budget!=null&&t.target>0?t.budget/t.target:null;
   t.variance=t.projectedCpl>0&&t.actualCpl!=null?100*(t.actualCpl/t.projectedCpl-1):null;
   return t;
@@ -263,7 +263,7 @@ function performanceTable(){
   target:rows.length&&rows.every(x=>x.target!=null)?rows.reduce((s,x)=>s+x.target,0):null
  };
  t.pctSpend=safeRatio(t.spend,t.budget);t.pctLeads=safeRatio(t.leads,t.target);
- t.actualCpl=t.leads>0?t.spend/t.leads:null;
+ t.actualCpl=t.spend>0&&t.leads>0?t.spend/t.leads:null;
  t.projectedCpl=t.budget!=null&&t.target>0?t.budget/t.target:null;
  t.variance=t.projectedCpl>0&&t.actualCpl!=null?100*(t.actualCpl/t.projectedCpl-1):null;
  tfoot.innerHTML=rows.length?'<tr><th scope="row" colspan="2">TOTAL MODELOS / SEDES</th>'+cells(t)+'</tr>':'';
@@ -432,7 +432,7 @@ function models(rows){
  $('c3Models').innerHTML=visible.length?visible.map(m=>{
  const selected=rows.filter(r=>norm(r.model)===norm(m.model)),leadEvents=add(selected,1)+add(selected,2),spend=add(selected,0),modelMetric=configured('modelsMetric','metric','leads_total'),metricValue=metricTotal(selected,modelMetric,null);
  const photo=m.src?`<img loading="lazy" src="${esc(m.src)}" data-backup="${esc(m.backup||'')}" alt="${esc(m.familyPhoto?'Imagen de referencia de la familia '+m.model.replace(' MAX',''):m.name)}">`:'';
- return `<article class="c3-model-card" data-model-card="${esc(m.model)}"><div class="c3-model-top"><div><div class="c3-brand-callout"><span class="c3-brand-descriptor">${esc(m.brandDescriptor||'Citroën')}</span><h4>${esc(m.brandCallout||m.name)}</h4><i class="c3-french-stripe" aria-hidden="true"></i></div><p>${esc(m.desc)}</p></div><button class="c3-model-visit" type="button" data-model="${esc(m.model)}" aria-label="Filtrar ${esc(m.name)}">›</button></div><div class="c3-model-photo"><span>${esc(m.model)}</span>${photo}</div>${m.familyPhoto?'<small class="c3-brand-model-reference">Imagen de referencia de la familia</small>':''}${m.url?`<a class="c3-brand-model-link" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">Conoce el modelo ↗</a>`:''}<div class="c3-model-data"><div><b>${fmtMetric(metricValue,modelMetric)}</b><span>${esc(metricNames[modelMetric]||'Leads')}</span><small>${modelMetric==='reach'?'Sainsbury · estimado':'Meta 2026'}</small></div><div><b>${leadEvents>0?money(spend/leadEvents):'—'}</b><span>CPL general</span><small>Eventos no únicos*</small></div></div></article>`;
+ return `<article class="c3-model-card" data-model-card="${esc(m.model)}"><div class="c3-model-top"><div><div class="c3-brand-callout"><span class="c3-brand-descriptor">${esc(m.brandDescriptor||'Citroën')}</span><h4>${esc(m.brandCallout||m.name)}</h4><i class="c3-french-stripe" aria-hidden="true"></i></div><p>${esc(m.desc)}</p></div><button class="c3-model-visit" type="button" data-model="${esc(m.model)}" aria-label="Filtrar ${esc(m.name)}">›</button></div><div class="c3-model-photo"><span>${esc(m.model)}</span>${photo}</div>${m.familyPhoto?'<small class="c3-brand-model-reference">Imagen de referencia de la familia</small>':''}${m.url?`<a class="c3-brand-model-link" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">Conoce el modelo ↗</a>`:''}<div class="c3-model-data"><div><b>${fmtMetric(metricValue,modelMetric)}</b><span>${esc(metricNames[modelMetric]||'Leads')}</span><small>${modelMetric==='reach'?'Sainsbury · estimado':'Meta 2026'}</small></div><div><b>${spend>0&&leadEvents>0?money(spend/leadEvents):'—'}</b><span>CPL general</span><small>Eventos no únicos*</small></div></div></article>`;
  }).join(''):'<div class="c3-chart-empty">No hay modelos con datos para estos filtros.</div>';
  for(const btn of $('c3Models').querySelectorAll('[data-model]'))btn.onclick=()=>{
   const engine=window.CITROEN_FILTER_ENGINE,definition=engine?.getDefinitions().find(d=>d.enabled&&d.field==='model'&&(d.scope==='report'||d.scope==='page'&&d.pageId==='resumen'));
@@ -459,7 +459,7 @@ function campaigns(){
  if(th)th.textContent=metricNames[key]||'Inversión';
  $('c3Campaigns').innerHTML=rows.length?rows.map(r=>{
   const name=r.model+' · '+r.territory;
-  return '<tr><td title="'+esc(r.campaign)+'">'+esc(name)+'</td><td>'+esc(r.model)+'</td><td>'+fmtMetric(metricTotal([r],key,null),key)+'</td><td>'+num((r.v[1]||0)+(r.v[2]||0))+'</td><td>'+((r.v[1]||0)+(r.v[2]||0)>0?money(r.v[0]/((r.v[1]||0)+(r.v[2]||0))):'—')+'</td></tr>';
+  return '<tr><td title="'+esc(r.campaign)+'">'+esc(name)+'</td><td>'+esc(r.model)+'</td><td>'+fmtMetric(metricTotal([r],key,null),key)+'</td><td>'+num((r.v[1]||0)+(r.v[2]||0))+'</td><td>'+(r.v[0]>0&&(r.v[1]||0)+(r.v[2]||0)>0?money(r.v[0]/((r.v[1]||0)+(r.v[2]||0))):'—')+'</td></tr>';
  }).join(''):'<tr><td colspan="5">Sin campañas para esta selección.</td></tr>';
 }
 function insights(rows){
@@ -486,7 +486,7 @@ function extraCharts(rows){
       item.forms+=Number(row.v[1])||0;
       item.messages+=Number(row.v[2])||0;
     }
-    return [...map.values()].map(g=>({...g,leads:g.forms+g.messages,cpl:g.forms+g.messages>0?g.spend/(g.forms+g.messages):null}));
+    return [...map.values()].map(g=>({...g,leads:g.forms+g.messages,cpl:g.spend>0&&g.forms+g.messages>0?g.spend/(g.forms+g.messages):null}));
   };
   const monthsRows=groups('month').sort((a,b)=>a.name.localeCompare(b.name));
   const monthly=$('c3AnnualChart');
@@ -581,7 +581,7 @@ function decisionTables(rows){
  const totalPlan=entries=>({budget:entries.length&&entries.every(x=>x.budget!=null)?sum(entries,'budget'):null,target:entries.length&&entries.every(x=>x.target!=null)?sum(entries,'target'):null});
  const metrics=data=>({spend:data.length?add(data,0):null,forms:data.length?add(data,1):null,wsp:data.length?add(data,2):null,leads:data.length?add(data,1)+add(data,2):null});
  const ratio=(a,b)=>a!=null&&b>0?a/b*100:null;
- const cpl=x=>x.leads>0?x.spend/x.leads:null;
+ const cpl=x=>x.spend>0&&x.leads>0?x.spend/x.leads:null;
  const table=(heads,body,foot='')=>'<div class="c3-decision-scroll"><table class="c3-decision-table"><thead><tr>'+heads.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody>'+ (foot?'<tfoot>'+foot+'</tfoot>':'')+'</table></div>';
  const row=(name,values)=>'<tr><th scope="row">'+esc(name)+'</th>'+values.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>';
  const blank='<div class="c3-analytics-empty">Sin datos para los filtros seleccionados.</div>';
@@ -617,6 +617,7 @@ function render(){
  if(!state.ready)return;
  const rows=filter(state.rows);
  setKpis(rows);
+ const dec=rows.filter(r=>r.month==='2026-12');const decEvents=add(dec,1)+add(dec,2);let decNote=$('c3DecemberAttribution');if(!decNote){decNote=document.createElement('p');decNote.id='c3DecemberAttribution';decNote.className='c3-chart-footnote';$('c3Context')?.after(decNote);}decNote.hidden=!(decEvents>0&&add(dec,0)===0);decNote.textContent=decNote.hidden?'':'Diciembre · '+num(decEvents)+' eventos reportados sin consumo registrado; proceden de campañas anteriores en el corte al 03/12. CPL no interpretable hasta registrar inversión.';
  comparison(window.CITROEN_FILTER_ENGINE?.filter(rows,'resumen','n:c3ComparePanel')||rows);
  funnel(window.CITROEN_FILTER_ENGINE?.filter(rows,'resumen','n:c3FunnelPanel')||rows);
  models(window.CITROEN_FILTER_ENGINE?.filter(rows,'resumen','n:c3ModelsPanel')||rows);
