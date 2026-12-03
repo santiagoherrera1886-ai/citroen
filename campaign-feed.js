@@ -11,7 +11,7 @@ async function api(action){
 let reviewed=false;
 async function annualSnapshot(){
  const docs=await Promise.all(['daily','detail'].map(async part=>{
-  const response=await fetch('./data/meta_2026_'+part+'.json?v=20261130-location4',{cache:'no-store'});
+  const response=await fetch('./data/meta_2026_'+part+'.json?v=20261203-data1',{cache:'no-store'});
   if(!response.ok)throw Error('No se pudo cargar el corte anual verificado.');
   return response.json();
  }));
@@ -59,7 +59,7 @@ function badge(){
  if(context.nextElementSibling!==el)context.after(el);
  const when=state.syncedAt?new Date(state.syncedAt).toLocaleString('es-CO',{timeZone:'America/Bogota'}):'';
  const cutoff=cached?.daily.date_max||state.dateMax||'—';
- el.textContent='DataCitroen + Seguimiento 2.0 · Noviembre conciliado al '+cutoff+' · Histórico: DATA CITROEN AÑO.';
+ el.textContent='DATA CITROEN AÑO · Ejecución registrada hasta '+cutoff+' · Noviembre conciliado con Seguimiento 2.0.';
  el.title=(state.reviewedSnapshot?'Corte revisado: '+new Date(state.reviewedAt).toLocaleDateString('es-CO',{timeZone:'America/Bogota'}):'Sincronizado: '+when)+(state.connected&&state.stale?' · Sincronización automática sin actualización reciente.':'')+(state.error?' '+state.error:'');
  let note=document.getElementById('campaignSyncNote');if(!note){note=document.createElement('small');note.id='campaignSyncNote';el.after(note);}
  note.textContent=state.connected&&state.stale?'Última actualización manual verificada; la conexión automática está pendiente de actualizar.':state.error||'';
