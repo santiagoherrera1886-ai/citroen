@@ -13,7 +13,7 @@ let current=[],coverage={},shareMetric='leads';
 function groups(rows,field){
  const map=new Map();
  for(const r of rows){const name=r[field]||'Sin clasificar',g=map.get(name)||{name,spend:0,leads:0};g.spend+=r.v[0]||0;g.leads+=(r.v[1]||0)+(r.v[2]||0);map.set(name,g);}
- return [...map.values()].map(r=>({...r,cpl:r.leads?r.spend/r.leads:null,efficiency:r.spend?r.leads/r.spend*1e6:null}));
+ return [...map.values()].map(r=>({...r,cpl:r.spend>0&&r.leads>0?r.spend/r.leads:null,efficiency:r.spend?r.leads/r.spend*1e6:null}));
 }
 function mount(){
  if($('c3ReferenceCharts'))return;
@@ -70,8 +70,8 @@ function deviation(models){
 function matrix(rows){
  const months=[...new Set(rows.map(r=>r.month))].sort(),models=[...new Set(rows.map(r=>r.model))].sort(),cells=new Map();
  for(const row of rows){const k=row.model+'|'+row.month,g=cells.get(k)||{spend:0,leads:0};g.spend+=row.v[0]||0;g.leads+=(row.v[1]||0)+(row.v[2]||0);cells.set(k,g);}
- const cpls=[...cells.values()].filter(r=>r.leads>0).map(r=>r.spend/r.leads),min=Math.min(...cpls),max=Math.max(...cpls);
- $('c3ModelCplMatrix').innerHTML=!rows.length?empty:`<table><thead><tr><th scope="col">Modelo</th>${months.map(m=>`<th scope="col">${new Intl.DateTimeFormat('es-CO',{month:'short',timeZone:'UTC'}).format(new Date(m+'-01T00:00:00Z'))}</th>`).join('')}</tr></thead><tbody>${models.map(model=>`<tr><th scope="row">${esc(model)}</th>${months.map(m=>{const c=cells.get(model+'|'+m),v=c?.leads?c.spend/c.leads:null,f=v==null?0:(v-min)/(max-min||1);return `<td style="background:${v==null?'#f7f5f2':`rgba(${f<.5?'39,108,89':'244,2,45'},${.09+Math.abs(f-.5)*.24})`}" title="${v==null?'Sin CPL calculable':esc(m+' · '+money(c.spend)+' / '+num(c.leads)+' leads')}">${money(v)}</td>`;}).join('')}</tr>`).join('')}</tbody></table>`;
+ const cpls=[...cells.values()].filter(r=>r.spend>0&&r.leads>0).map(r=>r.spend/r.leads),min=Math.min(...cpls),max=Math.max(...cpls);
+ $('c3ModelCplMatrix').innerHTML=!rows.length?empty:`<table><thead><tr><th scope="col">Modelo</th>${months.map(m=>`<th scope="col">${new Intl.DateTimeFormat('es-CO',{month:'short',timeZone:'UTC'}).format(new Date(m+'-01T00:00:00Z'))}</th>`).join('')}</tr></thead><tbody>${models.map(model=>`<tr><th scope="row">${esc(model)}</th>${months.map(m=>{const c=cells.get(model+'|'+m),v=c?.spend>0&&c?.leads>0?c.spend/c.leads:null,f=v==null?0:(v-min)/(max-min||1);return `<td style="background:${v==null?'#f7f5f2':`rgba(${f<.5?'39,108,89':'244,2,45'},${.09+Math.abs(f-.5)*.24})`}" title="${v==null?'Sin CPL calculable':esc(m+' · '+money(c.spend)+' / '+num(c.leads)+' leads')}">${money(v)}</td>`;}).join('')}</tr>`).join('')}</tbody></table>`;
 }
 function render(rows,context={}){
  current=rows;coverage=context;mount();if(!$('c3ReferenceCharts'))return;
