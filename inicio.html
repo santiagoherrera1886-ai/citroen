@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="./portal-motion.css?v=20261031-2">
   <link rel="stylesheet" href="./portal-journey.css?v=20261031-v1">
   <link rel="stylesheet" href="./design-v3-portal.css?v=20261031">
-</head>
+<link rel="stylesheet" href="/access-brand.css?v=20261207"><script defer src="/hub-session.js?v=20261207"></script></head>
 <body class="portal-home">
   <a class="skip-link" href="#marcas">Ir directamente a las marcas</a>
 
@@ -32,7 +32,7 @@
         <span class="hub-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
         PERFORMANCE HUB
       </div>
-      <span class="portal-market"><span aria-hidden="true"></span> COLOMBIA</span>
+      <div class="hub-portal-account"><span id="hubIdentity"></span><a href="/index.html#usuarios" id="hubAdmin" hidden>Administrar usuarios</a><button id="hubLogout" type="button">Cerrar sesión</button></div><span class="portal-market"><span aria-hidden="true"></span> COLOMBIA</span>
     </header>
 
     <main>
@@ -47,13 +47,13 @@
           </div>
         </div>
         <p class="portal-eyebrow">INTELIGENCIA DE MEDIOS &amp; MOVILIDAD</p>
-        <h1 id="portal-title">Dos marcas. <span>Una misma visión.</span></h1>
+        <h1 id="portal-title">Tus marcas. <span>Una misma visión.</span></h1>
         <p class="portal-description">Un solo lugar para transformar los datos en decisiones.<br>Descubre el desempeño de cada marca.</p>
         <div class="portal-selector"><span aria-hidden="true"></span> ELIGE TU EXPERIENCIA <span aria-hidden="true"></span></div>
       </section>
 
       <nav id="marcas" class="brand-grid" aria-label="Seleccionar dashboard por marca">
-        <a class="brand-card brand-card-suzuki" href="https://dash-suzuki.vercel.app/intelligence.html" aria-label="Entrar al portal de Suzuki, con dashboard y estudio de diseño">
+        <a class="brand-card brand-card-suzuki" data-brand="suzuki" hidden href="/suzuki.html" aria-label="Entrar al portal de Suzuki, con dashboard y estudio de diseño">
           <div class="brand-card-heading">
             <img class="suzuki-logo" src="./assets/portal/suzuki-logo.svg" width="453" height="87" alt="Suzuki">
             <span class="dashboard-label">DASHBOARD <b>01</b></span>
@@ -76,7 +76,7 @@
           </div>
         </a>
 
-        <a class="brand-card brand-card-citroen" href="./#resumen" aria-label="Explorar el dashboard de Citroën">
+        <a class="brand-card brand-card-citroen" data-brand="citroen" hidden href="./#resumen" aria-label="Explorar el dashboard de Citroën">
           <div class="brand-card-heading">
             <img class="citroen-logo" src="./assets/portal/citroen-logo.png" width="858" height="558" alt="Citroën">
             <span class="dashboard-label">DASHBOARD <b>02</b></span>

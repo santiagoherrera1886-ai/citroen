@@ -1,5 +1,5 @@
 import {createSign} from 'node:crypto';
-import {ready,currentUser,json,error,sameOrigin} from '../lib/editor-auth.mjs';
+import {ready,canEdit,currentUser,json,error,sameOrigin} from '../lib/editor-auth.mjs';
 import {readSheet,SheetError} from '../lib/sheets-connector.mjs';
 const validName=s=>typeof s==='string'&&/^[A-Za-z_][A-Za-z0-9_-]{0,100}$/.test(s);
 function creds(){try{const a=JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON||'null');return a?.client_email&&a?.private_key?a:null;}catch{return null;}}
@@ -21,7 +21,7 @@ export default async function handler(req,res){
    return json(res,200,{ok:true,googleServiceAccount:!!account,publicSheets:true,maxRows:5000,serviceEmail:user&&!user.mustChange?account?.client_email||null:null});
   }
   if(req.method!=='POST')return error(res,405,'Método no permitido.');
-  const u=await currentUser(req);if(!u||u.mustChange)return error(res,401,'Debes iniciar sesión en Diseño.');
+  const u=await currentUser(req);if(!canEdit(u))return error(res,401,'Debes iniciar sesión en Diseño.');
   if(!sameOrigin(req)||!String(req.headers['content-type']||'').includes('application/json'))return error(res,403,'Origen no autorizado.');
   const b=req.body||{};
   if(b.kind==='sheets'){

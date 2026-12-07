@@ -1,6 +1,6 @@
 import {get,put} from '@vercel/blob';
 import {randomUUID} from 'node:crypto';
-import {json,error,ready,currentUser,sameOrigin} from '../lib/editor-auth.mjs';
+import {json,error,ready,canEdit,currentUser,sameOrigin} from '../lib/editor-auth.mjs';
 const PATH='private/citroen-published-workspace-v1.json';
 const EMPTY={version:1,revision:'initial',publishedAt:null,pages:[],creatives:[],insights:[],filters:{month:true,model:true,territory:true}};
 function safeText(x,max=180){return typeof x==='string'?x.slice(0,max):'';}
@@ -109,7 +109,7 @@ export default async function handler(req,res){
   if(req.method==='GET'){const workspace=await read();return json(res,200,{ok:true,workspace,revision:workspace.revision,publishedAt:workspace.publishedAt});}
   if(req.method!=='POST')return error(res,405,'Método no permitido.');
   const user=await currentUser(req);
-  if(!user||user.mustChange)return error(res,401,'Debes iniciar sesión como editor autorizado.');
+  if(!canEdit(user))return error(res,401,'Debes iniciar sesión como editor autorizado.');
   if(!sameOrigin(req)||!String(req.headers['content-type']||'').includes('application/json'))return error(res,403,'Origen no autorizado.');
   const raw=JSON.stringify(req.body||{});
   if(raw.length>350000)return error(res,413,'La configuración supera el tamaño permitido.');

@@ -122,6 +122,7 @@ body.summary-only{--cit-blue:#034AD8;--cit-red:#F4022D;--cit-dark:#000000;--cit-
 .summary-only #c3Dashboard .c3-scene-caption{border-bottom:4px solid transparent;border-image:linear-gradient(90deg,#034AD8 0 33.333%,#F1F2F2 33.333% 66.666%,#F4022D 66.666% 100%) 1;padding-bottom:6px}
 @media(max-width:760px){.summary-only #c3Dashboard #c3Models .c3-brand-callout h4{font-size:12px!important}.summary-only #c3Dashboard #c3Models .c3-brand-descriptor{font-size:10px}.summary-only #c3Dashboard #c3Models .c3-french-stripe{height:3px}}
 </style>
+<link rel="stylesheet" href="/access-brand.css?v=20261207">
 </head>
 <body class="summary-only">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -183,9 +184,9 @@ body.summary-only{--cit-blue:#034AD8;--cit-red:#F4022D;--cit-dark:#000000;--cit-
   <div class="c3-header">
     <div><div class="c3-kicker">DASHBOARD ESTRATÉGICO <span>/ PERFORMANCE INTELLIGENCE</span></div><h1>Marketing &amp; movilidad</h1><p>Performance, medios y negocio automotriz · Colombia</p></div>
     <div class="c3-header-controls">      
-      <span class="c3-source-pill"><span class="c3-live-dot"></span> META ADS + PLAN 2026</span>
+      <span id="hubUserLabel" class="hub-user-label"></span><span class="c3-source-pill"><span class="c3-live-dot"></span> META ADS + PLAN 2026</span>
       <button type="button" id="studioEdit" class="studio-header-edit" aria-pressed="false" hidden><span aria-hidden="true">✎</span> Editar resumen</button>
-      <button type="button" id="citroenMasterOpen" class="citroen-auth-master-link" hidden>♛ Control maestro</button>
+      <button type="button" id="citroenMasterOpen" class="citroen-auth-master-link" hidden>Administrar usuarios</button>
       <button type="button" id="citroenAuthLogout" class="citroen-auth-exit" hidden>Cerrar sesión</button>
     </div>
   </div>
@@ -679,7 +680,7 @@ body.summary-only{--cit-blue:#034AD8;--cit-red:#F4022D;--cit-dark:#000000;--cit-
 <script src="./looker-filter-engine.js?v=20261130-unified2" defer></script>
 <script src="./performance-charts.js?v=20261203-data1" defer></script>
 <script src="./concept3.js?v=20261203-data1" defer></script>
-<script src="./access.js?v=20261028-sheets1" defer></script>
+<script src="./access.js?v=20261207-access1" defer></script>
 <script src="./quick-delete.js?v=20261027-delete1" defer></script>
 <script src="./studio.js?v=20261111-nov1" defer></script>
 <script src="./metric-editor.js?v=20261110-leads1" defer></script>
@@ -692,55 +693,32 @@ body.summary-only{--cit-blue:#034AD8;--cit-red:#F4022D;--cit-dark:#000000;--cit-
     <button type="button" id="citroenAuthClose" class="citroen-auth-close" aria-label="Cerrar acceso">×</button>
     <div class="citroen-auth-top"><div class="citroen-auth-emblem">⌘</div><span>PERFORMANCE INTELLIGENCE · ACCESO PRIVADO</span></div>
     <h2 id="citroenAuthTitle">Acceso al modo Diseño</h2>
-    <p id="citroenAuthDescription">El dashboard es público en modo lectura. Para editarlo, entra con una cuenta autorizada.</p>
-    <div id="citroenAuthLoginPane">
-      <form id="citroenLoginForm" autocomplete="on">
-        <label>Correo de acceso<input type="email" name="email" required autocomplete="username" placeholder="correo@empresa.com" maxlength="254"></label>
-        <label>Contraseña<input type="password" name="password" required autocomplete="current-password" placeholder="Tu contraseña"></label>
-        <button type="submit" class="citroen-auth-submit">Entrar a Diseño</button>
-      </form>
-      <button type="button" id="citroenActivateLink" class="citroen-auth-activate">¿Primera vez? Activar administrador maestro</button>
-    </div>
-    <div id="citroenActivatePane" hidden>
-      <p>Esta activación solo se realiza una vez con el código privado de instalación.</p>
-      <form id="citroenActivateForm">
-        <label>Usuario administrador<input type="email" name="email" value="santiago.herrera@vml.com" required autocomplete="username"></label>
-        <label>Contraseña inicial<input type="password" name="password" required autocomplete="new-password"></label>
-        <label>Código maestro de activación<input type="text" name="activationCode" required autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Pega el código de instalación"></label><button type="button" id="citroenPasteActivation" class="citroen-auth-activate">Pegar código desde el portapapeles</button>
-        <button type="submit" class="citroen-auth-submit">Activar mi cuenta</button>
-      </form>
-      <button type="button" id="citroenBackLogin" class="citroen-auth-activate">Volver a iniciar sesión</button>
-    </div>
-    <div id="citroenAuthChangePane" hidden>
-      <p>Por seguridad, antes de editar o administrar usuarios debes reemplazar la contraseña inicial por una más segura.</p>
-      <form id="citroenChangeForm">
-        <label>Contraseña actual<input type="password" name="currentPassword" required autocomplete="current-password"></label>
-        <label>Nueva contraseña<input type="password" name="newPassword" required minlength="12" autocomplete="new-password" placeholder="12+ caracteres, letras y números"></label>
-        <button type="submit" class="citroen-auth-submit">Guardar nueva contraseña</button>
-      </form>
-    </div>
+    <p id="citroenAuthDescription">Ingresa con tu usuario autorizado.</p>
+    <div id="citroenAuthLoginPane"><form id="citroenLoginForm"><label>Usuario<input type="text" name="email" required autocomplete="username"></label><label>Contraseña<input type="password" name="password" required autocomplete="current-password"></label><button type="submit" class="citroen-auth-submit">Ingresar</button></form></div>
+    <div id="citroenAuthChangePane" hidden><form id="citroenChangeForm"><label>Contraseña actual<input type="password" name="currentPassword" required autocomplete="current-password"></label><label>Nueva contraseña<input type="password" name="newPassword" required minlength="4" maxlength="128" autocomplete="new-password"></label><button type="submit" class="citroen-auth-submit">Guardar contraseña</button></form></div>
     <p id="citroenAuthStatus" class="citroen-auth-status" role="status"></p>
-    <p class="citroen-auth-footnote">Sesión protegida · Acceso exclusivamente para los controles de edición</p>
+    <p class="citroen-auth-footnote">Sesión protegida · Permisos por marca</p>
   </div>
 </div>
 <div id="citroenMasterModal" class="citroen-auth-overlay" role="dialog" aria-modal="true" aria-labelledby="citroenMasterTitle" hidden>
   <div class="citroen-auth-shade"></div>
   <div class="citroen-auth-card citroen-master-card">
     <button type="button" id="citroenMasterClose" class="citroen-auth-close" aria-label="Cerrar panel maestro">×</button>
-    <div class="citroen-auth-top"><div class="citroen-auth-emblem">♛</div><span>ADMINISTRACIÓN · CITROËN</span></div>
-    <h2 id="citroenMasterTitle">Control maestro de editores</h2>
-    <p>Gestiona quién puede entrar al modo Diseño. Los editores no pueden administrar otras cuentas.</p>
+    <div class="citroen-auth-top"><div class="citroen-auth-emblem">♛</div><span>ADMINISTRACIÓN · PERFORMANCE HUB</span></div>
+    <h2 id="citroenMasterTitle">Usuarios y marcas</h2>
+    <p>Crea usuarios, asigna marcas y controla sus permisos de acceso.</p>
     <div class="citroen-master-toolbar"><span id="citroenMasterIdentity"></span><button type="button" id="citroenMasterLogout">Cerrar sesión</button></div>
     <div class="citroen-master-grid">
       <section class="citroen-master-create">
-        <h3>Crear un editor</h3>
+        <h3 id="userFormTitle">Crear usuario</h3>
         <form id="citroenNewEditorForm">
-          <label>Correo electrónico<input type="email" name="email" required maxlength="254" placeholder="editor@empresa.com"></label>
-          <label>Contraseña nueva<input type="text" name="password" required minlength="12" maxlength="128" autocomplete="off" placeholder="Genera una clave segura"></label>
-          <button type="button" id="citroenGeneratePassword" class="citroen-auth-outline">Generar contraseña segura</button>
-          <button type="submit" class="citroen-auth-submit">Crear acceso de edición</button>
+          <label>Usuario<input type="text" name="email" required maxlength="254" autocomplete="off" placeholder="Nombre de usuario"></label>
+          <div id="userPasswordGroup"><label>Contraseña<input type="text" name="password" required minlength="4" maxlength="128" autocomplete="off" placeholder="Contraseña de acceso"></label><button type="button" id="citroenGeneratePassword" class="citroen-auth-outline">Generar contraseña</button></div>
+          <label>Permiso<select name="role"><option value="viewer">Lectura</option><option value="editor">Edición</option><option value="owner">Administrador · todas las marcas</option></select></label>
+          <fieldset id="userBrands"><legend>Marcas permitidas</legend><label><input type="checkbox" name="brands" value="citroen" checked> Citroën</label><label><input type="checkbox" name="brands" value="suzuki"> Suzuki</label></fieldset>
+          <button id="userSubmit" type="submit" class="citroen-auth-submit">Crear usuario</button><button id="userCancel" type="button" class="citroen-auth-outline" hidden>Cancelar edición</button>
         </form>
-        <p class="citroen-auth-footnote">Entrega al nuevo editor su correo y clave por un canal seguro. La contraseña se guarda cifrada mediante hash, no como texto.</p>
+        <p class="citroen-auth-footnote">Los administradores pueden gestionar usuarios y acceder a todas las marcas.</p>
       </section>
       <section class="citroen-master-users">
         <h3>Usuarios autorizados</h3>

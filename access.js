@@ -1,187 +1,78 @@
-/* Citroën editor auth. All credential checking happens in the server routes. */
-(function(){
-'use strict';
-const $=id=>document.getElementById(id);
-let user=null,opening=false;
-const ui={login:'citroenAuthModal',master:'citroenMasterModal'};
-function status(id,text,isError=false){const el=$(id);if(el){el.textContent=text;el.classList.toggle('error',isError);}}
-function open(id){$(id).hidden=false;$(id).querySelector('input')?.focus();}
+/* Account identity and brand permissions are checked by the server. */
+(()=>{'use strict';
+const $=id=>document.getElementById(id);let user=null,editing=null,opening=false;
+const canEdit=()=>!!user&&!user.mustChange&&['owner','editor'].includes(user.role);
+const isOwner=()=>!!user&&!user.mustChange&&user.role==='owner';
+function status(id,text,bad=false){const el=$(id);if(el){el.textContent=text;el.classList.toggle('error',bad);}}
+function open(id){$(id).hidden=false;$(id).querySelector('input,button')?.focus();}
 function close(id){$(id).hidden=true;}
 function publicState(){
+ $('citroenMasterOpen').hidden=!isOwner();$('studioEdit').hidden=!canEdit();$('citroenSidebarLogin').hidden=true;
+ $('citroenAuthLogout').hidden=!user;$('citroenMasterIdentity').textContent=user?.username||user?.email||'';
+ $('hubUserLabel').textContent=user?(user.username||user.email):'';
+ document.querySelectorAll('.inchcape-switcher').forEach(el=>el.hidden=!!user&&user.role!=='owner'&&user.brands?.length===1);
  document.dispatchEvent(new Event('citroen:auth-changed'));
- $('citroenMasterOpen').hidden=!(user&&user.role==='owner'&&!user.mustChange);
- $('studioEdit').hidden=!(user&&!user.mustChange);
- const entry=$('citroenSidebarLogin');if(entry){entry.hidden=!!(user&&!user.mustChange);entry.textContent=user?.mustChange?'Completar seguridad':'Ingresar a Diseño';}
- $('citroenAuthLogout').hidden=!user;
- $('citroenMasterIdentity').textContent=user?user.email:'';
 }
 async function request(url,method='GET',body){
- const headers=method==='POST'?{'Content-Type':'application/json'}:{};
- const res=await fetch(url,{method,headers,credentials:'same-origin',cache:'no-store',...(body?{body:JSON.stringify(body)}:{})});
- let data;try{data=await res.json();}catch{data={error:'El servidor respondió sin datos.'};}
- if(!res.ok)throw new Error(data.error||'No fue posible completar la operación.');
- return data;
+ const r=await fetch(url,{method,headers:method==='POST'?{'Content-Type':'application/json'}:{},credentials:'same-origin',cache:'no-store',...(body?{body:JSON.stringify(body)}:{})});
+ let d;try{d=await r.json();}catch{throw Error('El servidor no respondió. Intenta de nuevo.');}
+ if(!r.ok)throw Error(d.error||'No se pudo completar la operación.');return d;
 }
-async function refresh(){
- try{
-  const result=await request('/api/auth');
-  user=result.authenticated?result.user:null;
- }catch{user=null;}
- publicState();return user;
-}
-function showLogin(){
- $('citroenAuthLoginPane').hidden=false;
- $('citroenAuthChangePane').hidden=true;
- $('citroenActivatePane').hidden=true;
- $('citroenAuthTitle').textContent='Acceso al modo Diseño';
- status('citroenAuthStatus','');
- open(ui.login);
-}
-function showActivate(){
- $('citroenAuthLoginPane').hidden=true;
- $('citroenAuthChangePane').hidden=true;
- $('citroenActivatePane').hidden=false;
- $('citroenAuthTitle').textContent='Activación del control maestro';
- status('citroenAuthStatus','Utiliza tu correo, la contraseña inicial y el código de activación privado.');
- open(ui.login);
-}
-async function activate(e){
- e.preventDefault();
- const f=e.currentTarget,data=new FormData(f);
- status('citroenAuthStatus','Activando cuenta de administrador…');
- try{
-  const res=await request('/api/auth','POST',{action:'activate',email:data.get('email'),password:data.get('password'),activationCode:data.get('activationCode')});
-  f.reset();user=res.user;publicState();showChange();
- }catch(ex){status('citroenAuthStatus',ex.message,true);}
-}
-function showChange(){
- $('citroenAuthLoginPane').hidden=true;
- $('citroenActivatePane').hidden=true;
- $('citroenAuthChangePane').hidden=false;
- $('citroenAuthTitle').textContent='Protege tu cuenta de administrador';
- status('citroenAuthStatus','La contraseña inicial debe cambiarse antes de entrar a Diseño.');
- open(ui.login);
-}
-function unlock(){
- if(!user||user.mustChange)return false;
- if(typeof window.CITROEN_STUDIO_UNLOCK!=='function'){status('citroenAuthStatus','El editor todavía no cargó. Actualiza la página.',true);return false;}
- window.CITROEN_STUDIO_UNLOCK();
- close(ui.login);return true;
-}
+async function refresh(){const d=await request('/api/auth');user=d.authenticated?d.user:null;publicState();return user;}
+function showLogin(){ $('citroenAuthLoginPane').hidden=false;$('citroenAuthChangePane').hidden=true;open('citroenAuthModal'); }
+function showChange(){ $('citroenAuthLoginPane').hidden=true;$('citroenAuthChangePane').hidden=false;open('citroenAuthModal'); }
+function unlock(){if(!canEdit())return false;window.CITROEN_STUDIO_UNLOCK?.();close('citroenAuthModal');return true;}
 async function requestEdit(){
- if(opening)return false;
- opening=true;
- try{
-  const latest=await request('/api/auth');user=latest.authenticated?latest.user:null;publicState();
-  if(user?.mustChange){showChange();return false;}
-  if(user)return unlock();
-  showLogin();return false;
- }catch(e){showLogin();status('citroenAuthStatus',e.message,true);return false;}
- finally{opening=false;}
+ if(opening)return false;opening=true;
+ try{await refresh();if(user?.mustChange){showChange();return false;}if(user)return unlock();showLogin();return false;}
+ catch(e){status('citroenAuthStatus',e.message,true);return false;}finally{opening=false;}
 }
-async function login(e){
- e.preventDefault();
- const form=e.currentTarget,values=new FormData(form);
- status('citroenAuthStatus','Comprobando acceso…');
- try{
-  const d=await request('/api/auth','POST',{action:'login',email:values.get('email'),password:values.get('password')});
-  form.querySelector('[name="password"]').value='';
-  user=d.user;publicState();
-  if(user.mustChange){showChange();return;}
-  unlock();
- }catch(ex){status('citroenAuthStatus',ex.message,true);}
-}
-async function changePassword(e){
- e.preventDefault();
- const form=e.currentTarget,d=new FormData(form);
- status('citroenAuthStatus','Guardando nueva contraseña…');
- try{
-  const answer=await request('/api/auth','POST',{action:'change-password',currentPassword:d.get('currentPassword'),newPassword:d.get('newPassword')});
-  user=answer.user;form.reset();publicState();unlock();
- }catch(ex){status('citroenAuthStatus',ex.message,true);}
-}
+async function login(e){e.preventDefault();const f=e.currentTarget,v=new FormData(f);try{const d=await request('/api/auth','POST',{action:'login',email:v.get('email'),password:v.get('password')});f.reset();user=d.user;publicState();if(user.mustChange)showChange();else unlock();}catch(e){status('citroenAuthStatus',e.message,true);}}
 async function logout(){
- try{await request('/api/auth','POST',{action:'logout'});}catch{}
- user=null;publicState();
- window.CITROEN_STUDIO_LOCK?.();
- close(ui.master);close(ui.login);
+ try{await request('/api/auth','POST',{action:'logout'});user=null;publicState();window.CITROEN_STUDIO_LOCK?.();location.replace('/login.html');}
+ catch(e){status('citroenMasterStatus',e.message,true);alert('No se pudo cerrar la sesión. Intenta nuevamente.');}
 }
-function makePassword(){
- const abc='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%';
- const random=new Uint32Array(20);crypto.getRandomValues(random);
- return [...random].map(n=>abc[n%abc.length]).join('');
+function resetEditor(){editing=null;const f=$('citroenNewEditorForm');f.reset();f.elements.email.readOnly=false;f.elements.password.required=true;$('userPasswordGroup').hidden=false;$('userFormTitle').textContent='Crear usuario';$('userSubmit').textContent='Crear usuario';$('userCancel').hidden=true;syncRole();}
+function syncRole(){const owner=$('citroenNewEditorForm').elements.role.value==='owner';$('userBrands').disabled=owner;}
+function editUser(u){
+ editing=u.email;const f=$('citroenNewEditorForm');f.elements.email.value=u.username||u.email;f.elements.email.readOnly=true;f.elements.role.value=u.role;f.elements.password.required=false;$('userPasswordGroup').hidden=true;
+ f.querySelectorAll('[name=brands]').forEach(el=>el.checked=u.brands?.includes(el.value));$('userFormTitle').textContent='Editar permisos';$('userSubmit').textContent='Guardar permisos';$('userCancel').hidden=false;syncRole();f.scrollIntoView?.({block:'nearest',behavior:'smooth'});
 }
-function rowForEditor(u){
+function row(u){
  const card=document.createElement('div');card.className='citroen-user-row';
- const who=document.createElement('div'),title=document.createElement('strong'),sub=document.createElement('small');
- title.textContent=u.email;sub.textContent=(u.role==='owner'?'Propietario · ':'Editor · ')+(u.active?'Activo':'Suspendido');
- who.append(title,sub);card.append(who);
- if(u.role!=='owner'){
-  const actions=document.createElement('div');actions.className='citroen-user-actions';
-  for(const [action,label] of [[u.active?'disable':'enable',u.active?'Suspender':'Activar'],['reset-password','Cambiar clave']]){
-   const btn=document.createElement('button');btn.type='button';btn.textContent=label;
-   btn.onclick=async()=>{
-    const input=action==='reset-password'?prompt('Escribe la nueva contraseña (mínimo 12 caracteres, letras y números):',makePassword()):null;
-    if(action==='reset-password'&&input===null)return;
-    if(action==='disable'&&!confirm('¿Suspender el acceso de '+u.email+'?'))return;
-    try{await request('/api/users','POST',{action,email:u.email,...(input?{password:input}:{})});status('citroenMasterStatus','Acceso actualizado.');await renderUsers();}
-    catch(e){status('citroenMasterStatus',e.message,true);}
-   };
-   actions.append(btn);
-  }
-  card.append(actions);
+ const who=document.createElement('div'),name=document.createElement('strong'),details=document.createElement('small');
+ name.textContent=u.username||u.email;details.textContent=({owner:'Administrador',editor:'Editor',viewer:'Lectura'}[u.role]||u.role)+' · '+(u.role==='owner'?'Todas las marcas':(u.brands||[]).map(b=>b==='citroen'?'Citroën':'Suzuki').join(', '))+' · '+(u.active?'Activo':'Inactivo');who.append(name,details);card.append(who);
+ const actions=document.createElement('div');actions.className='citroen-user-actions';
+ for(const [action,label] of [['update','Permisos'],['reset-password','Cambiar clave'],[u.active?'disable':'enable',u.active?'Desactivar':'Activar']]){
+  if(u.email===user?.email&&action==='disable')continue;
+  const button=document.createElement('button');button.type='button';button.textContent=label;
+  button.onclick=async()=>{
+   if(action==='update'){editUser(u);return;}
+   const password=action==='reset-password'?prompt('Nueva contraseña para '+(u.username||u.email)+' (4 a 128 caracteres):'):undefined;
+   if(action==='reset-password'&&password===null)return;
+   if(action==='disable'&&!confirm('¿Desactivar el acceso de '+(u.username||u.email)+'?'))return;
+   button.disabled=true;try{await request('/api/users','POST',{action,email:u.email,password});status('citroenMasterStatus','Acceso actualizado.');await renderUsers();}catch(e){status('citroenMasterStatus',e.message,true);}finally{button.disabled=false;}
+  };actions.append(button);
  }
- return card;
+ card.append(actions);return card;
 }
-async function renderUsers(){
- try{
-  const data=await request('/api/users');
-  $('citroenMasterUsers').replaceChildren(...data.users.map(rowForEditor));
- }catch(e){status('citroenMasterStatus',e.message,true);}
+async function renderUsers(){const d=await request('/api/users');$('citroenMasterUsers').replaceChildren(...d.users.map(row));}
+async function showMaster(){try{await refresh();if(!isOwner())return;resetEditor();status('citroenMasterStatus','');open('citroenMasterModal');await renderUsers();}catch(e){status('citroenMasterStatus',e.message,true);}}
+async function saveUser(e){
+ e.preventDefault();const f=e.currentTarget,v=new FormData(f),button=$('userSubmit');button.disabled=true;status('citroenMasterStatus','Guardando usuario…');
+ try{await request('/api/users','POST',{action:editing?'update':'create',email:editing||v.get('email'),username:v.get('email'),password:v.get('password'),role:v.get('role'),brands:v.getAll('brands')});resetEditor();status('citroenMasterStatus','Usuario guardado.');await renderUsers();}
+ catch(e){status('citroenMasterStatus',e.message,true);}finally{button.disabled=false;}
 }
-async function showMaster(){
- const fresh=await refresh();
- if(!fresh||fresh.role!=='owner'){showLogin();return;}
- if(fresh.mustChange){showChange();return;}
- status('citroenMasterStatus','');
- open(ui.master);await renderUsers();
-}
-async function createEditor(e){
- e.preventDefault();
- const f=e.currentTarget,values=new FormData(f);
- status('citroenMasterStatus','Creando usuario…');
- try{
-  await request('/api/users','POST',{action:'create',email:values.get('email'),password:values.get('password')});
-  f.reset();status('citroenMasterStatus','Editor creado. Comparte su correo y contraseña por un canal seguro.');
-  await renderUsers();
- }catch(e){status('citroenMasterStatus',e.message,true);}
-}
-async function checkSessionDuringEdit(){
- if(!$('c3Dashboard')?.classList.contains('studio-edit-on'))return;
- const wasLoggedIn=!!user,latest=await refresh();
- if(wasLoggedIn&&!latest){window.CITROEN_STUDIO_LOCK?.();status('citroenAuthStatus','Tu sesión venció o tu cuenta fue suspendida. Vuelve a iniciar sesión.',true);}
-}
+async function check(){try{await refresh();if(!user){window.CITROEN_STUDIO_LOCK?.();location.replace('/login.html?expired=1');}}catch{window.CITROEN_STUDIO_LOCK?.();location.replace('/login.html?expired=1');}}
 function wire(){
- $('citroenActivateLink').onclick=showActivate;
- $('citroenPasteActivation').onclick=async()=>{try{const value=await navigator.clipboard.readText();const el=$('citroenActivateForm').querySelector('[name="activationCode"]');el.value=value.trim();status('citroenAuthStatus','Código pegado. Comprueba el correo y la clave inicial.');}catch{status('citroenAuthStatus','Tu navegador no permitió pegar automáticamente. Usa Ctrl+V o Cmd+V en el campo.',true);}};
- $('citroenSidebarLogin').onclick=()=>requestEdit();
- $('citroenBackLogin').onclick=showLogin;
- $('citroenActivateForm').addEventListener('submit',activate);
- $('citroenLoginForm').addEventListener('submit',login);
- $('citroenChangeForm').addEventListener('submit',changePassword);
- $('citroenNewEditorForm').addEventListener('submit',createEditor);
- $('citroenAuthClose').onclick=()=>close(ui.login);
- $('citroenMasterClose').onclick=()=>close(ui.master);
- $('citroenMasterOpen').onclick=()=>showMaster().catch(e=>status('citroenMasterStatus',e.message,true));
- $('citroenAuthLogout').onclick=logout;
- $('citroenMasterLogout').onclick=logout;
- $('citroenGeneratePassword').onclick=()=>{$('citroenNewEditorForm').querySelector('[name="password"]').value=makePassword();};
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){close(ui.login);close(ui.master);}});
- refresh();
- // Revalidate server permissions while editing. All sensitive master actions check again server-side.
- window.setInterval(()=>checkSessionDuringEdit().catch(()=>{}),90000);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkSessionDuringEdit().catch(()=>{});});
+ $('citroenLoginForm').onsubmit=login;$('citroenSidebarLogin').onclick=requestEdit;
+ $('citroenAuthClose').onclick=()=>close('citroenAuthModal');$('citroenMasterClose').onclick=()=>close('citroenMasterModal');$('citroenMasterOpen').onclick=showMaster;
+ $('citroenAuthLogout').onclick=logout;$('citroenMasterLogout').onclick=logout;$('citroenNewEditorForm').onsubmit=saveUser;$('userCancel').onclick=resetEditor;$('citroenNewEditorForm').elements.role.onchange=syncRole;
+ $('citroenGeneratePassword').onclick=()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);$('citroenNewEditorForm').elements.password.value=Array.from(a,n=>'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'[n%55]).join('');};
+ $('citroenChangeForm').onsubmit=async e=>{e.preventDefault();const v=new FormData(e.currentTarget);try{const d=await request('/api/auth','POST',{action:'change-password',currentPassword:v.get('currentPassword'),newPassword:v.get('newPassword')});user=d.user;publicState();e.currentTarget.reset();unlock();}catch(e){status('citroenAuthStatus',e.message,true);}};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){close('citroenAuthModal');close('citroenMasterModal');}});
+ check().then(()=>{if(location.hash==='#usuarios'&&isOwner())showMaster();});setInterval(check,90000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
 }
-window.CITROEN_ACCESS={identity:()=>user?.email||null,requestEdit,canEdit:()=>Boolean(user&&!user.mustChange),isOwner:()=>Boolean(user&&!user.mustChange&&user.role==='owner'),logout,showMaster};
+window.CITROEN_ACCESS={identity:()=>user?.username||user?.email||null,requestEdit,canEdit,isOwner,logout,showMaster};
 document.addEventListener('DOMContentLoaded',wire);
 })();

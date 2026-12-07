@@ -73,6 +73,8 @@ jobs:
         run: node scripts/smoke-style.cjs
       - name: Browser-like chart gallery and vehicle photo editor
         run: node scripts/smoke-gallery.cjs
+      - name: Server brand authorization and user management
+        run: node --test scripts/test-brand-access.mjs
       - name: Browser-like secured Design authentication and master users
         run: node scripts/smoke-access.cjs
       - name: Public page builder, creatives, insights, filter and free-canvas regression
