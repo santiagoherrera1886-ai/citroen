@@ -38,7 +38,7 @@ function condition(row,d,setting={},ref=today()){
  let match=true;
  if(d.type==='date'||d.type==='relative'){
   const period=d.type==='relative'?range(setting.preset??d.preset,ref):{start:setting.start??d.start,end:setting.end??d.end};
-  match=(!period.start&&!period.end)||(date(String(raw||'').slice(0,10))&&(!period.start||raw>=period.start)&&(!period.end||raw<=period.end));
+  if(row?.monthlyPeriod){const p=row.monthlyPeriod;match=(!period.start||period.start<=p.start)&&(!period.end||period.end>=p.end);}else match=(!period.start&&!period.end)||(date(String(raw||'').slice(0,10))&&(!period.start||raw>=period.start)&&(!period.end||raw<=period.end));
  }else if(d.type==='number'||d.type==='slider'){
   const n=Number(raw),lo=setting.min??d.min,hi=setting.max??d.max;
   match=raw!=null&&Number.isFinite(n)&&(lo==null||n>=lo)&&(hi==null||n<=hi);

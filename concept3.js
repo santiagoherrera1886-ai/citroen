@@ -20,7 +20,7 @@ const add=(rows,i)=>rows.reduce((a,r)=>a+(r.v[i]||0),0);
 const norm=s=>String(s||'').trim().toUpperCase();
 const isVehicle=r=>cars.some(m=>norm(m.model)===norm(r.model));
 const filter=(rows,card='',commercialOnly=true)=>{
- const basic=rows.filter(r=>(!commercialOnly||isVehicle(r))&&(!state.month||r.month===state.month)&&(!state.model||norm(r.model)===norm(state.model))&&(!state.territory||r.territory===state.territory)&&(!state.dateStart||(r.date?r.date>=state.dateStart:r.month+'-31'>=state.dateStart))&&(!state.dateEnd||(r.date?r.date<=state.dateEnd:r.month+'-01'<=state.dateEnd)));
+ const basic=rows.filter(r=>(!state.monthlyPeriod||r.month!==state.monthlyPeriod.month||((!state.dateStart||state.dateStart<=state.monthlyPeriod.start)&&(!state.dateEnd||state.dateEnd>=state.monthlyPeriod.end)))&&(!commercialOnly||isVehicle(r))&&(!state.month||r.month===state.month)&&(!state.model||norm(r.model)===norm(state.model))&&(!state.territory||r.territory===state.territory)&&(!state.dateStart||(r.date?r.date>=state.dateStart:r.month+'-31'>=state.dateStart))&&(!state.dateEnd||(r.date?r.date<=state.dateEnd:r.month+'-01'<=state.dateEnd)));
  return window.CITROEN_FILTER_ENGINE?.filter(basic,'resumen',card)||basic;
 };
 const opt=(value,label)=>`<option value="${esc(value)}">${esc(label)}</option>`;
@@ -143,7 +143,7 @@ function unpackCampaignDays(pack){
  const d=pack.dictionaries;
  const days=pack.daily.map(r=>({
   date:d.dates[r[0]],month:d.dates[r[0]].slice(0,7),campaign:d.campaigns[r[1]],
-  account:d.accounts[r[2]],model:d.models[r[3]],territory:d.territories[r[4]],platform:'Meta Ads',v:r.slice(5)
+  account:d.accounts[r[2]],model:d.models[r[3]],territory:d.territories[r[4]],platform:'Meta Ads',v:r.slice(5),monthlyPeriod:pack.monthly_period?.month===d.dates[r[0]].slice(0,7)?pack.monthly_period:null
  }));
  if(!days.length||days.some(x=>!x.date||!x.campaign||x.v.length!==7))return null;
  const sums=Array(7).fill(0);
@@ -153,7 +153,7 @@ function unpackCampaignDays(pack){
   const map=new Map();
   for(const r of days){
    const id=JSON.stringify(keys.map(k=>r[k]));
-   if(!map.has(id))map.set(id,{...Object.fromEntries(keys.map(k=>[k,r[k]])),platform:'Meta Ads',v:[0,0,0,0,0,0,0]});
+   if(!map.has(id))map.set(id,{...Object.fromEntries(keys.map(k=>[k,r[k]])),platform:'Meta Ads',monthlyPeriod:r.monthlyPeriod||null,v:[0,0,0,0,0,0,0]});
    const group=map.get(id);for(let j=0;j<7;j++)group.v[j]+=(r.v[j]||0);
   }
   return [...map.values()];
@@ -280,7 +280,7 @@ function performanceTable(){
    (periods.has('2026-11')?'Noviembre: presupuesto y metas de Seguimiento 2.0. ':'')+(periods.has('2026-12')?'Diciembre: Estructura V1, metas por modelo y región; sin distribución por vitrina individual. Sin ejecución donde no hay registros. ':'')+
    ([...periods].some(m=>m<'2026-11')?'Enero–octubre: distribución referencial del plan por modelo según gasto Meta; sin metas territoriales aprobadas. ':'')+
    (!state.campaignDays?.length?' Fuente mensual: los rangos diarios parciales no pueden atribuirse con exactitud.':'')+
-   (state.campaignDays?.length?' Fuente diaria hasta '+state.dateMax+'.':'')+
+   (state.monthlyPeriod?' Diciembre: acumulado 1–14 dic, no hay desglose diario ni por anuncio. Rangos que no abarcan todo el corte excluyen diciembre.':state.campaignDays?.length?' Fuente diaria hasta '+state.dateMax+'.':'')+
    (rows.some(x=>x.target==null)?' Algunas metas se muestran como — por falta de referencia.':'');
  }
 }
@@ -301,6 +301,7 @@ function applyDateRange(){
  }
  state.dateStart=preset.value==='all'?'':rawStart;
  state.dateEnd=preset.value==='all'?'':rawEnd;
+ if(state.monthlyPeriod&&rawEnd>=state.monthlyPeriod.start&&rawStart<=state.monthlyPeriod.end&&(rawStart>state.monthlyPeriod.start||rawEnd<state.monthlyPeriod.end)&&preset.value!=='all'){const error=$('c3DateValidation');if(error)error.textContent='Diciembre solo tiene corte acumulado 1–14. Selecciona un rango que incluya todo ese período.';state.dateStart='';state.dateEnd='';return;}
  if(drop)drop.open=false;
  syncDateControl();render();
 }
@@ -627,7 +628,7 @@ function installActual(plan,daily,detail){
  const actual=actualData(daily,detail);
  const pack=detail.daily_campaigns?{...detail,schema:'citroen-meta-campaign-day/2026-v1',daily:detail.daily_campaigns}:state.campaignArchive;
  const current=pack?.classification_version==='commercial-location/v4'&&pack.date_max>=daily.date_max?unpackCampaignDays(pack):null;
- state.plan=plan;state.dateMin=current?.dateMin||daily.date_min;state.dateMax=current?.dateMax||daily.date_max;state.rows=current?.rows||actual.rows;state.campaigns=current?.campaigns||actual.campaigns;state.campaignDays=current?.campaignDays||[];
+ state.monthlyPeriod=daily.monthly_period||null;state.plan=plan;state.dateMin=current?.dateMin||daily.date_min;state.dateMax=current?.dateMax||daily.date_max;state.rows=current?.rows||actual.rows;state.campaigns=current?.campaigns||actual.campaigns;state.campaignDays=current?.campaignDays||[];
  const monthNames=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
  for(const m of [...new Set(state.rows.map(r=>r.month))].sort())if(!months.includes(m)){months.push(m);labels.push(monthNames[Number(m.slice(5))-1]);}
  $('c3Month').innerHTML=opt('','2026 · enero a diciembre')+months.map((m,i)=>opt(m,labels[i]+' 2026')).join('');
@@ -635,7 +636,7 @@ function installActual(plan,daily,detail){
  $('c3Model').innerHTML=opt('','Todos los modelos')+[...modelOptions.values()].sort().map(m=>opt(m,m)).join('');
  $('c3Territory').innerHTML=opt('','Todas las sedes / grupos')+[...new Set([...state.rows.filter(isVehicle).map(r=>r.territory),...(window.CITROEN_DECEMBER_PLAN?.groups||[]).map(r=>r.territory)])].sort().map(t=>opt(t,t)).join('');
  for(const [id,key] of [['c3Month','month'],['c3Model','model'],['c3Territory','territory']]){if([...$(id).options].some(o=>o.value===state[key]))$(id).value=state[key];else state[key]='';}
- const footnote=$('campaignSourceFootnote');if(footnote)footnote.textContent='FUENTES · '+(current?current.source:daily.source)+' · '+state.dateMin+' a '+state.dateMax+' · '+(current?current.count:daily.rows_source)+' registros fuente. Diciembre: metas de Estructura V1; noviembre: Seguimiento 2.0. Enero–octubre: plan 2026 y asignaciones referenciales por sede. Resumen de vehículos; posventa y pruebas por separado. Leads = formularios + conversaciones (eventos no únicos).';
+ const footnote=$('campaignSourceFootnote');if(footnote)footnote.textContent='FUENTES · '+(current?current.source:daily.source)+' · '+state.dateMin+' a '+state.dateMax+' · '+(current?current.count:daily.rows_source)+' grupos representados. Diciembre: metas de Estructura V1; noviembre: Seguimiento 2.0. Enero–octubre: plan 2026 y asignaciones referenciales por sede. Resumen de vehículos; posventa y pruebas por separado. Leads = formularios + conversaciones (eventos no únicos).';
  state.ready=true;syncDateControl();render();
 }
 function wire(){

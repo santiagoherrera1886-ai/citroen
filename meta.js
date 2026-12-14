@@ -81,7 +81,7 @@
   function quality(){
     const vals=[
       ['OK','Conciliación','Las '+number(dailyFile.rows_source)+' filas de la fuente están representadas. Las métricas concilian entre las vistas.'],
-      ['OK','Período','Desde '+dailyFile.date_min+' hasta '+dailyFile.date_max+'. La fecha de sincronización no cambia la fecha de los datos.'],
+      ['OK','Período','Desde '+dailyFile.date_min+' hasta '+dailyFile.date_max+'. La fecha de sincronización no cambia la fecha de los datos.'+(dailyFile.monthly_period?' Diciembre es acumulado 1–14 dic por conjunto; no es un reporte diario ni por anuncio.':'')],
       ['ATENCIÓN','Leads vs conversaciones','On-Facebook leads ('+number(dailyFile.totals[1])+') y Messaging conversations started ('+number(dailyFile.totals[2])+') son eventos distintos. No se fusionan en leads únicos.'],
       ['ATENCIÓN','Alcance no deduplicable','La suma de reach no equivale a usuarios únicos. Registros con alcance no numérico: '+number(dailyFile.warning_reach_nonnum||0)+'.'],
       ['ATENCIÓN','Clasificación por campaña','Etiquetas comerciales del nombre de campaña; los conjuntos y anuncios no se usan para asignar ciudades.'],
@@ -96,7 +96,7 @@
     const filteredDays=days.filter(r=>isMonth(r,filter));
     const filteredCreatives=ads.filter(r=>isMonth(r,filter));
     const filteredCamp=campaigns.filter(r=>isMonth(r,filter));
-    $('metaFilterContext').textContent=`${number(filteredDays.length)} grupos diarios · ${number(filteredCamp.length)} registros mensuales de campaña · ${number(filteredCreatives.length)} agrupaciones de anuncios · Fuente completa: ${number(dailyFile.rows_source)} filas · Datos reales de Meta Ads.`;
+    $('metaFilterContext').textContent=`${number(filteredDays.length)} grupos por período · ${number(filteredCamp.length)} registros mensuales de campaña · ${number(filteredCreatives.length)} agrupaciones (diciembre: conjuntos sin detalle de anuncio) · Fuente completa: ${number(dailyFile.rows_source)} filas · Datos reales de Meta Ads.`;
     kpis(filteredDays);timeline(filteredDays,filter);charts(filteredDays,filteredCreatives);
     campaignsTable(filteredCamp,filter.campaignSearch);adsTable(filteredCreatives,filter.adSearch);
     quality();
