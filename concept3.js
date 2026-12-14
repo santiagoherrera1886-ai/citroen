@@ -185,7 +185,7 @@ function performanceTable(){
   entry.model=model;entry.location=location;entry.campaigns.add(r.campaign);entry.hasActual=true;
   entry.spend+=(r.v[0]||0);entry.leads+=(r.v[1]||0)+(r.v[2]||0);
   if(['2026-11','2026-12'].includes(r.month)){
-   if(!entry.officialMonths?.has(r.month)){entry.budgetKnown=false;entry.targetKnown=false;}
+   if(r.month==='2026-12'&&location==='Atribución de campañas anteriores'){entry.residual=true;}else if(!entry.officialMonths?.has(r.month)){entry.budgetKnown=false;entry.targetKnown=false;}
   }
   else if(hasCommercialFilter()){entry.budgetKnown=false;entry.targetKnown=false;}
   else{
@@ -221,7 +221,7 @@ function performanceTable(){
  if(locationSelect?.value)rows=rows.filter(x=>x.location===locationSelect.value);
  const ordered=sort?.value||'location';
  // Commercial sequence from Seguimiento 2.0, column I. Unknown historical groups follow alphabetically.
- const locationOrder=['AON','País WSP','Cundinamarca','Antioquia','Valle del Cauca','Bogotá','Medellín','Cali','Bogotá WSP LKL','Bogotá WSP','Boyacá WSP','Villavicencio WSP','Córdoba WSP','Eje Cafetero','Paloquemao WSP','Bulevar WSP','Ayura WSP','Autozen WSP','Autamas WSP','Autopacífico WSP','Florida WSP','Calle 13 Bogotá','Calle 26 Bogotá','Calle 72 Bogotá','Centro Mayor','Autoeuropa','Paloquemao','Comagro 30','Fersautos','DG Andina'];
+ const locationOrder=["Todo el país","Cundinamarca · Bogotá","Antioquia · Medellín–Pereira–Manizales","Valle del Cauca · Cali–Palmira","Bogotá concesionarios","Atribución de campañas anteriores"].concat(['AON','País WSP','Cundinamarca','Antioquia','Valle del Cauca','Bogotá','Medellín','Cali','Bogotá WSP LKL','Bogotá WSP','Boyacá WSP','Villavicencio WSP','Córdoba WSP','Eje Cafetero','Paloquemao WSP','Bulevar WSP','Ayura WSP','Autozen WSP','Autamas WSP','Autopacífico WSP','Florida WSP','Calle 13 Bogotá','Calle 26 Bogotá','Calle 72 Bogotá','Centro Mayor','Autoeuropa','Paloquemao','Comagro 30','Fersautos','DG Andina']);
  const modelOrder=['BERLINGO','C3 MAX','AIRCROSS MAX','C3','Basalt','Aircross'];
  const rank=(list,value)=>{const i=list.findIndex(x=>norm(x)===norm(value));return i<0?list.length:i;};
  const byLocation=(a,b)=>rank(locationOrder,a)-rank(locationOrder,b)||a.localeCompare(b,'es');
@@ -246,6 +246,7 @@ function performanceTable(){
   t.variance=t.projectedCpl>0&&t.actualCpl!=null?100*(t.actualCpl/t.projectedCpl-1):null;
   return t;
  };
+ const decemberLocations={"Todo el país":"WhatsApp · Always On · cobertura nacional","Cundinamarca · Bogotá":"Regiones · Formulario · Bogotá","Antioquia · Medellín–Pereira–Manizales":"Regiones · Formulario · Medellín, Pereira y Manizales","Valle del Cauca · Cali–Palmira":"Regiones · Formulario · Cali y Palmira","Bogotá concesionarios":"WhatsApp · Calle 13, Calle 26, Calle 72, San Autos y Paloquemao","Atribución de campañas anteriores":"Resultados sin inversión de diciembre · fuera de la estructura vigente"};
  const renderModel=x=>{
   const displayModel=x.model.replace(/\bCITROEN\b/ig,'Citroën');
   const modelLabel=cars.some(m=>norm(m.model)===norm(displayModel))?'Citroën '+displayModel:displayModel;
@@ -254,7 +255,7 @@ function performanceTable(){
  // All matching branches remain visible; no spend-based truncation or split location blocks.
  tbody.innerHTML=rows.length?locations.map(location=>{
   const entries=sections.get(location);
-  return '<tr class="c3-performance-location-total"><th scope="row" colspan="2"><strong>'+esc(location)+'</strong><span class="c3-table-month-note">Subtotal · '+entries.length+' modelo(s)</span></th>'+cells(totalsFor(entries))+'</tr>'+entries.map(renderModel).join('');
+  return '<tr class="c3-performance-location-total"><th scope="row" colspan="2"><strong>'+esc(location)+'</strong><span class="c3-table-month-note">'+(decemberLocations[location]?esc(decemberLocations[location])+' · ':'')+'Subtotal · '+entries.length+' modelo(s)</span></th>'+cells(totalsFor(entries))+'</tr>'+entries.map(renderModel).join('');
  }).join(''):'<tr><td colspan="11" class="c3-table-empty">No hay registros para estos filtros.</td></tr>';
  const t={
   spend:rows.some(x=>x.spend!=null)?rows.reduce((s,x)=>s+(x.spend||0),0):null,
@@ -277,7 +278,7 @@ function performanceTable(){
  const notes=$('c3PerformanceNotes');
  if(notes){
   notes.textContent='Leads = formularios + conversaciones (eventos, no personas únicas). Sedes según campaña + conjunto de concesionario para Calle 13, Calle 26 y Calle 72; no geolocalización de usuarios. '+
-   (periods.has('2026-11')?'Noviembre: presupuesto y metas de Seguimiento 2.0. ':'')+(periods.has('2026-12')?'Diciembre: Estructura V1, metas por modelo y región; sin distribución por vitrina individual. Sin ejecución donde no hay registros. ':'')+
+   (periods.has('2026-11')?'Noviembre: presupuesto y metas de Seguimiento 2.0. ':'')+(periods.has('2026-12')?'Diciembre: estructura oficial de cinco grupos comerciales; Bogotá formularios se distingue de Bogotá concesionarios WhatsApp. La atribución anterior sin inversión se conserva separada, sin presupuesto nuevo. No se reparte por vitrina individual. ':'')+
    ([...periods].some(m=>m<'2026-11')?'Enero–octubre: distribución referencial del plan por modelo según gasto Meta; sin metas territoriales aprobadas. ':'')+
    (!state.campaignDays?.length?' Fuente mensual: los rangos diarios parciales no pueden atribuirse con exactitud.':'')+
    (state.monthlyPeriod?' Diciembre: acumulado 1–14 dic, no hay desglose diario ni por anuncio. Rangos que no abarcan todo el corte excluyen diciembre.':state.campaignDays?.length?' Fuente diaria hasta '+state.dateMax+'.':'')+
@@ -614,8 +615,20 @@ function decisionTables(rows){
  $('c3DealerOpportunities').innerHTML=dealers.length?'<div class="c3-reference-average">CPL ponderado de concesionarios <b>'+money(bench)+'</b></div>'+table(['Concesionario','Consumo','Leads','Click to WhatsApp*','CPL','Desviación vs. sedes','Acción sugerida'],dealerRows.map(d=>row(d.name,[money(d.spend),num(d.leads),num(d.wsp),money(d.cost),formatPercent(d.delta),advice(d)])).join('')):blank;
 }
 
+function syncTerritories(){
+ const select=$('c3Territory');if(!select||!state.plan)return;
+ const periods=planPeriods();
+ const values=new Set(state.rows.filter(r=>isVehicle(r)&&periods.includes(r.month)&&(!state.model||norm(r.model)===norm(state.model))).map(r=>r.territory));
+ for(const m of periods.filter(m=>m==='2026-11'||m==='2026-12'))for(const g of ((m==='2026-12'?window.CITROEN_DECEMBER_PLAN:window.CITROEN_NOVEMBER_PLAN)?.groups||[]))if(!state.model||norm(g.model)===norm(state.model))values.add(g.territory);
+ const order=["Todo el país","Cundinamarca · Bogotá","Antioquia · Medellín–Pereira–Manizales","Valle del Cauca · Cali–Palmira","Bogotá concesionarios","Atribución de campañas anteriores"],rank=x=>order.includes(x)?order.indexOf(x):99;
+ const opts=[...values].sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b,'es'));
+ if(state.territory&&!values.has(state.territory))state.territory='';
+ select.innerHTML=opt('','Todas las ubicaciones / grupos')+opts.map(t=>opt(t,t)).join('');
+ select.value=state.territory;
+}
 function render(){
  if(!state.ready)return;
+ syncTerritories();
  const rows=filter(state.rows);
  setKpis(rows);
  const dec=rows.filter(r=>r.month==='2026-12');const decEvents=add(dec,1)+add(dec,2);let decNote=$('c3DecemberAttribution');if(!decNote){decNote=document.createElement('p');decNote.id='c3DecemberAttribution';decNote.className='c3-chart-footnote';$('c3Context')?.after(decNote);}decNote.hidden=!(decEvents>0&&add(dec,0)===0);decNote.textContent=decNote.hidden?'':'Diciembre · '+num(decEvents)+' eventos reportados sin consumo registrado; proceden de campañas anteriores en el corte al 03/12. CPL no interpretable hasta registrar inversión.';
@@ -634,7 +647,7 @@ function installActual(plan,daily,detail){
  $('c3Month').innerHTML=opt('','2026 · enero a diciembre')+months.map((m,i)=>opt(m,labels[i]+' 2026')).join('');
  const modelOptions=new Map(cars.map(m=>[norm(m.model),m.model]));
  $('c3Model').innerHTML=opt('','Todos los modelos')+[...modelOptions.values()].sort().map(m=>opt(m,m)).join('');
- $('c3Territory').innerHTML=opt('','Todas las sedes / grupos')+[...new Set([...state.rows.filter(isVehicle).map(r=>r.territory),...(window.CITROEN_DECEMBER_PLAN?.groups||[]).map(r=>r.territory)])].sort().map(t=>opt(t,t)).join('');
+ syncTerritories();
  for(const [id,key] of [['c3Month','month'],['c3Model','model'],['c3Territory','territory']]){if([...$(id).options].some(o=>o.value===state[key]))$(id).value=state[key];else state[key]='';}
  const footnote=$('campaignSourceFootnote');if(footnote)footnote.textContent='FUENTES · '+(current?current.source:daily.source)+' · '+state.dateMin+' a '+state.dateMax+' · '+(current?current.count:daily.rows_source)+' grupos representados. Diciembre: metas de Estructura V1; noviembre: Seguimiento 2.0. Enero–octubre: plan 2026 y asignaciones referenciales por sede. Resumen de vehículos; posventa y pruebas por separado. Leads = formularios + conversaciones (eventos no únicos).';
  state.ready=true;syncDateControl();render();
@@ -645,7 +658,7 @@ function wire(){
  const hero=$('c3HeroCar');hero.onerror=()=>{hero.style.display='none';hero.parentElement.classList.add('no-photo');};
  $('c3Explore').onclick=()=>$('c3ComparePanel').scrollIntoView({behavior:'smooth',block:'center'});
  for(const btn of document.querySelectorAll('[data-c3-jump]'))btn.onclick=()=>{if(btn.dataset.c3Jump==='campanas'){state.allCampaigns=!state.allCampaigns;campaigns();btn.textContent=state.allCampaigns?'Ver principales ↑':'Ver todas →';btn.setAttribute('aria-expanded',String(state.allCampaigns));}};
- for(const [id,key] of [['c3Month','month'],['c3Model','model'],['c3Territory','territory']])$(id).onchange=e=>{state[key]=e.target.value;render();};
+ for(const [id,key] of [['c3Month','month'],['c3Model','model'],['c3Territory','territory']])$(id).onchange=e=>{state[key]=e.target.value;if(key==='month')state.territory='';render();};
   const reset=$('c3ResetFilters');if(reset)reset.onclick=()=>{state.month='';state.model='';state.territory='';state.dateStart='';state.dateEnd='';state.performanceLimit=25;for(const id of ['c3Month','c3Model','c3Territory'])$(id).value='';if($('c3DatePreset'))$('c3DatePreset').value='all';if($('c3DateDropdown'))$('c3DateDropdown').open=false;if(window.CITROEN_FILTER_ENGINE){window.CITROEN_FILTER_ENGINE.reset();window.CITROEN_FILTER_ENGINE.render('lkGlobalFilters','resumen');}syncDateControl();render();};
   const advanced=$('lkGlobalFilters'),advancedToggle=$('c3AdvancedToggle');
   if(advanced){

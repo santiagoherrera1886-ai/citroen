@@ -71,12 +71,12 @@
   function campaignsTable(rows,search){
     filteredCampaigns=rows.filter(r=>(r.campaign+' '+r.model+' '+r.account+' '+r.territory).toLowerCase().includes(search)).sort((a,b)=>b.metrics[0]-a.metrics[0]);
     $('metaCampaignCount').textContent=`${number(filteredCampaigns.length)} agrupaciones · ${new Set(filteredCampaigns.map(r=>r.campaign)).size} campañas`;
-    $('metaCampaignRows').innerHTML=filteredCampaigns.length?filteredCampaigns.slice(0,135).map(r=>`<tr><td>${escapeHtml(monthsLabels[r.month])}</td><td>${escapeHtml(r.account)}</td><td>${escapeHtml(r.model)}</td><td title="${escapeHtml(r.campaign)}">${escapeHtml(window.CITROEN_CAMPAIGN_NAMING.campaignDimensions(r.campaign).label)}</td><td>${money(r.metrics[0])}</td><td>${number(r.metrics[1])}</td><td>${number(r.metrics[2])}</td><td>${number(r.metrics[3])}</td><td>${number(r.metrics[4])}</td><td>${r.metrics[1]>0?money(r.metrics[0]/r.metrics[1]):'—'}</td></tr>`).join(''):'<tr><td colspan="10" class="table-empty">No hay campañas para el filtro seleccionado.</td></tr>';
+    $('metaCampaignRows').innerHTML=filteredCampaigns.length?filteredCampaigns.slice(0,135).map(r=>`<tr><td>${escapeHtml(monthsLabels[r.month])}</td><td>${escapeHtml(r.account)}</td><td>${escapeHtml(r.model)}</td><td title="${escapeHtml(r.campaign)}">${escapeHtml(r.month==='2026-12'&&r.campaign.includes('full-range')?r.model+' · '+r.territory:window.CITROEN_CAMPAIGN_NAMING.campaignDimensions(r.campaign).label)}</td><td>${money(r.metrics[0])}</td><td>${number(r.metrics[1])}</td><td>${number(r.metrics[2])}</td><td>${number(r.metrics[3])}</td><td>${number(r.metrics[4])}</td><td>${r.metrics[1]>0?money(r.metrics[0]/r.metrics[1]):'—'}</td></tr>`).join(''):'<tr><td colspan="10" class="table-empty">No hay campañas para el filtro seleccionado.</td></tr>';
   }
   function adsTable(rows,search){
     filteredAds=rows.filter(r=>(r.campaign+' '+r.adset+' '+r.ad+' '+r.model+' '+r.account).toLowerCase().includes(search)).sort((a,b)=>b.metrics[0]-a.metrics[0]);
     $('metaAdCount').textContent=`${number(filteredAds.length)} anuncios/conjuntos agregados`;
-    $('metaAdRows').innerHTML=filteredAds.length?filteredAds.slice(0,130).map(r=>`<tr><td>${escapeHtml(monthsLabels[r.month])}</td><td>${escapeHtml(r.model)}</td><td title="${escapeHtml(r.campaign)}">${escapeHtml(window.CITROEN_CAMPAIGN_NAMING.campaignDimensions(r.campaign).label)}</td><td title="${escapeHtml(r.adset)}">${escapeHtml(r.adset)}</td><td>${escapeHtml(r.ad)}</td><td>${money(r.metrics[0])}</td><td>${number(r.metrics[1])}</td><td>${number(r.metrics[2])}</td><td>${number(r.metrics[3])}</td><td>${number(r.metrics[4])}</td></tr>`).join(''):'<tr><td colspan="10" class="table-empty">Sin anuncios para esta búsqueda.</td></tr>';
+    $('metaAdRows').innerHTML=filteredAds.length?filteredAds.slice(0,130).map(r=>`<tr><td>${escapeHtml(monthsLabels[r.month])}</td><td>${escapeHtml(r.model)}</td><td title="${escapeHtml(r.campaign)}">${escapeHtml(r.month==='2026-12'&&r.campaign.includes('full-range')?r.model+' · '+r.territory:window.CITROEN_CAMPAIGN_NAMING.campaignDimensions(r.campaign).label)}</td><td title="${escapeHtml(r.adset)}">${escapeHtml(r.adset)}</td><td>${escapeHtml(r.ad)}</td><td>${money(r.metrics[0])}</td><td>${number(r.metrics[1])}</td><td>${number(r.metrics[2])}</td><td>${number(r.metrics[3])}</td><td>${number(r.metrics[4])}</td></tr>`).join(''):'<tr><td colspan="10" class="table-empty">Sin anuncios para esta búsqueda.</td></tr>';
   }
   function quality(){
     const vals=[
@@ -92,6 +92,7 @@
   }
   function render(){
     if(!fileReady)return;
+    const month=$('metaMonth').value;selectOptions('metaTerritory',[...new Set(days.filter(r=>!month||r.month===month).map(r=>r.territory))].sort((a,b)=>a.localeCompare(b,'es')),'Todas las ubicaciones');
     const filter=filterValues();
     const filteredDays=days.filter(r=>isMonth(r,filter));
     const filteredCreatives=ads.filter(r=>isMonth(r,filter));

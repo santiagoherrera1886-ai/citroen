@@ -21,7 +21,7 @@ function mount(){
  const section=document.createElement('section');section.id='c3ReferenceCharts';section.className='c3-advanced-analytics c3-reference-charts';
  section.innerHTML=`<div class="c3-analytics-header"><div><span class="c3-analytics-eyebrow">ANÁLISIS / INVERSIÓN Y EFICIENCIA</span><h2>De la inversión al resultado.</h2><p>Evolución, participación y eficiencia del portafolio · conectadas a tus filtros.</p></div><span class="c3-coverage-tag" id="c3ReferenceCoverage"></span></div>
  <div class="c3-analytics-grid">
-  <article class="c3-analytics-card c3-analytics-wide"><div class="c3-analytics-title"><div><span>05 / EVOLUCIÓN</span><h3>Inversión vs. leads</h3></div><div class="c3-analytics-legend"><b class="c3-legend-leads"></b>Inversión COP <b class="c3-legend-cpl"></b>Leads</div></div><div id="c3SpendLeadsChart" class="c3-analytics-svg-wrap"></div><p class="c3-analytics-foot">Escalas independientes. Al seleccionar un mes se muestra la evolución diaria hasta el último registro disponible.</p></article>
+  <article class="c3-analytics-card c3-analytics-wide"><div class="c3-analytics-title"><div><span>05 / EVOLUCIÓN</span><h3>Inversión vs. leads</h3></div><div class="c3-analytics-legend"><b class="c3-legend-leads"></b>Inversión COP <b class="c3-legend-cpl"></b>Leads</div></div><div id="c3SpendLeadsChart" class="c3-analytics-svg-wrap"></div><p class="c3-analytics-foot">Escalas independientes. Al seleccionar un mes se muestra la evolución diaria si existe; diciembre se presenta como acumulado del corte manual.</p></article>
   <article class="c3-analytics-card"><div class="c3-analytics-title"><div><span>06 / PARTICIPACIÓN</span><h3>Participación del portafolio</h3></div><select id="c3ShareMetric" aria-label="Métrica de participación"><option value="leads">Leads</option><option value="spend">Inversión</option></select></div><div id="c3ModelShare" class="c3-share-layout"></div></article>
   <article class="c3-analytics-card"><div class="c3-analytics-title"><div><span>07 / DISTRIBUCIÓN</span><h3>Inversión por modelo</h3></div></div><div id="c3ModelInvestment" class="c3-measured-bars"></div></article>
   <article class="c3-analytics-card"><div class="c3-analytics-title"><div><span>08 / PRODUCTIVIDAD</span><h3>Leads por cada $1 millón</h3></div></div><div id="c3LeadsPerMillion" class="c3-measured-bars"></div><p class="c3-analytics-foot">Portafolio de vehículos · eventos de lead ÷ inversión × $1.000.000.</p></article>
@@ -32,7 +32,7 @@ function mount(){
  $('c3ShareMetric').onchange=e=>{shareMetric=e.target.value;render(current,coverage);};
 }
 function trend(rows){
- const daily=new Set(rows.map(r=>r.month)).size===1,data=groups(rows,daily?'date':'month').sort((a,b)=>a.name.localeCompare(b.name));
+ const daily=new Set(rows.map(r=>r.month)).size===1&&!rows.some(r=>r.monthlyPeriod),data=groups(rows,daily?'date':'month').sort((a,b)=>a.name.localeCompare(b.name));
  if(!data.length){$('c3SpendLeadsChart').innerHTML=empty;return;}
  const W=1080,H=325,L=75,R=80,T=34,B=52,base=H-B,ph=base-T,cw=(W-L-R)/data.length;
  const sm=Math.max(1,...data.map(r=>r.spend)),lm=Math.max(1,...data.map(r=>r.leads));

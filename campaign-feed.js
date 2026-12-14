@@ -19,15 +19,15 @@ const manualResidual="0|2026|c3-max|always-on|c3-colombia|whatsapp|aws_lklint_co
 function manualRows(){
  const accounts=['ALTERNA_CITROEN_COLOMBIA','CONCESIONARIOS AIRCROSS','Citroen'];
  const models={C3:'C3',C3MAX:'C3 MAX',AIRCROSS:'Aircross',AIRCROSSMAX:'AIRCROSS MAX',BASALT:'Basalt',BERLINGO:'BERLINGO'};
- const regions={PAIS:['pais','AON'],BOGOTA:['bogota','Cundinamarca'],MEDELLIN:['medellin','Antioquia'],CALI:['cali','Valle del Cauca'],CONCESIONARIO_BOGOTA:['concesionarios','Bogotá WSP']};
+ const regions={"PAIS":["pais","Todo el país"],"BOGOTA":["bogota","Cundinamarca · Bogotá"],"MEDELLIN":["medellin","Antioquia · Medellín–Pereira–Manizales"],"CALI":["cali","Valle del Cauca · Cali–Palmira"],"CONCESIONARIO_BOGOTA":["concesionarios","Bogotá concesionarios"]};
  const rows=manualFull.split('\n').map(line=>{
   const [adset,...metrics]=line.split('|');const [key,...parts]=adset.split('_');const [segment,territory]=regions[parts.join('_')];
-  return {account:accounts[0],campaign:'2026_colombia_citroen_full-range_always-on_'+segment+'_on_conversion_paid-social_paidsocial-prosp_metaads_social-multi-format_cpl_es',adset,model:models[key],territory:key==='BERLINGO'?'País WSP':territory,metrics:metrics.map(Number)};
+  return {account:accounts[0],campaign:'2026_colombia_citroen_full-range_always-on_'+segment+'_on_conversion_paid-social_paidsocial-prosp_metaads_social-multi-format_cpl_es',adset,model:models[key],territory,metrics:metrics.map(Number)};
  });
  for(const line of manualResidual.split('\n')){
   const [account,year,product,type,segment,channel,adset,forms,messages]=line.split('|');
   const campaign=year+'_colombia_citroen_'+product+'_'+type+'_'+segment+'_on_conversion_paid-social_paidsocial-prosp_'+channel+'_lead-ads_cpl_es';
-  const {model,territory}=window.CITROEN_CAMPAIGN_NAMING.campaignDimensions(campaign,adset);
+  const {model}=window.CITROEN_CAMPAIGN_NAMING.campaignDimensions(campaign,adset);const territory='Atribución de campañas anteriores';
   rows.push({account:accounts[Number(account)],campaign,adset,model,territory,metrics:[0,Number(forms),Number(messages),0,0,0,0]});
  }
  return rows;
